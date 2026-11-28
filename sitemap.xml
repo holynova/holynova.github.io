@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xiaosang.cc/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://xiaosang.cc/x-bookmark-recall/</loc>
@@ -35,6 +35,26 @@
   <url>
     <loc>https://xiaosang.cc/classic-literature-covers/</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-coding-thinkers.xiaosang.cc/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://parenting-reader.xiaosang.cc/</loc>
+    <lastmod>2026-11-21</lastmod>
+  </url>
+  <url>
+    <loc>https://first-three-years.xiaosang.cc/</loc>
+    <lastmod>2026-11-23</lastmod>
+  </url>
+  <url>
+    <loc>https://wujun-study.xiaosang.cc/</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url>
+    <loc>https://gallery.xiaosang.cc/</loc>
+    <lastmod>2026-11-16</lastmod>
   </url>
   <url>
     <loc>https://xiaosang.cc/bernstein-ypc/</loc>
@@ -205,6 +225,34 @@
     <lastmod>2026-08-08</lastmod>
   </url>
   <url>
+    <loc>https://verb-theater.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://band-name-radio.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://ucas-particles.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://beyond-the-print.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://win95-desktop-atlas.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://gravity-watch-face.xiaosang.cc/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://piano-fireworks.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
     <loc>https://xiaosang.cc/pingye/</loc>
     <lastmod>2026-11-16</lastmod>
   </url>
@@ -273,8 +321,16 @@
     <lastmod>2026-08-19</lastmod>
   </url>
   <url>
-    <loc>https://xiaosang.cc/sort-animation/</loc>
-    <lastmod>2019-03-05</lastmod>
+    <loc>https://sort-animation.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://ai-slop-fieldguide.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://preference-atlas.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://xiaosang.cc/token-theater/</loc>
@@ -341,6 +397,10 @@
     <lastmod>2026-08-07</lastmod>
   </url>
   <url>
+    <loc>https://xiaosang.cc/domestic-site-check/</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
     <loc>https://xiaosang.cc/image-gallery-template/</loc>
     <lastmod>2026-09-22</lastmod>
   </url>
@@ -349,8 +409,8 @@
     <lastmod>2026-08-01</lastmod>
   </url>
   <url>
-    <loc>https://xiaosang.cc/equal-width/</loc>
-    <lastmod>2026-08-11</lastmod>
+    <loc>https://equal-width.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://json-to-ts.xiaosang.cc/</loc>
@@ -367,6 +427,14 @@
   <url>
     <loc>https://xiaosang.cc/photo-atlas/</loc>
     <lastmod>2026-11-15</lastmod>
+  </url>
+  <url>
+    <loc>https://hk-food-guide.xiaosang.cc/</loc>
+    <lastmod>2026-11-25</lastmod>
+  </url>
+  <url>
+    <loc>https://vpn-ledger.xiaosang.cc/</loc>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://xiaosang.cc/shanghai-metro-night/</loc>
@@ -421,15 +489,27 @@
     <lastmod>2022-05-21</lastmod>
   </url>
   <url>
+    <loc>https://bramble-brawl.xiaosang.cc/</loc>
+    <lastmod>2026-11-22</lastmod>
+  </url>
+  <url>
+    <loc>https://game-shelf.xiaosang.cc/</loc>
+    <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
     <loc>https://xiaosang.cc/plant-survivors-ui/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://xiaosang.cc/woool-survivor-mobile/next/</loc>
+    <lastmod>2026-11-22</lastmod>
   </url>
   <url>
     <loc>https://xiaosang.cc/woool-survivor-game/</loc>
     <lastmod>2026-11-10</lastmod>
   </url>
   <url>
-    <loc>https://xiaosang.cc/mafa-survivor/</loc>
+    <loc>https://xiaosang.cc/mafa-survivor/?survivor</loc>
     <lastmod>2026-11-16</lastmod>
   </url>
   <url>

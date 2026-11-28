@@ -58,6 +58,7 @@ Each project entry has: `name` (repo name), `title` (Chinese/English titles), `d
 1. Append an entry to the right category's `repos` array in `data/repos.json`, with title, description, repo URL, and demo URL.
 2. Drop a thumbnail in `screenshots/`, named `<name>.png` (a same-named `.webp` is recommended — cards prefer webp).
 3. Bump `totalRepos` and `lastUpdated`.
+4. Run `node scripts/sync-metadata.mjs` to regenerate `sitemap.xml` and `llms.txt`, then run `node scripts/check-demo-links.mjs`, `node scripts/verify-data-source.mjs`, and `node scripts/sync-metadata.mjs --check`.
 
 **Hiding a project**: set that entry's `hidden` to `true` to unlist it from the site; the data stays.
 

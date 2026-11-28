@@ -58,6 +58,7 @@
 1. 在 `data/repos.json` 对应分类的 `repos` 里追加一条，填好标题、简介、仓库与 Demo 地址。
 2. 截图放进 `screenshots/`，命名 `<name>.png`（建议同时提供同名 `.webp`，卡片优先用 webp）。
 3. 更新 `totalRepos` 与 `lastUpdated`。
+4. 运行 `node scripts/sync-metadata.mjs` 自动同步 `sitemap.xml` 与 `llms.txt`，再执行 `node scripts/check-demo-links.mjs` 和 `node scripts/verify-data-source.mjs` 校验。
 
 **隐藏项目**：把该条的 `hidden` 设为 `true` 即可下架展示，数据保留。
 

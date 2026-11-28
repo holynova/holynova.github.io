@@ -25,6 +25,14 @@
 
 ## 纯内容网站
 
+- [classic-literature-covers](https://xiaosang.cc/classic-literature-covers/): 二十部经典文学原创装帧封面，支持分类浏览与大图预览
+  EN: Twenty original book jackets for classics, with category filters and full-size previews
+- [AI 编程三重视角 · Zara / poteto / Pocock](https://ai-coding-thinkers.xiaosang.cc/): 收录 Zara Zhang、poteto（Lauren Tan）与 Matt Pocock 的一手 AI 编程观点与 16 支核验 YouTube 视频，每人一套 30 分钟差异化 PC 专题原型：16:9 审美翻页画册、Prompt 对照实验台与 6 阶段工程流水线。
+  EN: A source-bound PC showcase of Zara Zhang, poteto (Lauren Tan), and Matt Pocock backed by primary repos and 16 verified YouTube talks, with three 30-minute interactive formats: an editorial slide deck, a Prompt Diff workbench, and an engineering pipeline blueprint.
+- [育儿读本](https://parenting-reader.xiaosang.cc/): 《育儿读本》从自己倒水、收拾积木等家庭场景讲解蒙台梭利教育与正面管教。两篇各约一小时，含分龄案例与十幅手绘插图。
+  EN: Two illustrated Chinese essays on Montessori education and Positive Discipline, with age-specific examples from everyday family life. Each takes about an hour to read.
+- [头三年 · 0–3 岁育儿白纸手记](https://first-three-years.xiaosang.cc/): 给 0–3 岁孩子父母的图文手记。蒙台梭利与正面管教共 13 章，配 46 幅手绘插图、适龄居家清单和常见亲子对话练习。
+  EN: A reading guide for parents of children aged 0–3, with 13 chapters on Montessori and Positive Discipline, 46 illustrations, home checklists and interactive dialogue exercises.
 - [wujun-study](https://wujun-study.xiaosang.cc/): 吴军14门课程的42个学习专题，含17份15页中文漫画图解，支持全文搜索、原课追溯、全屏阅读与PDF下载
   EN: 42 thematic guides to 14 Wu Jun courses, with 17 reviewed Chinese comic slide decks of 15 pages each, full-text search, traceable sources and PDF downloads.
 - [xiaosang AI图集](https://gallery.xiaosang.cc/): 汇集 22 个系列、3,666 张作品的统一图库，支持多图帖、分组搜索、沉浸滑览、单图下载和生成 Prompt。
@@ -53,7 +61,7 @@
   EN: Mobile-first guide to imperial naming with 16 rulers, 32 era records, source-linked comparisons and quizzes.
 - [半透明玩具兵](https://translucent-toy-guard.xiaosang.cc/): 20个卡通收藏玩具角色，以磨砂半透明甲壳、硬挺制服与鲜亮撞色展现各类卫士，支持分类、高清预览和分享。
   EN: Twenty cartoon collectible guards with frosted translucent armor, rigid uniforms and vibrant palettes, with category filters, large previews and sharing.
-- [山河入版 · 套色木刻画廊](https://shanhe-gallery.xiaosang.cc/): 185张套色木刻风格AI画作，涵盖山河、名胜、生活、节日、海外风光与十一城五景；支持分类、放大和下载。
+- [shanhe-gallery](https://shanhe-gallery.xiaosang.cc/): 185张套色木刻风格AI画作，涵盖山河、名胜、生活、节日、海外风光与十一城五景；支持分类、放大和下载。
   EN: 185 original AI woodcut-style artworks: landscapes, landmarks, daily life, festivals and five scenes from eleven cities, with filters, lightbox and downloads.
 - [世界景点 · 纸上旅行](https://world-landmarks.xiaosang.cc/): 60幅纸纹平涂水粉插画：海岸夏日、多样风景各5张，西班牙、中国、日本、美国、韩国景点各10张，支持分类、整图预览和原图下载。
   EN: 60 paper-textured gouache illustrations: two scene collections and landmarks from five countries including South Korea, with filters, full-image previews and original downloads.
@@ -124,6 +132,20 @@
 
 ## 创意视觉
 
+- [动词放映室](https://verb-theater.xiaosang.cc/): 跟着十组手势做动作，看同一个下拉动作怎样打开百叶窗、放下卷纸或点亮床头灯。
+  EN: Follow ten gestures through a filmed sequence. One downward pull opens blinds, unrolls paper or switches on a light.
+- [双词电台](https://band-name-radio.xiaosang.cc/): 按空格生成一个乐队名，点名字重听它的旋律。两组各 308 个词，共 94,864 种组合。
+  EN: Press Space to tune in to a band name and its melody. Two lists of 308 words yield 94,864 pairings.
+- [Ucas 粒子实验室](https://ucas-particles.xiaosang.cc/): 复刻 Ucas Studio 首页的五组动效，并收录 100 个交互粒子实验。可以倾斜星环、拨动曲柄或滑动点阵观察莫尔纹。
+  EN: Five Ucas Studio motion studies and 100 interactive particle experiments. Tilt planetary rings, turn a crank or adjust a moiré pattern.
+- [纸上出界 · 破框摄影五十景](https://beyond-the-print.xiaosang.cc/): 50 幅原创 AI 破框摄影，可按题材筛选、逐幅看高清图，在手机上滑动翻页。
+  EN: Fifty original AI out-of-frame photographs in a browsable exhibition with subject filters and full-resolution prints.
+- [Windows 95 版式图鉴](https://win95-desktop-atlas.xiaosang.cc/): 同一套 Windows 95 窗口下的十种网页版式，含真实缩略图、特性对照表，以及同素材的海报、杂志、卡片和时间线对照。
+  EN: Ten Windows 95 layout studies with real previews, a comparison guide, and side-by-side examples using the same material.
+- [重力物理互动表盘](https://gravity-watch-face.xiaosang.cc/): 手机全屏 3D 物理重力互动空间：18 套 PBR 物理场景，在球场、金库、灯泡、气球、骰子、玻璃弹珠、冰块与瓷球之外，新增高弹力弹力球、揉皱纸球、原木圆球、天然石球与「纸木石混合」；内置 Kenney / Meta CC0 实录碰撞拟音、分级触觉震动、彩色矢量图标导航与上一套/下一套快捷切换。
+  EN: Mobile-first 3D physics interactive playground with 18 PBR scenes—adding Super Bouncy Balls, Crumpled Paper, Wood, Stone, and a weight-contrasting Paper·Wood·Stone mix alongside courts, bulbs, dice, glass, ice, and porcelain—complete with CC0 recorded foley audio, material-tuned haptics, vector icons, and prev/next steppers.
+- [花火琴房](https://piano-fireworks.xiaosang.cc/): 任选 55 首曲目，看烟花随音符、冰块敲击或小军鼓的节奏绽放。
+  EN: Choose from 55 recordings and watch fireworks respond to piano notes, ice sounds and snare drums.
 - [pingye](https://xiaosang.cc/pingye/): 拼页：用九种版式制作个人海报、产品速览或城市导览，支持图片裁剪和高清 PNG 导出。
   EN: Make personal, product, and city posters with nine layouts, direct image cropping, and high-resolution PNG export.
 - [photo-breakout](https://xiaosang.cc/photo-breakout/): 浏览器本地自动抠像，可调节横纵白色网格，支持多图历史、图文教程和 PNG 导出。
@@ -158,11 +180,15 @@
   EN: Reference library of 24 categories × 50 visual seed parameters for AI imagery
 - [music_pulse](https://xiaosang.cc/music-pulse/): 基于音频包络曲线的音乐节奏可视化动效演示
   EN: Music rhythm visualizer driven by audio envelope curve animations
-- [sort_animation](https://xiaosang.cc/sort-animation/): 经典排序算法执行过程的可视化动态演示
-  EN: Visual step-by-step animations of classic sorting algorithms
+- [排序观察室](https://sort-animation.xiaosang.cc/): 逐步播放七种排序，对照实心柱、数组快照和伪代码，听见每次比较与交换。
+  EN: Step through seven algorithms with solid bars, array snapshots, pseudocode and sound.
 
 ## AI 工具
 
+- [AI Slop 观察图鉴](https://ai-slop-fieldguide.xiaosang.cc/): 逐项对照 60 个中文样本的原稿和修改稿，8 条关联真实事件或研究。
+  EN: Compare 60 Chinese examples and their revisions, including eight linked to real events or studies.
+- [风格样本室](https://preference-atlas.xiaosang.cc/): 比较中文写作、界面、配色等 8 个主题的 96 个样本，把评分和备注整理成给 AI 的个人风格指南。
+  EN: Rate 96 Chinese writing and visual design samples across eight topics and copy a personal style guide into your AI.
 - [Token Theater · 速度体验实验室](https://xiaosang.cc/token-theater/): 在手机、终端、网页和桌面界面并排体验大模型的输出速度、首字等待和流式节奏
   EN: Compare LLM streaming speed, first-token delay, and delivery cadence across mobile, terminal, web, and desktop interfaces.
 - [医疗单据 OCR 工作台](https://hospital-ocr.xiaosang.cc/): 在浏览器本地识别医疗发票与病历，核对日期、金额和姓名，批量重命名并导出汇总表格
@@ -207,8 +233,8 @@
   EN: AI-native image gallery template that turns a theme and a folder of images into a shippable static site with Sharp processing, validation, Umami analytics, and deployment guidance
 - [tiny-icons](https://tiny-icons.xiaosang.cc/): Chrome 扩展及网站 Favicon 图标在线生成与导出工具
   EN: Online icon generator and exporter for Chrome extensions and Favicons
-- [equal_width](https://xiaosang.cc/equal-width/): 中英文字符等宽对齐与字间距校准工具
-  EN: Chinese-English monospace alignment and spacing calibration tool
+- [齐行 · 等宽海报工坊](https://equal-width.xiaosang.cc/): 输入多行文字，自动对齐到同一宽度。选字体和版式，复制排版或保存高清海报。
+  EN: Fit each line of text to the same width. Choose a font and layout, then copy the typeset text or save a high-resolution poster.
 - [json_to_ts](https://json-to-ts.xiaosang.cc/): 根据 JSON 数据自动推断并生成 TypeScript 类型定义接口
   EN: Infer and generate TypeScript interface definitions from JSON data
 - [multi-screen-view](https://xiaosang.cc/multi-screen-view/): 在多个模拟 iPhone 尺寸的 Chrome 窗口间同步多端交互操作
@@ -220,6 +246,8 @@
 
 ## 生活效率
 
+- [香港美食地图与真口碑食单](https://hk-food-guide.xiaosang.cc/): 面向手机的香港美食地图与攻略：全港 29 家核验食店（5 家平价米其林一星、8 家知名名店、16 家本地私藏），含红磡出发路线、避雷平替与一键导航。
+  EN: Mobile-first Hong Kong food map and dining guide with 29 vetted spots: 5 affordable 1-Michelin-star eateries, 8 iconic classics, and 16 local favorites, with itineraries and one-tap navigation.
 - [VPN 流量账本](https://vpn-ledger.xiaosang.cc/): 按应用查看 Windows 的 VPN 与全局网络用量，查看未知连接线索和本机历史记录。
   EN: Track per-app VPN or system-wide traffic on Windows, inspect unidentified connections, and browse local history.
 - [末班之后](https://xiaosang.cc/shanghai-metro-night/): 末班之后：全屏上海地铁时间地图，收发车自动放映、事件弹幕与浅深色模式，覆盖 14 条线路、338 站
@@ -251,12 +279,14 @@
 
 ## 游戏交互
 
+- [沙棘乱斗](https://bramble-brawl.xiaosang.cc/): 拖动仙人掌英雄躲过怪潮，进化武器和被动技能，在矿区迎战晶核巨像。
+  EN: Dodge the horde with a cactus hero, evolve weapons and passives, and take on the mine boss.
 - [游匣 Gamefolio](https://game-shelf.xiaosang.cc/): Windows 本地游戏库，支持封面启动、小黑盒评分、磁盘占用分析和未安装游戏包定位。
   EN: A Windows game library with cover-based launching, ratings, a disk usage map and archived game discovery.
 - [植物幸存者](https://xiaosang.cc/plant-survivors-ui/): 在戴夫的营地查图鉴、解锁植物或学习玩法，再选人出发。植物自动攻击，在三张地图上无尽生存。
   EN: Visit Dave’s camp for the guide, upgrades, plant unlocks and tutorial. Choose your hero and fight endless waves across three maps.
-- [传奇世界幸存者 · 移动版](https://xiaosang.cc/woool-survivor-mobile/): 手机竖屏单指走位，战法道三职业携 23 项技能挑战六章首领，支持中途存档与局外修行。
-  EN: A portrait survival game with three classes, 23 skills, six chapter bosses, resumable runs and persistent training.
+- [传奇世界幸存者 · 移动版](https://xiaosang.cc/woool-survivor-mobile/next/): 单指走位，用战士、法师或道士挑战八章首领。1.1 版有两场独立试招，经典版也可继续。
+  EN: Dodge with one finger through eight boss chapters. Version 1.1 adds two boss trials and keeps classic saves separate.
 - [woool-survivor-game](https://xiaosang.cc/woool-survivor-game/): 传奇世界幸存者：战法道三职业、原版技能与怪物素材、六大城市要塞地图与四档锯齿难度曲线。
   EN: Legend of World (Woool) survivor roguelite with Warrior/Mage/Taoist builds, authentic sprites, six isometric city maps and four sawtooth difficulty curves.
 - [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 手机优先的玛法幸存者：三职业、33种技能八级成长、十地图与最终首领，原版模式保留。
