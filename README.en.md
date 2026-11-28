@@ -90,7 +90,7 @@ pages/ algorithm/ animations/ css3/ framework/ layout/ plug_in/ tech/
 
 ## Publish the portfolio
 
-Push `master` with `git push origin master`. Workers Builds stages the tracked site and the two pinned reading and gallery pages, then deploys the `xiaosang-portfolio` Worker. Run `node scripts/stage-cloudflare.mjs` to check the production package locally. The historical gallery images and course slides keep their original URLs. Their checked Pages deployment IDs and directory mappings are in `deploy/mounts.json`.
+Push `master` with `git push origin master` and deploy `xiaosang-portfolio` via `wrangler deploy` (or Workers Builds from `master`). Run `node scripts/stage-cloudflare.mjs` to inspect the staged production bundle locally. `wujun-study` and `xiaosang-gallery` now run on standalone Cloudflare Pages domains, with legacy `/wujun-study/*` and `/xiaosang-gallery/*` paths permanently redirected (301) via `_redirects`.
 
 ## Tech
 

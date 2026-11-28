@@ -1,3 +1,7 @@
 /photo-atlas /photo-atlas/ 301
 /equal-width https://equal-width.xiaosang.cc/ 301
 /equal-width/* https://equal-width.xiaosang.cc/:splat 301
+/wujun-study https://wujun-study.xiaosang.cc/ 301
+/wujun-study/* https://wujun-study.xiaosang.cc/:splat 301
+/xiaosang-gallery https://gallery.xiaosang.cc/ 301
+/xiaosang-gallery/* https://gallery.xiaosang.cc/:splat 301

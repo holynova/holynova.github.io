@@ -90,7 +90,7 @@ pages/ algorithm/ animations/ css3/ framework/ layout/ plug_in/ tech/
 
 ## 发布作品集
 
-运行 `git push origin master`。Workers Builds 从该提交打包首页和两个旧版资料入口，再部署到 `xiaosang-portfolio`。本地可运行 `node scripts/stage-cloudflare.mjs` 检查生产包。旧图库图片和课程幻灯片继续使用原网址，归档版本及目录映射记录在 `deploy/mounts.json`。
+运行 `git push origin master` 后执行 `wrangler deploy` 发布到 `xiaosang-portfolio`（或由 Workers Builds 从 `master` 打包部署）。本地可运行 `node scripts/stage-cloudflare.mjs` 检查生产包。原 `/wujun-study/*` 与 `/xiaosang-gallery/*` 已拆分为独立 Cloudflare Pages 站点，旧路径通过 `_redirects` 301 重定向至 `wujun-study.xiaosang.cc` 和 `gallery.xiaosang.cc`。
 
 ## 技术
 
