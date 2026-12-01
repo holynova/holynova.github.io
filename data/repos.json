@@ -154,14 +154,14 @@
           },
           "lang": "HTML",
           "desc": {
-            "zh": "把不属于此处的物件放进安静而辽阔的场景，收录 110 幅竖屏超现实图像，其中包含 10 幅寺院意象。",
-            "en": "110 portrait surreal scenes placing misplaced objects in quiet, expansive settings, including 10 temple scenes."
+            "zh": "把错位物件嵌入细节饱满的日常与自然场景，收录 210 幅竖屏超现实图像，含 10 幅寺院意象。",
+            "en": "210 richly detailed portrait surreal scenes juxtaposing everyday spaces with displaced objects, including 10 temple scenes."
           },
           "url": "https://github.com/holynova/displaced-scenes-gallery",
           "homepage": "https://displaced-scenes-gallery.xiaosang.cc/",
           "screenshot": "screenshots/displaced-scenes-gallery.jpg",
           "pushed_at": "2026-12-02",
-          "commit_time": "2026-12-02T01:33:38+08:00",
+          "commit_time": "2026-12-02T01:47:10+08:00",
           "hidden": false
         },
         {
