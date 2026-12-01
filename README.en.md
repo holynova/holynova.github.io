@@ -1,7 +1,7 @@
 <p align="right"><a href="README.md">中文</a></p>
 
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="Xiaosang Portfolio — the source of xiaosang.cc: the homepage shows 148 visible projects as masonry cards, driven by data/repos.json">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Xiaosang Portfolio — the source of xiaosang.cc: the homepage shows 161 visible projects as masonry cards, driven by data/repos.json">
 </p>
 
 <p align="center">
@@ -10,12 +10,12 @@
   <a href="https://github.com/holynova/holynova.github.io">GitHub Repository</a>
 </p>
 
-Xiaosang Portfolio is the source of holynova's personal portfolio site [xiaosang.cc](https://xiaosang.cc/). The homepage shows 148 visible projects in a masonry grid across 9 categories, with search, category filters and three sort orders. The whole list is driven by `data/repos.json` — edit one JSON file to update the site. Zero build, plain HTML/CSS/JS.
+Xiaosang Portfolio is the source of holynova's personal portfolio site [xiaosang.cc](https://xiaosang.cc/). The homepage shows 161 visible projects in a masonry grid across 9 categories, with search, category filters and three sort orders. The whole list is driven by `data/repos.json` — edit one JSON file to update the site. Zero build, plain HTML/CSS/JS.
 
 ## Screenshot
 
 <p align="center">
-  <img src="./assets/readme/screenshot-home.png" width="100%" alt="Portfolio homepage: dark theme, title small ideas, better products, search bar and category filters, and a wall of project cards below, showing 12 of 148 projects">
+  <img src="./assets/readme/screenshot-home.png" width="100%" alt="Portfolio homepage: dark theme, title small ideas, better products, search bar and category filters, and a wall of project cards below, showing 12 of 161 projects">
 </p>
 
 ## What It Is
@@ -23,18 +23,18 @@ Xiaosang Portfolio is the source of holynova's personal portfolio site [xiaosang
 - **Portfolio site**: holynova's small web projects — games, AI tools, creative visuals, dev tools, productivity, and more — each shown as a card with a screenshot, a description, and demo and repo links.
 - **Data-driven**: `index.html` + `js/detail-app.js` render cards from `data/repos.json`; cards load progressively, 12 per batch, with automatic loading on desktop and a manual next-batch button on mobile.
 - **On-site features**: search (press `/` to focus), 9 category filters, sorting (newest / stars / alphabetical), Chinese/English toggle, dark/light themes, likes and bookmarks; a minimal `classic.html` version is also included.
-- **Counts** (measured from `data/repos.json`, 2026-11-22): 164 entries in total, 148 visible, 16 hidden.
+- **Counts** (measured from `data/repos.json`, 2026-12-02): 177 entries in total, 161 visible, 16 hidden.
 
 | Category | Visible |
 |---|---:|
 | Chrome Extensions | 7 |
-| Content-only | 51 |
+| Content-only | 60 |
 | Creative | 25 |
 | AI Tools | 10 |
 | Language | 8 |
 | Dev Tools | 8 |
-| Productivity | 14 |
-| Games | 22 |
+| Productivity | 16 |
+| Games | 24 |
 | Game Experiments | 3 |
 
 ## Maintaining the List
@@ -43,8 +43,8 @@ Xiaosang Portfolio is the source of holynova's personal portfolio site [xiaosang
 
 ```json
 {
-  "lastUpdated": "2026-11-22",
-  "totalRepos": 164,
+  "lastUpdated": "2026-12-02",
+  "totalRepos": 177,
   "categories": [
     { "name": { "zh": "游戏交互", "en": "Games" }, "repos": [ … ] }
   ]

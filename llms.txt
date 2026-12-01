@@ -25,6 +25,20 @@
 
 ## 纯内容网站
 
+- [色彩整理图集](https://color-arrangement-gallery.xiaosang.cc/): 把散乱的日常物件按色相排列，做成十幅视觉练习。
+  EN: Ten visual studies arranging everyday objects from scattered to orderly by color.
+- [错置之境](https://displaced-scenes-gallery.xiaosang.cc/): 把不属于此处的物件放进安静而辽阔的场景，收录 110 幅竖屏超现实图像，其中包含 10 幅寺院意象。
+  EN: 110 portrait surreal scenes placing misplaced objects in quiet, expansive settings, including 10 temple scenes.
+- [一水五景](https://five-waterscapes-gallery.xiaosang.cc/): 以古意水岸、飞鹤与留白构成的十幅竖屏山水。
+  EN: Ten portrait landscapes shaped by old waterways, flying cranes, and open space.
+- [纸上观察](https://paper-observations-gallery.xiaosang.cc/): 以手绘线稿、直立中文与纸色留白构成的编辑手记图集。
+  EN: Ten illustrated editorial notes with hand-drawn line art, upright Chinese typography, and paper-toned space.
+- [网点里的城市](https://halftone-city-gallery.xiaosang.cc/): 以复古套色网点观察建筑、泳池与街道形状。
+  EN: Ten city studies of buildings, pools, and street forms in vintage color halftone.
+- [纸上旧书](https://paper-old-book-covers.xiaosang.cc/): 四十幅少色套印、图字合构的文学书籍封面。
+  EN: Forty literary covers using limited-color printing and integrated image-and-type compositions.
+- [四大名著叙事插画](https://four-classics-illustrations.xiaosang.cc/): 四大名著经典场景的暗调厚涂叙事插画。
+  EN: Ten dark-toned, richly painted narrative illustrations based on the Four Great Classical Novels.
 - [classic-literature-covers](https://classic-literature-covers.xiaosang.cc/): 二十部经典文学原创装帧封面，支持分类浏览与大图预览
   EN: Twenty original book jackets for classics, with category filters and full-size previews
 - [AI 编程三重视角 · Zara / poteto / Pocock](https://ai-coding-thinkers.xiaosang.cc/): 收录 Zara Zhang、poteto（Lauren Tan）与 Matt Pocock 的一手 AI 编程观点与 16 支核验 YouTube 视频，每人一套 30 分钟差异化 PC 专题原型：16:9 审美翻页画册、Prompt 对照实验台与 6 阶段工程流水线。

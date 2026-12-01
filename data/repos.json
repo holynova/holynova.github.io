@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-02",
-  "totalRepos": 170,
+  "totalRepos": 177,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -128,6 +128,132 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "color-arrangement-gallery",
+          "title": {
+            "zh": "色彩整理图集",
+            "en": "Color Order Studies"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "把散乱的日常物件按色相排列，做成十幅视觉练习。",
+            "en": "Ten visual studies arranging everyday objects from scattered to orderly by color."
+          },
+          "url": "https://github.com/holynova/color-arrangement-gallery",
+          "homepage": "https://color-arrangement-gallery.xiaosang.cc/",
+          "screenshot": "screenshots/color-arrangement-gallery.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:34+08:00",
+          "hidden": false
+        },
+        {
+          "name": "displaced-scenes-gallery",
+          "title": {
+            "zh": "错置之境",
+            "en": "Displaced Scenes"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "把不属于此处的物件放进安静而辽阔的场景，收录 110 幅竖屏超现实图像，其中包含 10 幅寺院意象。",
+            "en": "110 portrait surreal scenes placing misplaced objects in quiet, expansive settings, including 10 temple scenes."
+          },
+          "url": "https://github.com/holynova/displaced-scenes-gallery",
+          "homepage": "https://displaced-scenes-gallery.xiaosang.cc/",
+          "screenshot": "screenshots/displaced-scenes-gallery.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:38+08:00",
+          "hidden": false
+        },
+        {
+          "name": "five-waterscapes-gallery",
+          "title": {
+            "zh": "一水五景",
+            "en": "Five Waterscapes"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "以古意水岸、飞鹤与留白构成的十幅竖屏山水。",
+            "en": "Ten portrait landscapes shaped by old waterways, flying cranes, and open space."
+          },
+          "url": "https://github.com/holynova/five-waterscapes-gallery",
+          "homepage": "https://five-waterscapes-gallery.xiaosang.cc/",
+          "screenshot": "screenshots/five-waterscapes-gallery.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:41+08:00",
+          "hidden": false
+        },
+        {
+          "name": "paper-observations-gallery",
+          "title": {
+            "zh": "纸上观察",
+            "en": "Paper Observations"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "以手绘线稿、直立中文与纸色留白构成的编辑手记图集。",
+            "en": "Ten illustrated editorial notes with hand-drawn line art, upright Chinese typography, and paper-toned space."
+          },
+          "url": "https://github.com/holynova/paper-observations-gallery",
+          "homepage": "https://paper-observations-gallery.xiaosang.cc/",
+          "screenshot": "screenshots/paper-observations-gallery.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:46+08:00",
+          "hidden": false
+        },
+        {
+          "name": "halftone-city-gallery",
+          "title": {
+            "zh": "网点里的城市",
+            "en": "City in Halftone"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "以复古套色网点观察建筑、泳池与街道形状。",
+            "en": "Ten city studies of buildings, pools, and street forms in vintage color halftone."
+          },
+          "url": "https://github.com/holynova/halftone-city-gallery",
+          "homepage": "https://halftone-city-gallery.xiaosang.cc/",
+          "screenshot": "screenshots/halftone-city-gallery.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:49+08:00",
+          "hidden": false
+        },
+        {
+          "name": "paper-old-book-covers",
+          "title": {
+            "zh": "纸上旧书",
+            "en": "Paper Old Books"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "四十幅少色套印、图字合构的文学书籍封面。",
+            "en": "Forty literary covers using limited-color printing and integrated image-and-type compositions."
+          },
+          "url": "https://github.com/holynova/paper-old-book-covers",
+          "homepage": "https://paper-old-book-covers.xiaosang.cc/",
+          "screenshot": "screenshots/paper-old-book-covers.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:54+08:00",
+          "hidden": false
+        },
+        {
+          "name": "four-classics-illustrations",
+          "title": {
+            "zh": "四大名著叙事插画",
+            "en": "Four Classics Illustrations"
+          },
+          "lang": "HTML",
+          "desc": {
+            "zh": "四大名著经典场景的暗调厚涂叙事插画。",
+            "en": "Ten dark-toned, richly painted narrative illustrations based on the Four Great Classical Novels."
+          },
+          "url": "https://github.com/holynova/four-classics-illustrations",
+          "homepage": "https://four-classics-illustrations.xiaosang.cc/",
+          "screenshot": "screenshots/four-classics-illustrations.jpg",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T01:33:57+08:00",
+          "hidden": false
+        },
         {
           "name": "classic-literature-covers",
           "lang": "HTML",
