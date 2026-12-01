@@ -89,6 +89,7 @@ def write_index(output, projects):
     links = "\n".join(
         f'<li><a href="/{project["slug"]}/">{html.escape(project["title"])}</a></li>'
         for project in projects
+        if not project.get("hidden", False)
     )
     (output / "index.html").write_text(
         f"""<!doctype html>

@@ -75,6 +75,7 @@
     {
       "slug": "ai-agent-interview-report",
       "title": "AI Agent 面试报告",
+      "hidden": true,
       "commit": "c369cc882fe782f07ac94bb6622289eaac421e5e",
       "artifact": [
         "index.html",
