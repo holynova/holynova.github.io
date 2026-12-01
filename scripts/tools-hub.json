@@ -132,6 +132,39 @@
         "privacy.html",
         "assets/screenshot.png"
       ]
+    },
+    {
+      "slug": "cuktech-atlas",
+      "title": "酷态科产品图鉴",
+      "commit": "2be834748d26ec383c1a25e6e385767029f1c815",
+      "artifact": "dist/",
+      "hidden": true
+    },
+    {
+      "slug": "neon-survivors",
+      "title": "霓虹幸存者",
+      "commit": "f75672cf55cbe6d0fbcfadfe713abf39b7742c9e",
+      "artifact": "dist/"
+    },
+    {
+      "slug": "pdf2wechat",
+      "title": "PDF 分享图片工作台",
+      "commit": "d876259a83a30fd75a255aa9997a8da197e51cef",
+      "artifact": "dist/"
+    },
+    {
+      "slug": "spud-squad",
+      "title": "Spud Squad",
+      "commit": "8b015cf25c9d2ee3fdd3b75324c4ee552835a4de",
+      "artifact": "dist/"
+    },
+    {
+      "slug": "one-second-movie",
+      "title": "一眼看电影",
+      "commit": "2f5476112daea526530668c077c41458b384ced7",
+      "artifact": "client/dist/",
+      "repository": "one_second_movie",
+      "hidden": true
     }
   ]
 }
