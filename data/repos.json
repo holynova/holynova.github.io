@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-01",
-  "totalRepos": 169,
+  "lastUpdated": "2026-12-02",
+  "totalRepos": 170,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2319,6 +2319,21 @@
         "en": "Games"
       },
       "repos": [
+        {
+          "name": "styx-fare",
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏",
+            "en": "Styx Fare: a mobile survival game with six weapons, divine builds, six bounties, a scrolling world and a 268-entry codex"
+          },
+          "url": "https://github.com/holynova/styx-fare",
+          "homepage": "https://tools.xiaosang.cc/styx-fare/",
+          "screenshot": "screenshots/styx-fare.png",
+          "pushed_at": "2026-12-02",
+          "commit_time": "2026-12-02T00:56:44+08:00",
+          "hidden": false,
+          "action": "game"
+        },
         {
           "name": "warcraft-iii-survivors",
           "title": {
