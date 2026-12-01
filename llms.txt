@@ -89,7 +89,7 @@
   EN: Rubber Stamp Art: 350 prints across 13 collections, with journal collage, stamp collection, ex-libris workshops and ink palettes
 - [city-stamp](https://xiaosang.cc/city-stamp/): 城市印记：上海、苏州、北京、杭州四座城市的 40 个地标六边形徽章打卡档案，支持点亮、发光与时间记录
   EN: City Stamp: a 40-landmark check-in archive for Shanghai, Suzhou, Beijing, and Hangzhou with illuminated hexagonal badges
-- [citypop-shanghai-exploration](https://citypop-shanghai-exploration.xiaosang.cc/): 上海与北京的粗颗粒 City Pop 绘画、提示词与版画规律实验档案
+- [citypop-shanghai-exploration](https://citypop-guide.xiaosang.cc/): 上海与北京的粗颗粒 City Pop 绘画、提示词与版画规律实验档案
   EN: Rough-grain City Pop painting and prompt archive exploring Shanghai and Beijing
 - [daily-necessities-library](https://daily-necessities-library.xiaosang.cc/): 撕标签 · Wander 分类瀑布流素材库：116 张去标签产品 PNG 与 21 组静物合集，支持搜索、收藏、分享和原图下载
   EN: A Wander masonry library with 116 unbranded product PNGs and 21 still-life collections, search, favorites, sharing, and original downloads
@@ -109,7 +109,7 @@
   EN: Personal frontend design system specifications, color palettes & components
 - [text_book_pics](https://text-book-pics.xiaosang.cc/): 中小学语文教材经典插画数字化收录与视觉重构
   EN: Digital archive and visual reconstruction of classic textbook illustrations
-- [director-motorcycle-cinema](https://director-motorcycle-cinema.xiaosang.cc/): 电影镜头语言与机车主题视觉资料静态画廊
+- [director-motorcycle-cinema](https://director-motorcycle.xiaosang.cc/): 电影镜头语言与机车主题视觉资料静态画廊
   EN: Cinema-styled gallery of director-inspired motorcycle photography
 - [100-clocks](https://100-clocks.xiaosang.cc/): 100 款不同创意风格的数字与机械时钟交互集合
   EN: A curated collection of 100 clocks in distinct interactive styles
