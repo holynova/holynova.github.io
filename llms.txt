@@ -246,6 +246,8 @@
 
 ## 生活效率
 
+- [去留 · 照片整理与随机回顾](https://quliu.xiaosang.cc/): 去留（Linger）Web 复刻版：用随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，让相册瘦身零压力；支持纯本地零上传文件夹导入。
+  EN: Local-first Web/PWA recreation of Quliu (Linger): randomized photo blind-box review, upward motion-blur swipe-to-trash, vertical short-video feed, 4-box EXIF & offline map details, and Back-to-That-Day burst cleanup.
 - [香港美食地图与真口碑食单](https://hk-food-guide.xiaosang.cc/): 面向手机的香港美食地图与攻略：全港 29 家核验食店（5 家平价米其林一星、8 家知名名店、16 家本地私藏），含红磡出发路线、避雷平替与一键导航。
   EN: Mobile-first Hong Kong food map and dining guide with 29 vetted spots: 5 affordable 1-Michelin-star eateries, 8 iconic classics, and 16 local favorites, with itineraries and one-tap navigation.
 - [VPN 流量账本](https://vpn-ledger.xiaosang.cc/): 按应用查看 Windows 的 VPN 与全局网络用量，查看未知连接线索和本机历史记录。

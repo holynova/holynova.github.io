@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-01",
-  "totalRepos": 168,
+  "totalRepos": 169,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1996,6 +1996,29 @@
         "en": "Productivity"
       },
       "repos": [
+        {
+          "name": "quliu-clone",
+          "title": {
+            "zh": "去留 · 照片整理与随机回顾",
+            "en": "Quliu (Linger) · Photo Blind-Box Declutter"
+          },
+          "lang": "TypeScript",
+          "desc": {
+            "zh": "去留（Linger）Web 复刻版：用随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，让相册瘦身零压力；支持纯本地零上传文件夹导入。",
+            "en": "Local-first Web/PWA recreation of Quliu (Linger): randomized photo blind-box review, upward motion-blur swipe-to-trash, vertical short-video feed, 4-box EXIF & offline map details, and Back-to-That-Day burst cleanup."
+          },
+          "url": "https://github.com/holynova/quliu-clone",
+          "homepage": "https://quliu.xiaosang.cc/",
+          "screenshot": "screenshots/quliu-clone.png",
+          "pushed_at": "2026-12-01",
+          "commit_time": "2026-12-01T22:40:09+08:00",
+          "hidden": false,
+          "action": "web",
+          "summary": {
+            "zh": "随机照片盲盒 + 刷自己的短视频 + 回到那天，把相册清理变成零压力回忆盲盒。",
+            "en": "Turn photo decluttering into a randomized blind-box review with a vertical video feed and Back-to-That-Day."
+          }
+        },
         {
           "name": "hk-food-guide",
           "title": {
