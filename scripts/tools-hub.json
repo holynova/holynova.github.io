@@ -185,6 +185,13 @@
       "commit": "5e383e1fe384e8370c7e0dc7c5260d8de6b0a408",
       "artifact": "web/",
       "repository": "scrape-to-markdown.chrome"
+    },
+    {
+      "slug": "ask-all-ai",
+      "repository": "ask_all_ai",
+      "title": "Ask All AI",
+      "commit": "61bd7f9776ba935d1d9d884360c6c385a3efa5ff",
+      "artifact": "docs/"
     }
   ]
 }
