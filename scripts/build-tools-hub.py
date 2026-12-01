@@ -33,7 +33,7 @@ def stage_project(project, work, output, origin):
     artifact = project["artifact"]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError(f"Invalid project slug: {slug}")
-    if not re.fullmatch(r"[a-z0-9_-]+", repository):
+    if not re.fullmatch(r"(?=.*[a-z0-9])[a-z0-9_.-]+", repository):
         raise ValueError(f"Invalid repository: {repository}")
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError(f"{slug} requires a full commit SHA")

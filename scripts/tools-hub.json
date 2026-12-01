@@ -165,6 +165,26 @@
       "artifact": "client/dist/",
       "repository": "one_second_movie",
       "hidden": true
+    },
+    {
+      "slug": "opencli-pipeline",
+      "title": "OpenCLI Pipeline",
+      "commit": "464e808f30a1e62b01bf679add95e268443ccb83",
+      "artifact": "docs/"
+    },
+    {
+      "slug": "prompt-one-by-one",
+      "title": "Prompt One by One",
+      "commit": "09aac88cb69a5278fa88fc46128186c68837f096",
+      "artifact": "docs/",
+      "repository": "prompt_one_by_one"
+    },
+    {
+      "slug": "scrape-to-markdown-chrome",
+      "title": "Scrape to Markdown",
+      "commit": "5e383e1fe384e8370c7e0dc7c5260d8de6b0a408",
+      "artifact": "web/",
+      "repository": "scrape-to-markdown.chrome"
     }
   ]
 }
