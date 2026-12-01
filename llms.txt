@@ -103,7 +103,7 @@
   EN: Compare 15 game visual styles, prompts, and 16:9 landscape transfers from three city photos
 - [health-book](https://health-book.xiaosang.cc/): 个人与家庭健康知识管理、常见疾病科普与用药指标记录
   EN: Personal and family health knowledge management and medication guide
-- [poem-formula](https://xiaosang.cc/poem-formula/): 古诗词格律、韵脚规则与结构特征拆解工具
+- [poem-formula](https://tools.xiaosang.cc/poem-formula/): 古诗词格律、韵脚规则与结构特征拆解工具
   EN: Structural formula and rhyming pattern breakdown for classical poetry
 - [my-design-system](https://my-design-system.xiaosang.cc/): 个人前端设计系统规范、配色方案与组件库展示
   EN: Personal frontend design system specifications, color palettes & components
@@ -117,7 +117,7 @@
   EN: Static image gallery with grid/list views, instant search, and dark mode
 - [anthropic-learn-assets](https://xiaosang.cc/anthropic-learn-assets/): 从 Anthropic Learn 官方页面提取的 SVG 图标与配色资产库
   EN: SVG icons and color palette assets extracted from Anthropic's Learn pages
-- [brand-etymology](https://xiaosang.cc/brand-etymology/): 解析全球知名品牌名称词源、发音演变与文化背景
+- [brand-etymology](https://tools.xiaosang.cc/brand-etymology/): 解析全球知名品牌名称词源、发音演变与文化背景
   EN: Etymology, pronunciation evolution, and cultural background of global brands
 - [char_finder](https://char-finder.xiaosang.cc/): 移动端中文韵脚检索与拼音、声调分析工具
   EN: Mobile Chinese rhyme lookup tool with pinyin and tone analysis
@@ -150,7 +150,7 @@
   EN: Make personal, product, and city posters with nine layouts, direct image cropping, and high-resolution PNG export.
 - [photo-breakout](https://xiaosang.cc/photo-breakout/): 浏览器本地自动抠像，可调节横纵白色网格，支持多图历史、图文教程和 PNG 导出。
   EN: Create breakout photos with on-device portrait segmentation, adjustable white grids, a quick guide, local history, and PNG export.
-- [纸间 · 折纸实验室](https://xiaosang.cc/origami-studio/): 五种经典折纸的三维动画，支持逐步播放、清晰折痕、纸色切换、展开图与 PNG 导出。
+- [纸间 · 折纸实验室](https://tools.xiaosang.cc/origami-studio/): 五种经典折纸的三维动画，支持逐步播放、清晰折痕、纸色切换、展开图与 PNG 导出。
   EN: Explore five classic origami models in 3D with step playback, clear creases, paper colors, crease patterns and PNG export.
 - [傅里叶地图实验室](https://xiaosang.cc/fourier-atlas/): 用旋转圆描绘地图与四神瓦当纹样，支持圆圈强调、纯净模式和渐进绘制。
   EN: Draw maps and Four Symbols tile motifs with Fourier epicycles, highlighted circles, a clean view and progressive detail.
@@ -220,7 +220,7 @@
   EN: Interactive visualization of poetic flow and imagery connections
 - [flash-words](https://flash-words.xiaosang.cc/): 浏览器端动态文字排版与视频、GIF 导出工具
   EN: Browser-based kinetic typography arranging and video/GIF exporter
-- [xieyin](https://xiaosang.cc/xieyin/): 中文同音字词与谐音组合检索生成工具
+- [xieyin](https://tools.xiaosang.cc/xieyin/): 中文同音字词与谐音组合检索生成工具
   EN: Chinese homophone words and pun generator lookup tool
 - [gushi_namer](https://gushi-namer.xiaosang.cc/): 古诗文起名生成工具（GitHub 标星超 2,200+）
   EN: Classical Chinese poetry baby namer (2200+ GitHub Stars)
@@ -260,7 +260,7 @@
   EN: CLI tool to batch download Xiaoyuzhou FM podcast episode lists and transcripts
 - [bookshelf_manager](https://xiaosang.cc/bookshelf-manager/): 拍照扫描物理图书并在 3D 虚拟书架中检索管理的 Web 应用
   EN: AI-powered app to catalog physical books via photo and browse on a 3D virtual shelf
-- [mouse_scroll_heath_check](https://xiaosang.cc/mouse-scroll-heath-check/): 鼠标滚轮寿命、回滚漂移与精准度在线健康测试
+- [mouse_scroll_heath_check](https://tools.xiaosang.cc/mouse-scroll-heath-check/): 鼠标滚轮寿命、回滚漂移与精准度在线健康测试
   EN: Mouse scroll wheel health, drift, and accuracy testing tool
 - [city-public-facilities](https://city-public-facilities.xiaosang.cc/): 城市公共文化、交通、医疗、商业设施近邻检索地图
   EN: Proximity search for urban cultural, transit, medical, and community facilities

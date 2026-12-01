@@ -1,0 +1,36 @@
+{
+  "origin": "https://tools.xiaosang.cc",
+  "projects": [
+    {
+      "slug": "poem-formula",
+      "title": "折诗公式",
+      "commit": "387d06ce183e4d6117931eee75ffca9e448926ac",
+      "artifact": "index.html"
+    },
+    {
+      "slug": "mouse-scroll-heath-check",
+      "repository": "mouse_scroll_heath_check",
+      "title": "鼠标滚轮健康测试",
+      "commit": "2f4cd00689334027c00411a00e7dcdee19523efb",
+      "artifact": "index.html"
+    },
+    {
+      "slug": "origami-studio",
+      "title": "纸间",
+      "commit": "68621ad03f7b14fe72961470ae044f8bbb95d19f",
+      "artifact": "dist/"
+    },
+    {
+      "slug": "xieyin",
+      "title": "谐音检索",
+      "commit": "19c12a80deeb3280ae437dc5f1dde39a7693168c",
+      "artifact": "dist/"
+    },
+    {
+      "slug": "brand-etymology",
+      "title": "名从何来",
+      "commit": "1dbc635739c610b1fdeb8ee3261c5f26d4b09b8d",
+      "artifact": "docs/"
+    }
+  ]
+}
