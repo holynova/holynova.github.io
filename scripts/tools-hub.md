@@ -1,6 +1,6 @@
 # 工具集发布
 
-`tools.xiaosang.cc` 由 Cloudflare Pages 项目 `hub-tools` 托管。每个应用保留自己的 GitHub 仓库。注册表 `tools-hub.json` 固定各应用的完整 SHA 和已构建产物路径。
+`tools.xiaosang.cc` 由 Cloudflare Pages 项目 `hub-tools` 托管。每个应用保留自己的 GitHub 仓库。注册表 `tools-hub.json` 固定各应用的完整 SHA 和已构建产物。可用单个 `index.html`、带尾斜杠的产物目录，或仅含公开产物的文件路径数组。文件路径按仓库根目录解析，数组需包含 `index.html`。
 
 在各应用仓库完成构建与提交后，更新注册表中的 SHA。从作品集仓库运行：
 

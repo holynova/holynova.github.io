@@ -6,7 +6,7 @@ import concurrent.futures
 import fcntl
 import html
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import tarfile
@@ -43,14 +43,26 @@ def stage_project(project, work, output, origin):
     git(repo, "init", "--quiet")
     git(repo, "fetch", "--quiet", "--depth=1", f"https://github.com/holynova/{repository}.git", commit)
     archive = work / f"{slug}.tar"
-    tree = f"{commit}:{artifact.rstrip('/')}" if artifact.endswith("/") else commit
-    paths = [] if artifact.endswith("/") else ["--", artifact]
-    git(repo, "archive", f"--output={archive}", tree, *paths)
+    if isinstance(artifact, list):
+        for file in artifact:
+            path = PurePosixPath(file)
+            if path.is_absolute() or ".." in path.parts or file != path.as_posix():
+                raise ValueError(f"{slug} has an invalid artifact path: {file}")
+        if "index.html" not in artifact or len(set(artifact)) != len(artifact):
+            raise ValueError(f"{slug} requires unique artifact paths including index.html")
+        git(repo, "--literal-pathspecs", "archive", f"--output={archive}", commit, "--", *artifact)
+    else:
+        tree = f"{commit}:{artifact.rstrip('/')}" if artifact.endswith("/") else commit
+        paths = [] if artifact.endswith("/") else ["--", artifact]
+        git(repo, "archive", f"--output={archive}", tree, *paths)
 
     site = output / slug
     site.mkdir()
     with tarfile.open(archive) as contents:
-        for member in contents.getmembers():
+        members = contents.getmembers()
+        if isinstance(artifact, list) and {member.name for member in members if member.isfile()} != set(artifact):
+            raise ValueError(f"{slug} artifact paths must be individual tracked files")
+        for member in members:
             if not (member.isfile() or member.isdir()):
                 raise ValueError(f"{slug} contains a non-static entry: {member.name}")
             if member.size > PAGES_FILE_SIZE:

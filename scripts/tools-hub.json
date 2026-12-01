@@ -31,6 +31,56 @@
       "title": "名从何来",
       "commit": "1dbc635739c610b1fdeb8ee3261c5f26d4b09b8d",
       "artifact": "docs/"
+    },
+    {
+      "slug": "24-solver",
+      "title": "凑出 24",
+      "commit": "3ae3be058c51d46cbe8dd8022454c5ca2fbb8940",
+      "artifact": "index.html"
+    },
+    {
+      "slug": "raytracing-demo",
+      "title": "光线追踪",
+      "commit": "d7c506aa7c5fb7aaf80214e375eb8501181c4a2b",
+      "artifact": [
+        "index.html",
+        "main.js"
+      ]
+    },
+    {
+      "slug": "mobile-sensor-playground",
+      "title": "手机传感器实验场",
+      "commit": "1a863d634308469f4d0c169d32ac15b0ffea0d13",
+      "artifact": [
+        "index.html",
+        "app.js",
+        "js/scene-card.js",
+        "js/scene-cube.js",
+        "js/scene-hourglass.js",
+        "js/scene-maze.js",
+        "js/scene-parallax.js",
+        "js/scene-shake.js",
+        "js/scene-stars.js",
+        "js/scene-theremin.js",
+        "js/scene-water.js",
+        "js/sensor-visualizer.js"
+      ]
+    },
+    {
+      "slug": "kaleidoscope-studio",
+      "title": "万花筒工作室",
+      "commit": "eb17534a05bbe73f19eb579c15fa77c1442cef0b",
+      "artifact": "docs/"
+    },
+    {
+      "slug": "ai-agent-interview-report",
+      "title": "AI Agent 面试报告",
+      "commit": "c369cc882fe782f07ac94bb6622289eaac421e5e",
+      "artifact": [
+        "index.html",
+        "report.md",
+        "xiaohongshu-ai-agent-interview-report.html"
+      ]
     }
   ]
 }
