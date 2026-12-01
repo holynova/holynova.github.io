@@ -266,7 +266,7 @@
   EN: Proximity search for urban cultural, transit, medical, and community facilities
 - [hotpot-timer](https://xiaosang.cc/hotpot-timer/): Three.js 沉浸式倒计时与 A–Z 立体字母逐个变换工具
   EN: Cinematic Three.js countdown with one-letter-at-a-time A–Z transformations
-- [pdf2wechat](https://xiaosang.cc/pdf2wechat/): 纯前端 PDF 文件转微信长图拼接与分享工具
+- [pdf2wechat](https://tools.xiaosang.cc/pdf2wechat/): 纯前端 PDF 文件转微信长图拼接与分享工具
   EN: Pure frontend PDF to long image stitcher for mobile sharing
 - [douban-quark-clawer](https://douban-quark-clawer.xiaosang.cc/): 豆瓣电影想看清单自动检索夸克网盘资源工具
   EN: Automated tool to find Quark cloud drive links for Douban wishlist movies
@@ -303,7 +303,7 @@
   EN: Classic 1.76 Legend of Mir 2 roguelite survivor game featuring Warrior, Wizard, and Taoist builds.
 - [battle-city-roguelike](https://battle-city-roguelike.xiaosang.cc/): 驾驶坦克守卫老鹰基地，在战役中切换元素主炮并选择强化。
   EN: A browser tank roguelite combining base defense, elemental weapons and campaign upgrades.
-- [neon-survivors](https://xiaosang.cc/neon-survivors/): 霓虹幸存者：Three.js 三维波次生存游戏，模型与音效程序化生成
+- [neon-survivors](https://tools.xiaosang.cc/neon-survivors/): 霓虹幸存者：Three.js 三维波次生存游戏，模型与音效程序化生成
   EN: Neon Survivors — a Three.js 3D survivor roguelite with procedural models and synthesized audio
 - [web-survivor-game-agy](https://xiaosang.cc/demos/web-survivor-game-agy/): 山海夜市：中式妖怪夜市题材的幸存者游戏，用厨具与口味组合战斗构筑
   EN: Shanhai Night Market — a Chinese-fantasy survivor game with kitchen-tool and flavor-based combat builds
@@ -330,7 +330,7 @@
 
 - [hearthstone-match](https://hearthstone-match.xiaosang.cc/): 可调参数的炉石匹配界面复刻，观察滚筒减速、指针抖动、粒子和合成音效。
   EN: An adjustable React matchmaking recreation with spinner motion, sparks and synthesized audio.
-- [spud-squad](https://xiaosang.cc/spud-squad/): 游戏实验：土豆小队，Three.js 三维幸存者竞技场与多职业战斗
+- [spud-squad](https://tools.xiaosang.cc/spud-squad/): 游戏实验：土豆小队，Three.js 三维幸存者竞技场与多职业战斗
   EN: Game experiment: Spud Squad — a Three.js 3D survivor arena with multiple character classes
 - [tuber-survivors](https://xiaosang.cc/tuber-survivors/): 游戏实验：块茎幸存者，三维波次战斗、多武器装备与局间商店
   EN: Game experiment: Tuber Survivors — 3D wave combat, multi-weapon loadouts and between-wave shops

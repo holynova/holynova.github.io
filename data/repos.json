@@ -2220,7 +2220,7 @@
           "commit_time": "2025-11-29T13:27:28+08:00",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://xiaosang.cc/pdf2wechat/",
+          "homepage": "https://tools.xiaosang.cc/pdf2wechat/",
           "action": "web"
         },
         {
@@ -2613,7 +2613,7 @@
           "url": "https://github.com/holynova/neon-survivors",
           "pushed_at": "2026-10-02",
           "commit_time": "2026-10-02T02:12:14Z",
-          "homepage": "https://xiaosang.cc/neon-survivors/",
+          "homepage": "https://tools.xiaosang.cc/neon-survivors/",
           "screenshot": "screenshots/neon-survivors.png",
           "hidden": false,
           "is_featured": true,
@@ -2645,7 +2645,7 @@
           "url": "https://github.com/holynova/one_second_movie",
           "pushed_at": "2025-11-21",
           "commit_time": "2025-11-21T01:36:36+08:00",
-          "homepage": "https://holynova.github.io/one_second_movie/",
+          "homepage": "https://tools.xiaosang.cc/one-second-movie/",
           "screenshot": "screenshots/one_second_movie.png",
           "hidden": true,
           "is_featured": false
@@ -2833,7 +2833,7 @@
           "url": "https://github.com/holynova/spud-squad",
           "pushed_at": "2026-10-02",
           "commit_time": "2026-10-02T02:14:46Z",
-          "homepage": "https://xiaosang.cc/spud-squad/",
+          "homepage": "https://tools.xiaosang.cc/spud-squad/",
           "screenshot": "screenshots/spud-squad.png",
           "hidden": false,
           "is_featured": false,
