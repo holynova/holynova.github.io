@@ -82,6 +82,26 @@
         "report.md",
         "xiaohongshu-ai-agent-interview-report.html"
       ]
+    },
+    {
+      "slug": "combination",
+      "title": "排列组合计算器",
+      "commit": "aebf1c8066412cf076b690e7f3c30c08b0e600b4",
+      "artifact": "docs/",
+      "hidden": true
+    },
+    {
+      "slug": "salary-calculator",
+      "title": "工资计算器",
+      "commit": "e3aff39e91b91a35cdedf9a65dcd95fa48bf8861",
+      "artifact": "docs/",
+      "hidden": true
+    },
+    {
+      "slug": "fourier-atlas",
+      "title": "傅里叶地图实验室",
+      "commit": "58cfe454262d3ef1fb62e612cdd0e6ec70380932",
+      "artifact": "dist/"
     }
   ]
 }
