@@ -164,7 +164,7 @@
   EN: Web-based digital photo weaving and image deconstruction art tool
 - [win98-screen-saver](https://xiaosang.cc/win98-screen-saver/): Windows 95/98 经典屏幕保护程序纯 Web 交互复刻
   EN: Web-based interactive reproduction of classic Windows 95/98 screen savers
-- [kaleidoscope-studio](https://xiaosang.cc/kaleidoscope-studio/): 三角拖拽取样并实时平铺对称图案的万花筒生成器
+- [kaleidoscope-studio](https://tools.xiaosang.cc/kaleidoscope-studio/): 三角拖拽取样并实时平铺对称图案的万花筒生成器
   EN: Interactive kaleidoscope generator with draggable triangular sampling
 - [card-3d-depth-lab](https://xiaosang.cc/card-3d-depth-lab/): 基于纯 CSS 打造的 3D 景深与指针视差悬浮卡片
   EN: Interactive CSS 3D card with parallax depth layers and pointer transforms
@@ -172,7 +172,7 @@
   EN: Interactive spirograph curve generator with circular and polygonal stators
 - [hand_fireworks](https://xiaosang.cc/hand-fireworks/): 基于手势识别的 Canvas 粒子烟花动画交互实验
   EN: Interactive Canvas particle fireworks animation triggered by gestures
-- [raytracing-demo](https://xiaosang.cc/raytracing-demo/): 纯 Web 端的微型光线追踪（Ray Tracing）渲染演示
+- [raytracing-demo](https://tools.xiaosang.cc/raytracing-demo/): 纯 Web 端的微型光线追踪（Ray Tracing）渲染演示
   EN: Pure Web micro raytracing renderer demonstration in JavaScript
 - [string_alchemy](https://xiaosang.cc/string-alchemy/): 字符串格式转换、编解码与哈希计算工具箱
   EN: String transformations, encoding/decoding, and hash calculators
@@ -293,7 +293,7 @@
   EN: Legend of World (Woool) survivor roguelite with Warrior/Mage/Taoist builds, authentic sprites, six isometric city maps and four sawtooth difficulty curves.
 - [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 手机优先的玛法幸存者：三职业、33种技能八级成长、十地图与最终首领，原版模式保留。
   EN: Mobile-first Mafa Survivor: three classes, 33 eight-rank skills, ten maps and final bosses. Original mode retained.
-- [24点纸牌求解器](https://xiaosang.cc/24-solver/): 单文件网页版 24 点纸牌求解器：自定义选牌或随机发牌，穷举算式与结合律去重，配流光牌面与音效
+- [24点纸牌求解器](https://tools.xiaosang.cc/24-solver/): 单文件网页版 24 点纸牌求解器：自定义选牌或随机发牌，穷举算式与结合律去重，配流光牌面与音效
   EN: Single-file 24-point poker solver: custom or random deal with algebraic deduplication and card animations
 - [fallwell](https://fallwell.xiaosang.cc/): 向井底不断下落，靠射击减速、踩怪连击与落地补弹构筑自己的动作肉鸽。
   EN: A descent roguelite with shot-assisted falls, stomp combos, reloads, cores and relic builds.
@@ -317,7 +317,7 @@
   EN: Two-on-one turn-based tank tactics on an 8x8 board: line up two of your tanks against one enemy to destroy it by focus fire.
 - [坦克要塞](https://holynova.github.io/rogue-bastion/): 实时坦克 Roguelike：守卫护盾核心，逐层清剿敌军，拾取强化一路打通 16 层（含第 16 层 Boss）。
   EN: A real-time tank roguelike: defend the shield core, clear enemies floor by floor, and take down the floor-16 boss.
-- [mobile-sensor-playground](https://xiaosang.cc/mobile-sensor-playground/): 移动端陀螺仪、加速度计等硬件传感器 API 交互实验
+- [mobile-sensor-playground](https://tools.xiaosang.cc/mobile-sensor-playground/): 移动端陀螺仪、加速度计等硬件传感器 API 交互实验
   EN: Mobile gyroscope and accelerometer hardware sensor API interaction playground
 - [mercator-country-compare](https://mercator-country-compare.xiaosang.cc/): 消除墨卡托投影变形的真实国家国土面积互动对比地图
   EN: Interactive map comparing true country surface areas without Mercator distortion
