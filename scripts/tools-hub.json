@@ -102,6 +102,36 @@
       "title": "傅里叶地图实验室",
       "commit": "58cfe454262d3ef1fb62e612cdd0e6ec70380932",
       "artifact": "dist/"
+    },
+    {
+      "slug": "hairline-atlas",
+      "title": "线感物集",
+      "commit": "0c0acf278ff891798ebde74993cfa7249fe0107f",
+      "artifact": "dist/",
+      "hidden": true
+    },
+    {
+      "slug": "collection-miner",
+      "title": "收藏夹掘金",
+      "commit": "c112867a73126a43a96afa91bbeebd7b90fa6e79",
+      "artifact": "docs/",
+      "repository": "collection_miner"
+    },
+    {
+      "slug": "json-workbench-extension",
+      "title": "JSON Workbench",
+      "commit": "b22b6021bd711ca5416d7b4ea90091970ed87e9d",
+      "artifact": "docs/"
+    },
+    {
+      "slug": "github-pages-detector-extension",
+      "title": "GitHub Pages Detector",
+      "commit": "89d8e98eba847514b0bc1ee0f3455c3a87e5f74a",
+      "artifact": [
+        "index.html",
+        "privacy.html",
+        "assets/screenshot.png"
+      ]
     }
   ]
 }
