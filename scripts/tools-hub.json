@@ -192,6 +192,13 @@
       "title": "Ask All AI",
       "commit": "61bd7f9776ba935d1d9d884360c6c385a3efa5ff",
       "artifact": "docs/"
+    },
+    {
+      "slug": "styx-fare",
+      "title": "冥河渡资",
+      "commit": "9c7478bbd776e871df9f54f6138ef4d9a03e24cd",
+      "artifact": "dist/",
+      "hidden": false
     }
   ]
 }
