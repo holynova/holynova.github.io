@@ -10,13 +10,13 @@
 
 - [X 书签回看](https://xiaosang.cc/x-bookmark-recall/): 自动导入 X 书签，在推荐和正在关注的时间线里重读旧收藏
   EN: Automatically imports X bookmarks and resurfaces them in For You and Following
-- [prompt_one_by_one](https://xiaosang.cc/prompt-one-by-one/): Chrome 扩展：在 Gemini / AI 平台逐条批量执行提示词生成
+- [prompt_one_by_one](https://tools.xiaosang.cc/prompt-one-by-one/): Chrome 扩展：在 Gemini / AI 平台逐条批量执行提示词生成
   EN: Chrome extension for sequential batch prompt generation on Gemini and AI platforms
 - [github-pages-detector-extension](https://tools.xiaosang.cc/github-pages-detector-extension/): Chrome 扩展：自动检测当前 GitHub 仓库是否存在 Pages 在线预览
   EN: Chrome extension detecting active GitHub Pages for repositories automatically
 - [json-workbench-extension](https://tools.xiaosang.cc/json-workbench-extension/): 结构化 JSON 可视化编辑、语法校验与转换 Chrome 扩展
   EN: Chrome extension for structured JSON visual editing, validation, and conversion
-- [scrape-to-markdown.chrome](https://xiaosang.cc/scrape-to-markdown-chrome/): Chrome 侧边栏扩展：一键提取网页为 Markdown、导出社交数据与媒体
+- [scrape-to-markdown.chrome](https://tools.xiaosang.cc/scrape-to-markdown-chrome/): Chrome 侧边栏扩展：一键提取网页为 Markdown、导出社交数据与媒体
   EN: Chrome side-panel extension to save web content as Markdown and export media
 - [youtube-channel-scraper-chrome](https://youtube-channel-scraper-chrome.xiaosang.cc/): Chrome 扩展：自动滚动抓取 YouTube 频道视频信息并导出 JSON
   EN: Chrome extension to scrape YouTube channel video info with auto-scroll and JSON export
@@ -37,11 +37,11 @@
   EN: 42 thematic guides to 14 Wu Jun courses, with 17 reviewed Chinese comic slide decks of 15 pages each, full-text search, traceable sources and PDF downloads.
 - [xiaosang AI图集](https://gallery.xiaosang.cc/): 汇集 22 个系列、3,666 张作品的统一图库，支持多图帖、分组搜索、沉浸滑览、单图下载和生成 Prompt。
   EN: A unified gallery of 3,666 images across 22 collections, with grouped posts, filters, full-screen swiping, downloads, and reusable prompts.
-- [bernstein-ypc](https://xiaosang.cc/bernstein-ypc/): 伯恩斯坦《青少年音乐会》全 53 课导览：提炼核心观点与现场实验，支持全文搜索与分类筛选，附 B 站掘火中译视频与可折叠试听曲目单
+- [bernstein-ypc](https://bernstein-ypc.xiaosang.cc/bernstein-ypc/): 伯恩斯坦《青少年音乐会》全 53 课导览：提炼核心观点与现场实验，支持全文搜索与分类筛选，附 B 站掘火中译视频与可折叠试听曲目单
   EN: Two-column study guide to all 53 Young People's Concerts with live search, category filters, Bilibili links, and playable repertoire previews.
 - [x-prompt-library](https://xiaosang.cc/x-prompt-library/): Prompt 收藏册：27 组、71 条 AI 提示词，含原文、28 份中文译文、分类搜索与独立复制。
   EN: 71 AI prompts in 27 collections, with original text, 28 Chinese translations, category search and independent copy buttons.
-- [concept-atlas](https://xiaosang.cc/concept-atlas/): 121张竖版知识漫画，一图解释熟悉术语背后的机制，支持分类、搜索与原图下载。
+- [concept-atlas](https://concept-atlas.xiaosang.cc/): 121张竖版知识漫画，一图解释熟悉术语背后的机制，支持分类、搜索与原图下载。
   EN: 121 illustrated explainers for familiar words with unfamiliar mechanics, with category filters, search and original PNG downloads.
 - [world-unsolved-mysteries](https://holynova.github.io/world-unsolved-mysteries/): 世界未解之谜：80/90 后童年常听的 20 个谜题，集中展示辟谣结果与硬证据
   EN: World unsolved mysteries: 20 childhood mysteries from the 80s and 90s, with debunking verdicts and hard evidence
@@ -156,7 +156,7 @@
   EN: Draw maps and Four Symbols tile motifs with Fourier epicycles, highlighted circles, a clean view and progressive detail.
 - [玉石浮雕卡牌馆](https://xiaosang.cc/jade-cards-lab/): 四大主题 108 张精雕玉石扑克牌，Neo Kinpaku 黑漆金箔风格艺术展陈，支持 3D 翻转、沉浸大图品鉴与今日灵感抽牌
   EN: Kinpaku art edition of the Jade Relief Playing Card Gallery: 108 cards across four themes with 3D flip, fullscreen inspection, and oracle draw.
-- [哆啦A梦的家 3D导览](https://xiaosang.cc/doraemon-house-3d/): 基于 Three.js 制作的野比大雄家 3D 立体空间导览：建筑外观、室内各层、空间拆解与点击交互
+- [哆啦A梦的家 3D导览](https://doraemon-house-3d.xiaosang.cc/): 基于 Three.js 制作的野比大雄家 3D 立体空间导览：建筑外观、室内各层、空间拆解与点击交互
   EN: Interactive 3D walk-through of Nobita Nobi's house from Doraemon built with Three.js with exploded floor views
 - [time-slider-clock](https://xiaosang.cc/time-slider-clock/): 镂空像素滑轨时钟：分列、整位、原作双轨与 5×5 字母滑轨，支持秒数、夜光主题和快进测试
   EN: Perforated-grid clock with column, whole-digit, original dual rails and a 5×5 perforated alphabet rails, seconds, neon themes and accelerated testing
@@ -193,13 +193,13 @@
   EN: Compare LLM streaming speed, first-token delay, and delivery cadence across mobile, terminal, web, and desktop interfaces.
 - [医疗单据 OCR 工作台](https://hospital-ocr.xiaosang.cc/): 在浏览器本地识别医疗发票与病历，核对日期、金额和姓名，批量重命名并导出汇总表格
   EN: Browser-based medical receipt OCR: inspect dates, amounts, and names locally, batch rename files, and export summaries.
-- [ask_all_ai](https://xiaosang.cc/ask-all-ai/): 多模型同屏对比：同时向 ChatGPT、Gemini、Grok 与 DeepSeek 提问
+- [ask_all_ai](https://tools.xiaosang.cc/ask-all-ai/): 多模型同屏对比：同时向 ChatGPT、Gemini、Grok 与 DeepSeek 提问
   EN: Side-by-side streaming comparison of ChatGPT, Gemini, Grok, and DeepSeek responses
 - [video_prompt_generator](https://video-prompt-generator.xiaosang.cc/): 基于参数模板的中英双语 AI 视频生成提示词构建工具
   EN: Bilingual AI video generation prompt builder using structured templates
 - [image_local_llm](https://xiaosang.cc/image-local-llm/): 本地 AI 图像生成工作台：支持批量排队、历史管理与图库展示
   EN: Local AI image generation workbench with batch queue, history, and gallery
-- [opencli-pipeline](https://xiaosang.cc/opencli-pipeline/): 基于 OpenCLI 调度的本地串行 AI 内容生成与处理管道
+- [opencli-pipeline](https://tools.xiaosang.cc/opencli-pipeline/): 基于 OpenCLI 调度的本地串行 AI 内容生成与处理管道
   EN: Local serial AI content generation and processing pipelines via OpenCLI
 - [notebooklm_one_by_one](https://xiaosang.cc/notebooklm-one-by-one/): 基于 NotebookLM 的自动化幻灯片与小红书图文内容生成工具
   EN: Automated NotebookLM slide deck and social media post generator
@@ -229,7 +229,7 @@
 
 - [线路对照](https://xiaosang.cc/domestic-site-check/): 从中国大陆多地对比网站与关键资源的 HTTP 可达性，查看状态码和分段耗时。
   EN: Compare HTTP availability and timings for websites and individual assets from mainland China.
-- [image-gallery-template](https://xiaosang.cc/image-gallery-template/): 图片优先的 AI 原生画廊模板：用主题与图片生成可发布网站，内置 Sharp 压缩、内容校验、Umami 统计与静态部署
+- [image-gallery-template](https://gallery-template-demo.xiaosang.cc/): 图片优先的 AI 原生画廊模板：用主题与图片生成可发布网站，内置 Sharp 压缩、内容校验、Umami 统计与静态部署
   EN: AI-native image gallery template that turns a theme and a folder of images into a shippable static site with Sharp processing, validation, Umami analytics, and deployment guidance
 - [tiny-icons](https://tiny-icons.xiaosang.cc/): Chrome 扩展及网站 Favicon 图标在线生成与导出工具
   EN: Online icon generator and exporter for Chrome extensions and Favicons

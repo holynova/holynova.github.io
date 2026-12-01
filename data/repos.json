@@ -41,7 +41,7 @@
           "commit_time": "2026-08-01T16:19:14+08:00",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://xiaosang.cc/prompt-one-by-one/"
+          "homepage": "https://tools.xiaosang.cc/prompt-one-by-one/"
         },
         {
           "name": "github-pages-detector-extension",
@@ -86,7 +86,7 @@
           "commit_time": "2026-07-26T13:10:57+08:00",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://xiaosang.cc/scrape-to-markdown-chrome/"
+          "homepage": "https://tools.xiaosang.cc/scrape-to-markdown-chrome/"
         },
         {
           "name": "youtube-channel-scraper-chrome",
@@ -254,7 +254,7 @@
             "en": "Two-column study guide to all 53 Young People's Concerts with live search, category filters, Bilibili links, and playable repertoire previews."
           },
           "url": "https://github.com/holynova/bernstein-ypc",
-          "homepage": "https://xiaosang.cc/bernstein-ypc/",
+          "homepage": "https://bernstein-ypc.xiaosang.cc/bernstein-ypc/",
           "screenshot": "screenshots/bernstein-ypc.png",
           "pushed_at": "2026-11-11",
           "commit_time": "2026-11-11T19:18:06+08:00",
@@ -283,7 +283,7 @@
             "en": "121 illustrated explainers for familiar words with unfamiliar mechanics, with category filters, search and original PNG downloads."
           },
           "url": "https://github.com/holynova/concept-atlas",
-          "homepage": "https://xiaosang.cc/concept-atlas/",
+          "homepage": "https://concept-atlas.xiaosang.cc/",
           "screenshot": "screenshots/concept-atlas.png",
           "pushed_at": "2026-11-12",
           "commit_time": "2026-11-12T13:41:23+08:00",
@@ -1288,7 +1288,7 @@
             "en": "Interactive 3D walk-through of Nobita Nobi's house from Doraemon built with Three.js with exploded floor views"
           },
           "url": "https://github.com/holynova/doraemon-house-3d",
-          "homepage": "https://xiaosang.cc/doraemon-house-3d/",
+          "homepage": "https://doraemon-house-3d.xiaosang.cc/",
           "screenshot": "screenshots/doraemon-house-3d.png",
           "pushed_at": "2026-10-09",
           "commit_time": "2026-10-09T22:51:52+08:00",
@@ -1603,7 +1603,7 @@
           },
           "url": "https://github.com/holynova/ask_all_ai",
           "pushed_at": "2026-08-11",
-          "homepage": "https://xiaosang.cc/ask-all-ai/",
+          "homepage": "https://tools.xiaosang.cc/ask-all-ai/",
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/ask_all_ai.png",
@@ -1649,7 +1649,7 @@
           },
           "url": "https://github.com/holynova/opencli-pipeline",
           "pushed_at": "2026-07-18",
-          "homepage": "https://xiaosang.cc/opencli-pipeline/",
+          "homepage": "https://tools.xiaosang.cc/opencli-pipeline/",
           "hidden": false,
           "is_featured": true,
           "commit_time": "2026-07-18T08:14:31Z",
@@ -1861,7 +1861,7 @@
           },
           "url": "https://github.com/holynova/image-gallery-template",
           "pushed_at": "2026-09-22",
-          "homepage": "https://xiaosang.cc/image-gallery-template/",
+          "homepage": "https://gallery-template-demo.xiaosang.cc/",
           "screenshot": "screenshots/image-gallery-template.png",
           "commit_time": "2026-09-22T20:08:00+08:00",
           "hidden": false,
