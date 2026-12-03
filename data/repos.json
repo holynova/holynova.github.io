@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-02",
-  "totalRepos": 177,
+  "lastUpdated": "2026-12-03",
+  "totalRepos": 178,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2123,6 +2123,29 @@
       },
       "repos": [
         {
+          "name": "photoclean",
+          "title": {
+            "zh": "PhotoClean · 极简暗房相册整理",
+            "en": "PhotoClean · Darkroom Photo Organizer"
+          },
+          "lang": "Kotlin",
+          "desc": {
+            "zh": "OLED 极简暗房本地相册整理工具（Android 原生 APK + macOS/Windows）：3D 年鉴翻页书、大视频与相似连拍诊断、焦点大图清理流、离线上百城拍摄地解析，零网络权限。",
+            "en": "Local-first OLED darkroom photo & video organizer (Android APK + macOS/Windows): 3D yearbook flipbooks, large-video & burst diagnostics, focus-first swipe cleanup, and offline 260+ city geocoding with zero network permission."
+          },
+          "url": "https://github.com/holynova/photoclean",
+          "homepage": "https://photoclean.xiaosang.cc/",
+          "screenshot": "screenshots/photoclean.png",
+          "pushed_at": "2026-12-03",
+          "commit_time": "2026-12-03T09:50:00+08:00",
+          "hidden": false,
+          "action": "download",
+          "summary": {
+            "zh": "OLED 暗房 3D 年鉴相册整理（Android APK + 桌面版），大视频诊断、焦点大图清理流与离线 260+ 城市解析。",
+            "en": "OLED darkroom photo & video organizer with 3D yearbooks, large-video diagnostics, and offline city geocoding."
+          }
+        },
+        {
           "name": "quliu-clone",
           "title": {
             "zh": "去留 · 照片整理与随机回顾",
@@ -2130,19 +2153,19 @@
           },
           "lang": "TypeScript",
           "desc": {
-            "zh": "去留（Linger）Web 复刻版：用随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，让相册瘦身零压力；支持纯本地零上传文件夹导入。",
-            "en": "Local-first Web/PWA recreation of Quliu (Linger): randomized photo blind-box review, upward motion-blur swipe-to-trash, vertical short-video feed, 4-box EXIF & offline map details, and Back-to-That-Day burst cleanup."
+            "zh": "去留（Linger）Web 与原生 Android 客户端复刻版：随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，纯本地离线运行，零网络权限。",
+            "en": "Local-first Web/PWA and native Android recreation of Quliu (Linger): randomized photo blind-box review, upward motion-blur swipe-to-trash, vertical short-video feed, 4-box EXIF & offline map details, and Back-to-That-Day burst cleanup."
           },
           "url": "https://github.com/holynova/quliu-clone",
           "homepage": "https://quliu.xiaosang.cc/",
           "screenshot": "screenshots/quliu-clone.png",
-          "pushed_at": "2026-12-01",
-          "commit_time": "2026-12-01T22:40:09+08:00",
+          "pushed_at": "2026-12-03",
+          "commit_time": "2026-12-03T09:49:00+08:00",
           "hidden": false,
           "action": "web",
           "summary": {
-            "zh": "随机照片盲盒 + 刷自己的短视频 + 回到那天，把相册清理变成零压力回忆盲盒。",
-            "en": "Turn photo decluttering into a randomized blind-box review with a vertical video feed and Back-to-That-Day."
+            "zh": "随机照片盲盒 + 刷自己的短视频 + 回到那天，支持 Web 在线体验与原生 Android APK 离线清理。",
+            "en": "Turn photo decluttering into a randomized blind-box review with a vertical video feed on Web and native Android."
           }
         },
         {
