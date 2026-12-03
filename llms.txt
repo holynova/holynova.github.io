@@ -301,8 +301,8 @@
 
 - [styx-fare](https://tools.xiaosang.cc/styx-fare/): 冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏
   EN: Styx Fare: a mobile survival game with six weapons, divine builds, six bounties, a scrolling world and a 268-entry codex
-- [魔兽幸存者](https://xiaosang.cc/warcraft-iii-survivors/): 从五位经典英雄中选一位，在三场战役中迎击敌潮、升级专属技能并击败首领。
-  EN: Choose one of five classic heroes, upgrade their signature abilities, and battle waves and bosses across three campaigns.
+- [魔兽幸存者](https://xiaosang.cc/warcraft-iii-survivors/): 从十二位经典英雄中选一位，在三场高难战役中迎击敌潮、进化专属技能并击败首领。
+  EN: Choose from 12 classic heroes, evolve their signature abilities, and defeat the bosses of three challenging campaigns.
 - [沙棘乱斗](https://bramble-brawl.xiaosang.cc/): 拖动仙人掌英雄躲过怪潮，进化武器和被动技能，在矿区迎战晶核巨像。
   EN: Dodge the horde with a cactus hero, evolve weapons and passives, and take on the mine boss.
 - [游匣 Gamefolio](https://game-shelf.xiaosang.cc/): Windows 本地游戏库，支持封面启动、小黑盒评分、磁盘占用分析和未安装游戏包定位。
