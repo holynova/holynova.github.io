@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-03",
-  "totalRepos": 180,
+  "totalRepos": 181,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1364,14 +1364,14 @@
           "name": "pingye",
           "lang": "JavaScript",
           "desc": {
-            "zh": "拼页：用九种版式制作个人海报、产品速览或城市导览，支持图片裁剪和高清 PNG 导出。",
-            "en": "Make personal, product, and city posters with nine layouts, direct image cropping, and high-resolution PNG export."
+            "zh": "把人物、产品与项目素材批量拼成海报。支持单卡纹理、从图片取色、浏览器内抠图和 PNG 导出。",
+            "en": "Compose a poster from text and images. Bulk import, per-card textures, photo palettes, background removal, and PNG export."
           },
           "url": "https://github.com/holynova/pingye",
           "homepage": "https://xiaosang.cc/pingye/",
           "screenshot": "screenshots/pingye.png",
-          "pushed_at": "2026-11-16",
-          "commit_time": "2026-11-16T15:57:11+08:00",
+          "pushed_at": "2026-12-03",
+          "commit_time": "2026-12-03T16:23:44+08:00",
           "hidden": false
         },
         {
@@ -2160,6 +2160,25 @@
         "en": "Productivity"
       },
       "repos": [
+        {
+          "name": "weekly-tools-atlas",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "潮流周刊资源索引",
+            "en": "Trend Weekly Resource Index"
+          },
+          "desc": {
+            "zh": "可搜索、筛选潮流周刊第 226 至 275 期推荐的 263 个工具、网站和文章。",
+            "en": "Search and filter 263 tools, sites, and articles from issues 226–275 of Trend Weekly."
+          },
+          "url": "https://github.com/holynova/weekly-tools-atlas",
+          "homepage": "https://tools.xiaosang.cc/weekly-tools-atlas/",
+          "screenshot": "screenshots/weekly-tools-atlas.png",
+          "pushed_at": "2026-12-03",
+          "commit_time": "2026-12-03T16:23:44+08:00",
+          "hidden": false,
+          "action": "web"
+        },
         {
           "name": "photoclean",
           "title": {

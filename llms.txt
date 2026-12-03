@@ -164,8 +164,8 @@
   EN: Mobile-first 3D physics interactive playground with 18 PBR scenes—adding Super Bouncy Balls, Crumpled Paper, Wood, Stone, and a weight-contrasting Paper·Wood·Stone mix alongside courts, bulbs, dice, glass, ice, and porcelain—complete with CC0 recorded foley audio, material-tuned haptics, vector icons, and prev/next steppers.
 - [花火琴房](https://piano-fireworks.xiaosang.cc/): 任选 55 首曲目，看烟花随音符、冰块敲击或小军鼓的节奏绽放。
   EN: Choose from 55 recordings and watch fireworks respond to piano notes, ice sounds and snare drums.
-- [pingye](https://xiaosang.cc/pingye/): 拼页：用九种版式制作个人海报、产品速览或城市导览，支持图片裁剪和高清 PNG 导出。
-  EN: Make personal, product, and city posters with nine layouts, direct image cropping, and high-resolution PNG export.
+- [pingye](https://xiaosang.cc/pingye/): 把人物、产品与项目素材批量拼成海报。支持单卡纹理、从图片取色、浏览器内抠图和 PNG 导出。
+  EN: Compose a poster from text and images. Bulk import, per-card textures, photo palettes, background removal, and PNG export.
 - [photo-breakout](https://xiaosang.cc/photo-breakout/): 浏览器本地自动抠像，可调节横纵白色网格，支持多图历史、图文教程和 PNG 导出。
   EN: Create breakout photos with on-device portrait segmentation, adjustable white grids, a quick guide, local history, and PNG export.
 - [纸间 · 折纸实验室](https://tools.xiaosang.cc/origami-studio/): 五种经典折纸的三维动画，支持逐步播放、清晰折痕、纸色切换、展开图与 PNG 导出。
@@ -264,6 +264,8 @@
 
 ## 生活效率
 
+- [潮流周刊资源索引](https://tools.xiaosang.cc/weekly-tools-atlas/): 可搜索、筛选潮流周刊第 226 至 275 期推荐的 263 个工具、网站和文章。
+  EN: Search and filter 263 tools, sites, and articles from issues 226–275 of Trend Weekly.
 - [PhotoClean · 极简暗房相册整理](https://photoclean.xiaosang.cc/): OLED 极简暗房本地相册整理工具（Android 原生 APK + macOS/Windows）：3D 年鉴翻页书、大视频与相似连拍诊断、焦点大图清理流、离线上百城拍摄地解析，零网络权限。
   EN: Local-first OLED darkroom photo & video organizer (Android APK + macOS/Windows): 3D yearbook flipbooks, large-video & burst diagnostics, focus-first swipe cleanup, and offline 260+ city geocoding with zero network permission.
 - [去留 · 照片整理与随机回顾](https://quliu.xiaosang.cc/): 去留（Linger）Web 与原生 Android 客户端复刻版：随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，纯本地离线运行，零网络权限。
