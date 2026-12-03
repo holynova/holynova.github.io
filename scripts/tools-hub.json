@@ -199,6 +199,12 @@
       "commit": "9c7478bbd776e871df9f54f6138ef4d9a03e24cd",
       "artifact": "dist/",
       "hidden": false
+    },
+    {
+      "slug": "fangge-avatar",
+      "title": "方格印像",
+      "commit": "42c617ff3318d0dc0080da553d49f327c6f01590",
+      "artifact": "dist/"
     }
   ]
 }
