@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-03",
-  "totalRepos": 179,
+  "totalRepos": 180,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1175,6 +1175,25 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "pelagic-weather-station",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "微景观测站",
+            "en": "Pelagic Observatory"
+          },
+          "desc": {
+            "zh": "可旋转的 Three.js 微景，涵盖自然、奇幻和末日三个系列，共 13 个场景、52 种动态状态，配有独立环境声。",
+            "en": "Explore 13 interactive Three.js dioramas across nature, fantasy, and the aftermath, with 52 animated states and ambient sound."
+          },
+          "url": "https://github.com/holynova/pelagic-weather-station",
+          "homepage": "https://pelagic-weather-station.xiaosang.cc/",
+          "screenshot": "screenshots/pelagic-weather-station.png",
+          "pushed_at": "2026-12-03",
+          "commit_time": "2026-12-03T15:57:49+08:00",
+          "hidden": false,
+          "action": "web"
+        },
         {
           "name": "fangge-avatar",
           "lang": "JavaScript",

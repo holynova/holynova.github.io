@@ -146,6 +146,8 @@
 
 ## 创意视觉
 
+- [微景观测站](https://pelagic-weather-station.xiaosang.cc/): 可旋转的 Three.js 微景，涵盖自然、奇幻和末日三个系列，共 13 个场景、52 种动态状态，配有独立环境声。
+  EN: Explore 13 interactive Three.js dioramas across nature, fantasy, and the aftermath, with 52 animated states and ambient sound.
 - [方格印像](https://tools.xiaosang.cc/fangge-avatar/): 用照片或自选五官生成双色方格头像，支持自动抠图、20 张名人示例和四档精度对照。
   EN: Make two-color square-dot avatars from a photo or a custom portrait. Try 20 examples and compare four grid sizes.
 - [动词放映室](https://verb-theater.xiaosang.cc/): 跟着十组手势做动作，看同一个下拉动作怎样打开百叶窗、放下卷纸或点亮床头灯。
