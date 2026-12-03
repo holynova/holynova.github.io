@@ -205,6 +205,17 @@
       "title": "方格印像",
       "commit": "f5265047e60c2b1234da095c023c7e748eaffcd7",
       "artifact": "dist/"
+    },
+    {
+      "slug": "weekly-tools-atlas",
+      "title": "潮流周刊资源索引",
+      "commit": "59826ef5329a6fdc2d5a9581a2425713358dd789",
+      "artifact": [
+        "index.html",
+        "app.js",
+        "styles.css",
+        "data/catalog.json"
+      ]
     }
   ]
 }
