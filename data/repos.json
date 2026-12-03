@@ -1204,13 +1204,13 @@
             "en": "Fangge Avatar"
           },
           "desc": {
-            "zh": "用照片或自选五官生成双色方格头像，支持自动抠图、20 张名人示例和四档精度对照。",
-            "en": "Make two-color square-dot avatars from a photo or a custom portrait. Try 20 examples and compare four grid sizes."
+            "zh": "把照片或自选人像做成方格、单色网点或四色套印头像，支持手势构图、自动抠图与透明 PNG。",
+            "en": "Create square-dot, single-ink, or four-color overprint avatars. Drag and pinch to frame a photo, then export a transparent PNG."
           },
           "homepage": "https://tools.xiaosang.cc/fangge-avatar/",
           "screenshot": "screenshots/fangge-avatar.png",
           "pushed_at": "2026-12-03",
-          "commit_time": "2026-12-03T10:51:00+08:00",
+          "commit_time": "2026-12-03T21:00:03+08:00",
           "action": "web"
         },
         {
