@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-03",
-  "totalRepos": 178,
+  "totalRepos": 179,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1175,6 +1175,25 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "fangge-avatar",
+          "lang": "JavaScript",
+          "url": "https://github.com/holynova/fangge-avatar",
+          "hidden": false,
+          "title": {
+            "zh": "方格印像",
+            "en": "Fangge Avatar"
+          },
+          "desc": {
+            "zh": "用照片或自选五官生成双色方格头像，支持自动抠图、20 张名人示例和四档精度对照。",
+            "en": "Make two-color square-dot avatars from a photo or a custom portrait. Try 20 examples and compare four grid sizes."
+          },
+          "homepage": "https://tools.xiaosang.cc/fangge-avatar/",
+          "screenshot": "screenshots/fangge-avatar.png",
+          "pushed_at": "2026-12-03",
+          "commit_time": "2026-12-03T10:51:00+08:00",
+          "action": "web"
+        },
         {
           "name": "verb-theater",
           "lang": "JavaScript",

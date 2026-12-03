@@ -146,6 +146,8 @@
 
 ## 创意视觉
 
+- [方格印像](https://tools.xiaosang.cc/fangge-avatar/): 用照片或自选五官生成双色方格头像，支持自动抠图、20 张名人示例和四档精度对照。
+  EN: Make two-color square-dot avatars from a photo or a custom portrait. Try 20 examples and compare four grid sizes.
 - [动词放映室](https://verb-theater.xiaosang.cc/): 跟着十组手势做动作，看同一个下拉动作怎样打开百叶窗、放下卷纸或点亮床头灯。
   EN: Follow ten gestures through a filmed sequence. One downward pull opens blinds, unrolls paper or switches on a light.
 - [双词电台](https://band-name-radio.xiaosang.cc/): 按空格生成一个乐队名，点名字重听它的旋律。两组各 308 个词，共 94,864 种组合。
