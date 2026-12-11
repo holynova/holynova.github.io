@@ -25,6 +25,8 @@
 
 ## 纯内容网站
 
+- [Poteto 实践手册](https://tools.xiaosang.cc/poteto-handbook/): 精选 @poteto（Lauren Tan）26 条 AI 工程实战与 33 段可一键复制英文原版 Prompt，含双语对照、场景检索与结果分享卡。
+  EN: A mobile-first bilingual field manual curating 26 engineering practices and 33 copy-ready prompts from @poteto (Lauren Tan), with scenario search and share cards.
 - [色彩整理图集](https://color-arrangement-gallery.xiaosang.cc/): 把散乱的日常物件按色相排列，做成十幅视觉练习。
   EN: Ten visual studies arranging everyday objects from scattered to orderly by color.
 - [错置之境](https://displaced-scenes-gallery.xiaosang.cc/): 把错位物件嵌入细节饱满的日常与自然场景，收录 210 幅竖屏超现实图像，含 10 幅寺院意象。

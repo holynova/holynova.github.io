@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-03",
-  "totalRepos": 181,
+  "lastUpdated": "2026-12-11",
+  "totalRepos": 182,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -128,6 +128,28 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "poteto-handbook",
+          "title": {
+            "zh": "Poteto 实践手册",
+            "en": "Poteto Field Manual"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "精选 @poteto（Lauren Tan）26 条 AI 工程实战与 33 段可一键复制英文原版 Prompt，含双语对照、场景检索与结果分享卡。",
+            "en": "A mobile-first bilingual field manual curating 26 engineering practices and 33 copy-ready prompts from @poteto (Lauren Tan), with scenario search and share cards."
+          },
+          "summary": {
+            "zh": "26 条实战笔记 · 33 段一键复制英文 Prompt · 双语对照。",
+            "en": "26 field notes · 33 copy-ready prompts · EN/ZH bilingual manual."
+          },
+          "url": "https://github.com/holynova/poteto-handbook",
+          "homepage": "https://tools.xiaosang.cc/poteto-handbook/",
+          "screenshot": "screenshots/poteto-handbook.png",
+          "pushed_at": "2026-12-11",
+          "commit_time": "2026-12-11T15:43:18+08:00",
+          "hidden": false
+        },
         {
           "name": "color-arrangement-gallery",
           "title": {

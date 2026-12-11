@@ -216,6 +216,12 @@
         "styles.css",
         "data/catalog.json"
       ]
+    },
+    {
+      "slug": "poteto-handbook",
+      "title": "Poteto 实践手册",
+      "commit": "6f52a5986eb5573da60bf645bd25d9e142a87a8b",
+      "artifact": "dist/"
     }
   ]
 }

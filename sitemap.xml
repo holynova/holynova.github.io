@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xiaosang.cc/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://xiaosang.cc/x-bookmark-recall/</loc>
@@ -31,6 +31,10 @@
   <url>
     <loc>https://tools.xiaosang.cc/collection-miner/</loc>
     <lastmod>2026-06-20</lastmod>
+  </url>
+  <url>
+    <loc>https://tools.xiaosang.cc/poteto-handbook/</loc>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://color-arrangement-gallery.xiaosang.cc/</loc>
