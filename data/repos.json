@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-12",
   "totalRepos": 182,
   "categories": [
     {
@@ -1367,19 +1367,19 @@
             "en": "Piano Fireworks"
           },
           "desc": {
-            "zh": "任选 55 首曲目，看烟花随音符、冰块敲击或小军鼓的节奏绽放。",
-            "en": "Choose from 55 recordings and watch fireworks respond to piano notes, ice sounds and snare drums."
+            "zh": "任选 55 首曲目，看烟花随节奏绽开，照亮夜空，在湖面留下倒影。",
+            "en": "Choose from 55 recordings and watch fireworks bloom in time with the music and shimmer across the lake."
           },
           "url": "https://github.com/holynova/piano-fireworks",
           "homepage": "https://piano-fireworks.xiaosang.cc/",
           "screenshot": "screenshots/piano-fireworks.webp",
-          "pushed_at": "2026-11-22",
-          "commit_time": "2026-11-22T21:44:15+08:00",
+          "pushed_at": "2026-12-12",
+          "commit_time": "2026-12-12T17:23:45+08:00",
           "hidden": false,
           "action": "web",
           "summary": {
-            "zh": "任选 55 首曲目，看烟花随音符、冰块敲击或小军鼓的节奏绽放。",
-            "en": "Choose from 55 recordings and watch fireworks respond to piano notes, ice sounds and snare drums."
+            "zh": "任选 55 首曲目，看烟花随节奏绽开，照亮夜空，在湖面留下倒影。",
+            "en": "Choose from 55 recordings and watch fireworks bloom in time with the music and shimmer across the lake."
           }
         },
         {

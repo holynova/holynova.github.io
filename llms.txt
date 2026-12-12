@@ -164,8 +164,8 @@
   EN: Ten Windows 95 layout studies with real previews, a comparison guide, and side-by-side examples using the same material.
 - [重力物理互动表盘](https://gravity-watch-face.xiaosang.cc/): 手机全屏 3D 物理重力互动空间：18 套 PBR 物理场景，在球场、金库、灯泡、气球、骰子、玻璃弹珠、冰块与瓷球之外，新增高弹力弹力球、揉皱纸球、原木圆球、天然石球与「纸木石混合」；内置 Kenney / Meta CC0 实录碰撞拟音、分级触觉震动、彩色矢量图标导航与上一套/下一套快捷切换。
   EN: Mobile-first 3D physics interactive playground with 18 PBR scenes—adding Super Bouncy Balls, Crumpled Paper, Wood, Stone, and a weight-contrasting Paper·Wood·Stone mix alongside courts, bulbs, dice, glass, ice, and porcelain—complete with CC0 recorded foley audio, material-tuned haptics, vector icons, and prev/next steppers.
-- [花火琴房](https://piano-fireworks.xiaosang.cc/): 任选 55 首曲目，看烟花随音符、冰块敲击或小军鼓的节奏绽放。
-  EN: Choose from 55 recordings and watch fireworks respond to piano notes, ice sounds and snare drums.
+- [花火琴房](https://piano-fireworks.xiaosang.cc/): 任选 55 首曲目，看烟花随节奏绽开，照亮夜空，在湖面留下倒影。
+  EN: Choose from 55 recordings and watch fireworks bloom in time with the music and shimmer across the lake.
 - [pingye](https://xiaosang.cc/pingye/): 把人物、产品与项目素材批量拼成海报。支持单卡纹理、从图片取色、浏览器内抠图和 PNG 导出。
   EN: Compose a poster from text and images. Bulk import, per-card textures, photo palettes, background removal, and PNG export.
 - [photo-breakout](https://xiaosang.cc/photo-breakout/): 浏览器本地自动抠像，可调节横纵白色网格，支持多图历史、图文教程和 PNG 导出。
