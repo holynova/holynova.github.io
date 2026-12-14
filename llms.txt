@@ -25,6 +25,10 @@
 
 ## 纯内容网站
 
+- [董其昌艺术全览图志](https://tools.xiaosang.cc/dong-qichang-art/): 以交互图表与 17 幅博物馆原作高清图版全景拆解董其昌（1555–1636）南北宗画论、笔墨势法、书画交融与传世《关山雪霁图卷》。
+  EN: An interactive visual monograph exploring Dong Qichang (1555–1636) through data charts, 17 museum plates, Southern–Northern Schools theory, and a full-bleed handscroll viewer.
+- [八大山人艺术全览图志](https://tools.xiaosang.cc/bada-shanren-art/): 以交互图表与 17 幅博物馆馆藏原作全景梳理朱耷（1626–1705）生平年表、白眼美学、留白构图、花鸟山水与传世《鱼鸭图卷》。
+  EN: An interactive visual monograph charting Bada Shanren (1626–1705) with museum plates, biography timeline, compositional void analysis, seal taxonomy, and a handscroll viewer.
 - [Poteto 实践手册](https://tools.xiaosang.cc/poteto-handbook/): 精选 @poteto（Lauren Tan）26 条 AI 工程实战与 33 段可一键复制英文原版 Prompt，含双语对照、场景检索与结果分享卡。
   EN: A mobile-first bilingual field manual curating 26 engineering practices and 33 copy-ready prompts from @poteto (Lauren Tan), with scenario search and share cards.
 - [色彩整理图集](https://color-arrangement-gallery.xiaosang.cc/): 把散乱的日常物件按色相排列，做成十幅视觉练习。

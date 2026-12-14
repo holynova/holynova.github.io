@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-12",
-  "totalRepos": 182,
+  "lastUpdated": "2026-12-15",
+  "totalRepos": 184,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -128,6 +128,50 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "dong-qichang-art",
+          "title": {
+            "zh": "董其昌艺术全览图志",
+            "en": "Dong Qichang Visual Art Monograph"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "以交互图表与 17 幅博物馆原作高清图版全景拆解董其昌（1555–1636）南北宗画论、笔墨势法、书画交融与传世《关山雪霁图卷》。",
+            "en": "An interactive visual monograph exploring Dong Qichang (1555–1636) through data charts, 17 museum plates, Southern–Northern Schools theory, and a full-bleed handscroll viewer."
+          },
+          "summary": {
+            "zh": "8 章交互图志 · 17 幅高清原作 · 《关山雪霁图卷》全幅长卷。",
+            "en": "8 visual chapters · 17 museum plates · Full-bleed Clearing After Snowfall handscroll."
+          },
+          "url": "https://github.com/holynova/dong-qichang-art",
+          "homepage": "https://tools.xiaosang.cc/dong-qichang-art/",
+          "screenshot": "screenshots/dong-qichang-art.png",
+          "pushed_at": "2026-12-15",
+          "commit_time": "2026-12-15T06:11:06+08:00",
+          "hidden": false
+        },
+        {
+          "name": "bada-shanren-art",
+          "title": {
+            "zh": "八大山人艺术全览图志",
+            "en": "Bada Shanren Visual Art Monograph"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "以交互图表与 17 幅博物馆馆藏原作全景梳理朱耷（1626–1705）生平年表、白眼美学、留白构图、花鸟山水与传世《鱼鸭图卷》。",
+            "en": "An interactive visual monograph charting Bada Shanren (1626–1705) with museum plates, biography timeline, compositional void analysis, seal taxonomy, and a handscroll viewer."
+          },
+          "summary": {
+            "zh": "8 章交互图志 · 17 幅馆藏原作 · 《鱼鸭图卷》长卷阅览器。",
+            "en": "8 visual chapters · 17 museum originals · Fish and Ducks handscroll viewer."
+          },
+          "url": "https://github.com/holynova/bada-shanren-art",
+          "homepage": "https://tools.xiaosang.cc/bada-shanren-art/",
+          "screenshot": "screenshots/bada-shanren-art.png",
+          "pushed_at": "2026-12-15",
+          "commit_time": "2026-12-15T06:10:55+08:00",
+          "hidden": false
+        },
         {
           "name": "poteto-handbook",
           "title": {
