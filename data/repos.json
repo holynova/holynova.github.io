@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-15",
-  "totalRepos": 184,
+  "lastUpdated": "2026-12-16",
+  "totalRepos": 185,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1062,6 +1062,21 @@
           "homepage": "https://tools.xiaosang.cc/ai-agent-interview-report/",
           "screenshot": "screenshots/ai-agent-interview-report.png",
           "hidden": true,
+          "is_featured": false
+        },
+        {
+          "name": "ai-interview-notebook",
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "49 道 AI 面试题，附清晰来源、通俗参考答案与答题指导",
+            "en": "49 AI interview questions with clear sources, plain-language answers, and guidance"
+          },
+          "url": "https://github.com/holynova/ai-interview-notebook",
+          "pushed_at": "2026-12-16",
+          "commit_time": "2026-12-16T09:12:15+08:00",
+          "homepage": "https://tools.xiaosang.cc/ai-interview-notebook/",
+          "screenshot": "screenshots/ai-interview-notebook.jpg",
+          "hidden": false,
           "is_featured": false
         },
         {

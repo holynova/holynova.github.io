@@ -84,6 +84,13 @@
       ]
     },
     {
+      "slug": "ai-interview-notebook",
+      "title": "AI 面试慢练",
+      "hidden": true,
+      "commit": "b85257327bd293c9ead07f33d2bbb15ae48fc7c6",
+      "artifact": "dist/"
+    },
+    {
       "slug": "combination",
       "title": "排列组合计算器",
       "commit": "aebf1c8066412cf076b690e7f3c30c08b0e600b4",
