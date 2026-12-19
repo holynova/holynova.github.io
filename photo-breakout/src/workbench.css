@@ -139,3 +139,10 @@ body[data-workbench] dialog .btn { padding-inline: 10px; }
 
 body[data-workbench] .mobile-brush [data-action=undo] { flex: 0 0 var(--tap); }
 body[data-workbench] .mobile-brush [data-action=finish] { flex: 0 0 auto; }
+
+/* Header import is the primary action: same size as sibling header buttons, solid accent color only. */
+body[data-workbench] .head-actions .btn.header-import {
+  width: auto; padding-inline: 10px;
+  background: var(--color-accent); border-color: transparent; color: #fff;
+}
+body[data-workbench] .head-actions .btn.header-import:hover { background: var(--color-accent); opacity: .88; }

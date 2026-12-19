@@ -32,8 +32,8 @@ function historyButton() {
 }
 function header() {
   return '<header class="app-head"><div class="brand"><div class="mark">' + icon('logo') + '</div><h1>破框</h1></div>' +
-    '<div class="head-actions"><button type="button" class="btn header-import" data-action="open" aria-label="导入照片">' +
-    icon('folder') + '<span hidden>导入</span></button>' +
+    '<div class="head-actions"><button type="button" class="btn primary header-import" data-action="open" aria-label="导入照片">' +
+    icon('folder') + '<span>导入照片</span></button>' +
     '<button type="button" class="btn" data-action="export" disabled>导出</button>' +
     '<button type="button" class="btn icon-only more-button" popovertarget="editor-more" aria-controls="editor-more" aria-label="更多操作">' + icon('more') + '</button></div>' +
     '<div id="editor-more" class="editor-more" popover role="group" aria-label="更多操作">' +
@@ -531,10 +531,6 @@ function sync() {
   app.querySelector('.filename').hidden = !state.filename;
   app.querySelector('[data-photo-wrap]').hidden = !ready;
   app.querySelector('[data-empty]').hidden = ready || !!selectedID;
-  const headerImport = app.querySelector('.header-import');
-  const hasSelectedPhoto = Boolean(selectedID);
-  headerImport.querySelector('svg').toggleAttribute('hidden', hasSelectedPhoto);
-  headerImport.querySelector('span').hidden = !hasSelectedPhoto;
   const message = workspaceMessage(ready);
   const status = app.querySelector('[data-workspace-status]');
   if (status.textContent !== message) status.textContent = message;
