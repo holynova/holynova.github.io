@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-20",
-  "totalRepos": 188,
+  "totalRepos": 189,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1256,6 +1256,25 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "paper-flow",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "纸间 · Paper Flow",
+            "en": "Paper Flow"
+          },
+          "desc": {
+            "zh": "121 本豆瓣已读纸质书的 3D 书流陈列与拟真翻页短评手记：平装书脊光影、丝滑直开过渡、平铺检索与离线二维码分享卡。",
+            "en": "Interactive 3D paperback bookshelf and realistic 2.5D page-curl reading archive for 121 Douban books, featuring tile search and offline QR share cards."
+          },
+          "url": "https://github.com/holynova/paper-flow",
+          "homepage": "https://paper-flow.xiaosang.cc/",
+          "screenshot": "screenshots/paper-flow.png",
+          "pushed_at": "2026-12-20",
+          "commit_time": "2026-12-20T13:01:00+08:00",
+          "hidden": false,
+          "action": "web"
+        },
         {
           "name": "odd-stitches",
           "lang": "JavaScript",
