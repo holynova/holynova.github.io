@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-21",
-  "totalRepos": 189,
+  "totalRepos": 190,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -128,6 +128,25 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "peter-hessler-newyorker-archive",
+          "title": {
+            "zh": "何伟《纽约客》二十七年全集",
+            "en": "Peter Hessler × The New Yorker Archive"
+          },
+          "lang": "TypeScript",
+          "desc": {
+            "zh": "收录何伟（Peter Hessler）2000–2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊、23 篇网刊），含期号、双标题对照、译著交叉索引与离线二维码分享卡。",
+            "en": "Complete chronological archive of all 89 Peter Hessler New Yorker pieces (2000–2026: 66 print, 23 web) with headline diffs, Chinese translation index, and offline QR share cards."
+          },
+          "url": "https://github.com/holynova/peter-hessler-newyorker-archive",
+          "homepage": "https://peter-hessler-newyorker-archive.xiaosang.cc/",
+          "screenshot": "screenshots/peter-hessler-newyorker-archive.png",
+          "pushed_at": "2026-12-21",
+          "commit_time": "2026-12-21T01:01:00+08:00",
+          "hidden": false,
+          "action": "read"
+        },
         {
           "name": "dong-qichang-art",
           "title": {

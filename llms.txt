@@ -25,6 +25,8 @@
 
 ## 纯内容网站
 
+- [何伟《纽约客》二十七年全集](https://peter-hessler-newyorker-archive.xiaosang.cc/): 收录何伟（Peter Hessler）2000–2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊、23 篇网刊），含期号、双标题对照、译著交叉索引与离线二维码分享卡。
+  EN: Complete chronological archive of all 89 Peter Hessler New Yorker pieces (2000–2026: 66 print, 23 web) with headline diffs, Chinese translation index, and offline QR share cards.
 - [董其昌艺术全览图志](https://tools.xiaosang.cc/dong-qichang-art/): 以交互图表与 17 幅博物馆原作高清图版全景拆解董其昌（1555–1636）南北宗画论、笔墨势法、书画交融与传世《关山雪霁图卷》。
   EN: An interactive visual monograph exploring Dong Qichang (1555–1636) through data charts, 17 museum plates, Southern–Northern Schools theory, and a full-bleed handscroll viewer.
 - [八大山人艺术全览图志](https://tools.xiaosang.cc/bada-shanren-art/): 以交互图表与 17 幅博物馆馆藏原作全景梳理朱耷（1626–1705）生平年表、白眼美学、留白构图、花鸟山水与传世《鱼鸭图卷》。
