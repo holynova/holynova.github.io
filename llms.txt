@@ -158,8 +158,8 @@
   EN: Interactive 3D paperback bookshelf and realistic 2.5D page-curl reading archive for 121 Douban books, featuring tile search and offline QR share cards.
 - [怪诞刺绣社](https://odd-stitches.xiaosang.cc/): 175 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。
   EN: Explore 175 surreal patch illustrations. Search the stitched captions, zoom in on the threadwork, and save favorites or download originals.
-- [大调转小调](https://piano-modes.xiaosang.cc/): 把熟悉的钢琴曲，一键从大调变成小调。12 首经典曲目实时无缝切换大调与小调，支持乐句自动切调与卡通互动琴键。
-  EN: Play 12 famous piano pieces and morph seamlessly across Major, Natural Minor, and Harmonic Minor with phrase-synced auto-morph, Yamaha C5 grand samples, and cartoon keys.
+- [大调转小调](https://piano-modes.xiaosang.cc/): 把熟悉的钢琴曲，一键从大调变成小调。32 首经典曲目（含 24 首大师真人实录）实时无缝切换大调与小调，支持乐句自动切调、中英双语与卡通互动琴键。
+  EN: Flip 32 famous piano classics (including 24 master concert recordings) seamlessly between Major and Minor with phrase-synced auto-morph, Yamaha C5 samples, and bilingual UI.
 - [微景观测站](https://pelagic-weather-station.xiaosang.cc/): 可旋转的 Three.js 微景，涵盖自然、奇幻和末日三个系列，共 13 个场景、52 种动态状态，配有独立环境声。
   EN: Explore 13 interactive Three.js dioramas across nature, fantasy, and the aftermath, with 52 animated states and ambient sound.
 - [方格印像](https://tools.xiaosang.cc/fangge-avatar/): 把照片或自选人像做成方格、单色网点或四色套印头像，支持手势构图、自动抠图与透明 PNG。
