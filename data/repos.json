@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-20",
+  "lastUpdated": "2026-12-21",
   "totalRepos": 189,
   "categories": [
     {
@@ -1283,14 +1283,14 @@
             "en": "Odd Stitches"
           },
           "desc": {
-            "zh": "125 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。",
-            "en": "Explore 125 surreal patch illustrations. Search the stitched captions, zoom in on the threadwork, and save favorites or download originals."
+            "zh": "175 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。",
+            "en": "Explore 175 surreal patch illustrations. Search the stitched captions, zoom in on the threadwork, and save favorites or download originals."
           },
           "url": "https://github.com/holynova/odd-stitches",
           "homepage": "https://odd-stitches.xiaosang.cc/",
           "screenshot": "screenshots/odd-stitches.png",
-          "pushed_at": "2026-12-20",
-          "commit_time": "2026-12-20T12:52:48+08:00",
+          "pushed_at": "2026-12-21",
+          "commit_time": "2026-12-21T00:00:43+08:00",
           "hidden": false,
           "action": "web"
         },
