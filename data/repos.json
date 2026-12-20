@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-20",
-  "totalRepos": 187,
+  "totalRepos": 188,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1804,6 +1804,24 @@
         "en": "AI Tools"
       },
       "repos": [
+        {
+          "name": "magic-prompts",
+          "title": {
+            "zh": "神奇提示词",
+            "en": "Magic Prompts"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "精选 67 条高杠杆 AI 提示词工作台，含 38 条英文原句中译、实时检索、分类筛选、一键复制与离线二维码分享卡。",
+            "en": "Curated minimalist workbench of 67 high-leverage AI prompts with 38 Chinese translations, instant search, one-click copy, and offline QR share cards."
+          },
+          "url": "https://github.com/holynova/magic-prompts",
+          "homepage": "https://tools.xiaosang.cc/magic-prompts/",
+          "screenshot": "screenshots/magic-prompts.png",
+          "pushed_at": "2026-12-20",
+          "commit_time": "2026-12-20T12:55:43+08:00",
+          "hidden": false
+        },
         {
           "name": "ai-slop-fieldguide",
           "lang": "JavaScript",
