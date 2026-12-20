@@ -306,6 +306,20 @@
         "favicon.svg",
         "styles.css"
       ]
+    },
+    {
+      "slug": "magic-prompts",
+      "title": "神奇提示词",
+      "commit": "7c8ee479e9321483c9428b46d1c7efda484bf52b",
+      "artifact": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "prompts-data.js",
+        "favicon.svg",
+        "assets/qr.png",
+        "assets/screenshot.png"
+      ]
     }
   ]
 }
