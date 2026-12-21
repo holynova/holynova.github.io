@@ -25,8 +25,8 @@
 
 ## 纯内容网站
 
-- [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，三辑 110 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。
-  EN: Explore 110 AI-generated scenes in three volumes, from saucepan headphones to moon repairs. Search by number, shuffle, save favorites or download a QR card for any picture.
+- [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，五辑 210 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。
+  EN: Explore 210 AI-generated scenes in five volumes, from saucepan headphones to moon repairs. Search by number, shuffle, save favorites or download a QR card for any picture.
 - [何伟《纽约客》二十七年全集](https://peter-hessler-newyorker-archive.xiaosang.cc/): 收录何伟（Peter Hessler）2000–2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊、23 篇网刊），含期号、双标题对照、译著交叉索引与离线二维码分享卡。
   EN: Complete chronological archive of all 89 Peter Hessler New Yorker pieces (2000–2026: 66 print, 23 web) with headline diffs, Chinese translation index, and offline QR share cards.
 - [董其昌艺术全览图志](https://tools.xiaosang.cc/dong-qichang-art/): 以交互图表与 17 幅博物馆原作高清图版全景拆解董其昌（1555–1636）南北宗画论、笔墨势法、书画交融与传世《关山雪霁图卷》。
