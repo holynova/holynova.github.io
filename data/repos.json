@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-22",
-  "totalRepos": 192,
+  "totalRepos": 193,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1293,6 +1293,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "falling-text-physics",
+          "lang": "TypeScript",
+          "title": {
+            "zh": "落字 · 真实物理文字实验室",
+            "en": "Falling Text Physics"
+          },
+          "desc": {
+            "zh": "基于 Matter.js 的空白页真实刚体落字实验：静止 1 秒后墙体塌陷，内置 7 种物理模式、自定义文字排版、实时调参面板与离线二维码分享卡",
+            "en": "Blank-page 2D rigid-body text physics lab powered by Matter.js: 1s wall collapse, 7 physics modes, custom typography, live parameter tuning, and offline QR share cards"
+          },
+          "url": "https://github.com/holynova/falling-text-physics",
+          "homepage": "https://tools.xiaosang.cc/falling-text-physics/",
+          "screenshot": "screenshots/falling-text-physics.png",
+          "pushed_at": "2026-12-22",
+          "commit_time": "2026-12-22T11:57:40+08:00",
+          "hidden": false
+        },
         {
           "name": "poker-card-studio",
           "lang": "TypeScript",

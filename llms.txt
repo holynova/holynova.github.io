@@ -158,6 +158,8 @@
 
 ## 创意视觉
 
+- [落字 · 真实物理文字实验室](https://tools.xiaosang.cc/falling-text-physics/): 基于 Matter.js 的空白页真实刚体落字实验：静止 1 秒后墙体塌陷，内置 7 种物理模式、自定义文字排版、实时调参面板与离线二维码分享卡
+  EN: Blank-page 2D rigid-body text physics lab powered by Matter.js: 1s wall collapse, 7 physics modes, custom typography, live parameter tuning, and offline QR share cards
 - [poker-card-studio](https://poker-card-studio.xiaosang.cc/): 3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影
   EN: 3D WebGL playing card choreography studio with 12 zero-clipping acts, Yaoji classic deck, 5 studio lighting rigs, and real-time SSCS/HBAO shadows
 - [纸间 · Paper Flow](https://paper-flow.xiaosang.cc/): 121 本豆瓣已读纸质书的 3D 书流陈列与拟真翻页短评手记：平装书脊光影、丝滑直开过渡、平铺检索与离线二维码分享卡。
