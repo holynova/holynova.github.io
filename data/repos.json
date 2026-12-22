@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-21",
-  "totalRepos": 191,
+  "lastUpdated": "2026-12-22",
+  "totalRepos": 192,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1293,6 +1293,20 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "poker-card-studio",
+          "lang": "TypeScript",
+          "desc": {
+            "zh": "3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影",
+            "en": "3D WebGL playing card choreography studio with 12 zero-clipping acts, Yaoji classic deck, 5 studio lighting rigs, and real-time SSCS/HBAO shadows"
+          },
+          "url": "https://github.com/holynova/poker-card-studio",
+          "homepage": "https://poker-card-studio.xiaosang.cc/",
+          "screenshot": "screenshots/poker-card-studio.png",
+          "pushed_at": "2026-12-22",
+          "commit_time": "2026-12-22T11:55:03+08:00",
+          "hidden": false
+        },
         {
           "name": "paper-flow",
           "lang": "JavaScript",

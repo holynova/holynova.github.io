@@ -158,6 +158,8 @@
 
 ## 创意视觉
 
+- [poker-card-studio](https://poker-card-studio.xiaosang.cc/): 3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影
+  EN: 3D WebGL playing card choreography studio with 12 zero-clipping acts, Yaoji classic deck, 5 studio lighting rigs, and real-time SSCS/HBAO shadows
 - [纸间 · Paper Flow](https://paper-flow.xiaosang.cc/): 121 本豆瓣已读纸质书的 3D 书流陈列与拟真翻页短评手记：平装书脊光影、丝滑直开过渡、平铺检索与离线二维码分享卡。
   EN: Interactive 3D paperback bookshelf and realistic 2.5D page-curl reading archive for 121 Douban books, featuring tile search and offline QR share cards.
 - [怪诞刺绣社](https://odd-stitches.xiaosang.cc/): 175 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。
