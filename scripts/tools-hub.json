@@ -320,6 +320,12 @@
         "assets/qr.png",
         "assets/screenshot.png"
       ]
+    },
+    {
+      "slug": "falling-text-physics",
+      "title": "落字 · 真实物理文字实验室",
+      "commit": "043ef2eccd2d86ad6f46f69a64a16dac1d0ee920",
+      "artifact": "dist/"
     }
   ]
 }
