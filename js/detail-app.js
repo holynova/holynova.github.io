@@ -833,10 +833,14 @@
     const external = 'target="_blank" rel="noopener noreferrer"';
     const screenshot = repo.cover || repo.screenshot || '';
     const webp = /\.(png|jpe?g)$/i.test(screenshot) ? screenshot.replace(/\.(png|jpe?g)$/i, '.webp') : '';
+    const poster = webp || screenshot;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const loading = index < 2 ? 'loading="eager"' : 'loading="lazy" decoding="async"';
-    const mediaHtml = screenshot && imageTarget
-      ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><picture class="card-picture">${webp ? `<source srcset="${escapeHtml(webp)}" type="image/webp">` : ''}<img src="${escapeHtml(screenshot)}" alt="" class="card-demo-image" width="400" height="250" ${loading} ${index === 0 ? 'fetchpriority="high"' : ''}></picture></a>`
-      : `<div class="card-name-placeholder"><span class="placeholder-repo-name">${title}</span></div>`;
+    const mediaHtml = repo.video && imageTarget && !reducedMotion
+      ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><video class="card-demo-image" autoplay loop muted playsinline preload="metadata" src="${escapeHtml(repo.video)}" ${poster ? `poster="${escapeHtml(poster)}"` : ''} width="400" height="250"></video></a>`
+      : screenshot && imageTarget
+        ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><picture class="card-picture">${webp ? `<source srcset="${escapeHtml(webp)}" type="image/webp">` : ''}<img src="${escapeHtml(screenshot)}" alt="" class="card-demo-image" width="400" height="250" ${loading} ${index === 0 ? 'fetchpriority="high"' : ''}></picture></a>`
+        : `<div class="card-name-placeholder"><span class="placeholder-repo-name">${title}</span></div>`;
 
     card.innerHTML = `
       <div class="card-meta-header">
@@ -855,29 +859,48 @@
       </div>`;
     const imageLink = card.querySelector('.card-image-link');
     if (imageLink) {
-      const image = imageLink.querySelector('.card-demo-image');
-      if (image) {
+      const media = imageLink.querySelector('.card-demo-image');
+      if (media && media.tagName === 'VIDEO') {
+        if (poster) {
+          imageLink.style.setProperty('--card-image', `url("${poster.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}")`);
+          const posterImg = new Image();
+          posterImg.decoding = 'async';
+          posterImg.src = poster;
+          applyMediaPalette(imageLink, posterImg);
+        }
+        media.addEventListener('error', () => {
+          if (screenshot) {
+            const fallback = document.createElement('img');
+            fallback.src = screenshot;
+            fallback.alt = '';
+            fallback.className = 'card-demo-image';
+            media.replaceWith(fallback);
+          } else {
+            imageLink.replaceWith(createNamePlaceholder('card-name-placeholder', repoTitle));
+          }
+        }, { once: true });
+      } else if (media) {
         const updateImageEffect = () => {
-          const imageSource = image.currentSrc || image.src;
+          const imageSource = media.currentSrc || media.src;
           const cssSafeImageSource = imageSource.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
           imageLink.style.setProperty('--card-image', `url("${cssSafeImageSource}")`);
-          applyMediaPalette(imageLink, image);
+          applyMediaPalette(imageLink, media);
         };
 
-        if (image.complete && image.naturalWidth) {
+        if (media.complete && media.naturalWidth) {
           updateImageEffect();
         } else {
-          image.addEventListener('load', updateImageEffect, { once: true });
+          media.addEventListener('load', updateImageEffect, { once: true });
         }
 
-        image.addEventListener('error', () => {
-          const source = image.closest('picture')?.querySelector('source');
+        media.addEventListener('error', () => {
+          const source = media.closest('picture')?.querySelector('source');
           if (source) {
             source.remove();
             return;
           }
-          if (repo.cover && repo.screenshot && image.getAttribute('src') !== repo.screenshot) {
-            image.src = repo.screenshot;
+          if (repo.cover && repo.screenshot && media.getAttribute('src') !== repo.screenshot) {
+            media.src = repo.screenshot;
             return;
           }
           imageLink.replaceWith(createNamePlaceholder('card-name-placeholder', repoTitle));

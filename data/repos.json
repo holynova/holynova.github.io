@@ -2522,18 +2522,19 @@
           "name": "shanghai-metro-night",
           "title": {
             "zh": "末班之后",
-            "en": "Shanghai Metro Night"
+            "en": "Shanghai & Beijing Metro Night"
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "末班之后：全屏上海地铁时间地图，收发车自动放映、事件弹幕与浅深色模式，覆盖 14 条线路、338 站",
-            "en": "Shanghai Metro Night: a full-screen map with opening-and-closing films, timed announcements and light/dark themes across 14 lines and 338 stations"
+            "zh": "末班之后：京沪地铁时间地图（上海 14 线 338 站、北京 27 线 411 站），含早间开线与夜间收车两段重点放映、全图自适应、禅模式、采集日期核验与 AI 更新提示词",
+            "en": "Shanghai & Beijing Metro Night: full-screen timetable schematic across 14 Shanghai lines (338 stations) and 27 Beijing lines (411 stations), with morning/evening transition presets, fast-skip film playback, Zen mode, and freshness verification"
           },
           "url": "https://github.com/holynova/shanghai-metro-night",
           "homepage": "https://xiaosang.cc/shanghai-metro-night/",
           "screenshot": "screenshots/shanghai-metro-night.png",
-          "pushed_at": "2026-11-16",
-          "commit_time": "2026-11-16T22:16:23+08:00",
+          "video": "screenshots/shanghai-metro-night.mp4",
+          "pushed_at": "2026-12-22",
+          "commit_time": "2026-12-22T22:53:42+08:00",
           "hidden": false,
           "action": "web"
         },

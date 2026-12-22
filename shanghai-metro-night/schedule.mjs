@@ -1,9 +1,11 @@
 import data from './official-data.mjs';
+import beijingData from './beijing-data.mjs';
 import {lines} from './network.mjs';
-export {data};
+export {data,beijingData};
 export function parseTime(s){if(!s||s.includes('到达')||!s.match(/\d\d:\d\d/))return null;const [h,m]=s.match(/\d\d:\d\d/)[0].split(':').map(Number);return h*60+m+(s.includes('次')?1440:0);}
-export function dateShift(date,days){return new Date(Date.parse(date+'T12:00:00Z')+days*86400000).toISOString().slice(0,10);}
-export function extended(date){return [5,6].includes(new Date(date+'T12:00:00Z').getUTCDay());}
+const shiftCache=new Map(),extCache=new Map();
+export function dateShift(date,days){const k=`${date}|${days}`;let v=shiftCache.get(k);if(!v){v=new Date(Date.parse(date+'T12:00:00Z')+days*86400000).toISOString().slice(0,10);shiftCache.set(k,v);}return v;}
+export function extended(date){let v=extCache.get(date);if(v===undefined){v=[5,6].includes(new Date(date+'T12:00:00Z').getUTCDay());extCache.set(date,v);}return v;}
 export function todayShanghai(date=new Date()){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);}
 function dayWindow(line,i,d,date){const row=data.lines[line]?.[i];if(!row)return null;let first,last,regularLast,extra=[],destination,notes=[];
  if(line==='1'){const north=d===1;first=parseTime(row[north?1:3]);const early=north?parseTime(row[2]):null;if(early!==null){first=Math.min(first,early);notes.push('清晨首班仅到上海火车站；往富锦路首班 '+row[1]);}last=parseTime(row[extended(date)?north?6:7:north?4:5]);destination=north?'富锦路':'莘庄';regularLast=last;}
@@ -60,3 +62,51 @@ const latest=candidates.reduce((a,b)=>a.last>b.last?a:b);return {first:Math.min(
 }
 export function edgeInfo(edge,date,minute){if(edge.line!=='10'){const l=lines.find(l=>l.id===edge.line),i=l.names.indexOf(edge.from),j=l.names.indexOf(edge.to);const d=edge.line==='4'?((i+1)%l.names.length===j?1:-1):Math.sign(j-i);const result=directionInfo(edge.line,i,d,date,minute);return {...result,directionLabel:edge.line==='4'?(d===1?'内圈':'外圈'):null};}
 const current=tenWindow(edge,date),previous=tenWindow(edge,dateShift(date,-1));if(!current)return {state:'unknown',reason:'数据待核实',notes:[],remaining:null};const carry=previous&&previous.last-1440>minute;const w=carry?previous:current;const t=carry?minute+1440:minute;const open=carry||(minute>=w.first&&minute<w.last),extraOnly=!!open&&t>=w.regularLast;return {...w,state:open?'open':'closed',reason:open?(extraOnly?'仅剩定点加班车':carry?'前一运营日服务延续':'仍在服务时段'):minute<current.first?'首班尚未开始':'本站该方向已收车',extraOnly,carry:!!carry,remaining:open?w.last-t:null};}
+
+const bjLineById=new Map(beijingData.lines.map(l=>[l.id,l]));
+const bjLineIndex=new Map(beijingData.lines.map(l=>[l.id,new Map(l.names.map((n,i)=>[n,i]))]));
+function beijingDirectionKey(lineObj,edge){
+ if(lineObj.id==='capital-airport'){
+  return (edge.from==='2号航站楼'&&edge.to==='三元桥')||(edge.from==='三元桥'&&edge.to==='东直门')||(edge.from==='东直门'&&edge.to==='北新桥')?'dn':'up';
+ }
+ const idx=bjLineIndex.get(lineObj.id);
+ if(lineObj.loop){
+  const i=idx.get(edge.from),j=idx.get(edge.to);
+  return (i+1)%lineObj.names.length===j?'up':'dn';
+ }
+ return idx.get(edge.to)>idx.get(edge.from)?'up':'dn';
+}
+function beijingDirectionLabel(lineObj,dirKey){
+ if(lineObj.id==='2')return dirKey==='up'?'外环（逆时针）':'内环（顺时针）';
+ if(lineObj.id==='10')return dirKey==='up'?'外环（顺时针）':'内环（逆时针）';
+ if(lineObj.id==='capital-airport')return dirKey==='up'?'往首都机场（T3→T2）':'返回市区（北新桥）';
+ return null;
+}
+function beijingDayWindow(edge,date){
+ const lineObj=bjLineById.get(edge.line);
+ const row=beijingData.timetables[edge.line]?.[edge.from];
+ if(!lineObj||!row)return null;
+ const dirKey=beijingDirectionKey(lineObj,edge);
+ const ent=row[dirKey];
+ if(!ent||ent.first==null)return null;
+ const candidates=[];
+ if(ent.last!=null)candidates.push({dest:ent.dest,last:ent.last,short:false});
+ for(const [hDest,hLast] of ent.half||[]){if(hLast!=null)candidates.push({dest:hDest,last:hLast,short:true});}
+ if(!candidates.length)return null;
+ const latest=candidates.reduce((a,b)=>b.last>a.last?b:a);
+ const notes=[];
+ if(latest.short&&ent.last!=null&&latest.last>ent.last){
+  notes.push(`全程往${ent.dest}末班 ${serviceTime(ent.last)}；之后部分列车终到 ${latest.dest}`);
+ }
+ if(beijingData.stationNotes?.[edge.from])notes.push(beijingData.stationNotes[edge.from]);
+ return {first:ent.first,last:latest.last,regularLast:latest.last,destination:latest.dest,notes,date,directionLabel:beijingDirectionLabel(lineObj,dirKey)};
+}
+export function beijingEdgeInfo(edge,date,minute){
+ const current=beijingDayWindow(edge,date),previous=beijingDayWindow(edge,dateShift(date,-1));
+ if(!current)return {state:'unknown',reason:'数据待核实',notes:[],remaining:null};
+ const carry=previous&&previous.last-1440>minute;
+ const w=carry?previous:current;
+ const t=carry?minute+1440:minute;
+ const open=carry||(minute>=current.first&&minute<current.last);
+ return {...w,state:open?'open':'closed',reason:open?(carry?'前一运营日服务延续':'仍在服务时段'):minute<current.first?'首班尚未开始':'本站该方向已收车',extraOnly:false,carry:!!carry,remaining:open?w.last-t:null};
+}
