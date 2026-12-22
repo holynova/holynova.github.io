@@ -326,6 +326,12 @@
       "title": "落字 · 真实物理文字实验室",
       "commit": "043ef2eccd2d86ad6f46f69a64a16dac1d0ee920",
       "artifact": "dist/"
+    },
+    {
+      "slug": "wattbar",
+      "title": "WattBar · Mac 充电功率状态栏工具",
+      "commit": "ca8758a38986e9f6310e878cb13720b687948c76",
+      "artifact": "site/"
     }
   ]
 }
