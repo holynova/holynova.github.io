@@ -310,15 +310,26 @@
     {
       "slug": "magic-prompts",
       "title": "神奇提示词",
-      "commit": "7c8ee479e9321483c9428b46d1c7efda484bf52b",
+      "commit": "beef08891580377f291f10763b976b54363901f9",
       "artifact": [
         "index.html",
         "styles.css",
         "app.js",
         "prompts-data.js",
         "favicon.svg",
+        "llms.txt",
         "assets/qr.png",
-        "assets/screenshot.png"
+        "assets/screenshot.png",
+        "assets/images/2107527180263829827_0.jpg",
+        "assets/images/2107527180263829827_1.jpg",
+        "assets/images/2111133080526495985_0.jpg",
+        "assets/images/2112736749281759566_0.jpg",
+        "assets/images/2113398433977659654_0.jpg",
+        "assets/images/2118017093677494706_0.jpg",
+        "assets/images/2118017093677494706_1.jpg",
+        "assets/images/2118416074601545968_0.jpg",
+        "assets/images/2127626859857002670_0.jpg",
+        "assets/images/2127626859857002670_1.jpg"
       ]
     },
     {
