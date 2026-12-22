@@ -874,6 +874,9 @@
             fallback.src = screenshot;
             fallback.alt = '';
             fallback.className = 'card-demo-image';
+            fallback.width = 400;
+            fallback.height = 250;
+            fallback.decoding = 'async';
             media.replaceWith(fallback);
           } else {
             imageLink.replaceWith(createNamePlaceholder('card-name-placeholder', repoTitle));

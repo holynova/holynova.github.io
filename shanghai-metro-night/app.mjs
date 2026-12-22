@@ -15,10 +15,10 @@ let showPlan=null,showWorker=null,fastForward=false,skippingPlateau=false,cueQue
 let drawn=[],nodes=new Map(),phaseCache={key:'',value:null};
 
 function el(tag,attrs,parent=$('map')){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;}
-function phases(){
- if(showPlan)return showPlan.phases;
- const key=`${city.id}|${date}`;
- if(phaseCache.key!==key){phaseCache={key,value:computeTransitionPhases(date,city.edges,city.edgeInfo)};}
+function phases(forDate=date){
+ if(showPlan&&forDate===date)return showPlan.phases;
+ const key=`${city.id}|${forDate}`;
+ if(phaseCache.key!==key){phaseCache={key,value:computeTransitionPhases(forDate,city.edges,city.edgeInfo)};}
  return phaseCache.value;
 }
 
@@ -239,7 +239,7 @@ function emitNextCue(){
  const line=city.lines.find(l=>l.id===first.line),node=document.createElement('div');
  node.className='danmaku-item';node.style.setProperty('--cue-color',line.color);node.style.top=`${4+(cueLane++%4)*5.2}%`;
  const names=group.map(c=>city.lineLabel(city.lines.find(l=>l.id===c.line))).join('、');
- node.textContent=`${timeLabel(first.minute)}  ${names} · ${first.text}`;
+ node.textContent=`${first.minute>=1440?'次日 ':''}${timeLabel(first.minute)}  ${names} · ${first.text}`;
  $('danmaku').append(node);$('show-announcement').textContent=node.textContent;
  node.addEventListener('animationend',()=>node.remove(),{once:true});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>node.remove(),5500);
@@ -258,8 +258,7 @@ function setPresetTicks(mode,min,max){
 
 function applyRange(mode,moveClock=true){
  rangeMode=mode;
- const p=phases();
- const next=applyRangeMode(date,minute,mode,p);
+ const next=applyRangeMode(date,minute,mode,d=>phases(d));
  if(moveClock){date=next.date;minute=next.minute;}
  $('slider').min=next.min;$('slider').max=next.max;
  setPresetTicks(mode,next.min,next.max);

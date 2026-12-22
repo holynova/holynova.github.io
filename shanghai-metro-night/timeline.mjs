@@ -9,14 +9,15 @@ export function changeRange(date,minute,night){
 }
 export function applyRangeMode(date,minute,mode,phases){
  const actual=effectiveDate(date,minute),clock=minute%1440;
- if(mode==='morning'&&phases){
-  const {start,end}=phases.morning;
-  return {date:actual,minute:start,min:start,max:end};
+ const resolve=typeof phases==='function'?phases:()=>phases;
+ if(mode==='morning'){
+  const p=resolve(actual);
+  if(p){const {start,end}=p.morning;return {date:actual,minute:start,min:start,max:end};}
  }
- if(mode==='evening'&&phases){
-  const {start,end}=phases.evening;
+ if(mode==='evening'){
   const shifted=clock<=120?dateShift(actual,-1):actual;
-  return {date:shifted,minute:start,min:start,max:end};
+  const p=resolve(shifted);
+  if(p){const {start,end}=p.evening;return {date:shifted,minute:start,min:start,max:end};}
  }
  if(mode==='night'){
   const next=changeRange(date,minute,true);
