@@ -225,8 +225,8 @@
 
 ## AI 工具
 
-- [神奇提示词](https://tools.xiaosang.cc/magic-prompts/): 精选 67 条高杠杆 AI 提示词工作台，含 38 条英文原句中译、实时检索、分类筛选、一键复制与离线二维码分享卡。
-  EN: Curated minimalist workbench of 67 high-leverage AI prompts with 38 Chinese translations, instant search, one-click copy, and offline QR share cards.
+- [神奇提示词](https://tools.xiaosang.cc/magic-prompts/): 精选 140 条高杠杆 AI 提示词与 @poteto 实战手册，涵盖 Next Token 播客与 X 开发者实践，支持实时检索、双语对照与二维码分享卡。
+  EN: Curated bilingual workbench of 140 high-leverage AI prompts, @poteto engineering field notes, Next Token podcast workflows, and X builder practices.
 - [AI Slop 观察图鉴](https://ai-slop-fieldguide.xiaosang.cc/): 逐项对照 60 个中文样本的原稿和修改稿，8 条关联真实事件或研究。
   EN: Compare 60 Chinese examples and their revisions, including eight linked to real events or studies.
 - [风格样本室](https://preference-atlas.xiaosang.cc/): 比较中文写作、界面、配色等 8 个主题的 96 个样本，把评分和备注整理成给 AI 的个人风格指南。
