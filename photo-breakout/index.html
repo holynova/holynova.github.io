@@ -18,42 +18,42 @@
   <input type="file" id="local-file" accept="image/*" multiple hidden>
   <dialog id="guide-dialog" aria-labelledby="guide-title">
     <div class="dialog-head">
-      <h2 id="guide-title">三步做一张破框图</h2>
-      <form method="dialog"><button class="btn" aria-label="关闭教程">关闭</button></form>
+      <h2 id="guide-title" data-i18n="guideTitle">三步做一张破框图</h2>
+      <form method="dialog"><button class="btn" data-i18n="close" data-i18n-aria="closeGuide" aria-label="关闭教程">关闭</button></form>
     </div>
     <ol class="guide-steps">
       <li>
-        <img src="./sample/snow.jpg" alt="还没加网格的原图" width="240" height="240" loading="lazy">
-        <strong>1. 导入照片</strong>
-        <p>选一张或多张人像照片。</p>
+        <img src="./sample/snow.jpg" data-i18n-alt="altOriginal" alt="还没加网格的原图" width="240" height="240" loading="lazy">
+        <strong data-i18n="step1Title">1. 导入照片</strong>
+        <p data-i18n="step1Body">选一张或多张人像照片。</p>
       </li>
       <li>
-        <img src="./sample/guide-mask.webp" alt="绿色覆盖已选中的人物" width="240" height="240" loading="lazy">
-        <strong>2. 调整效果</strong>
-        <p>识别人物后会直接显示网格。可调格数，也可在「抠图」中修整。</p>
+        <img src="./sample/guide-mask.webp" data-i18n-alt="altMask" alt="绿色覆盖已选中的人物" width="240" height="240" loading="lazy">
+        <strong data-i18n="step2Title">2. 调整效果</strong>
+        <p data-i18n="step2Body">识别人物后会直接显示网格。可调格数，也可在「抠图」中修整。</p>
       </li>
       <li>
-        <img src="./sample/guide-result.webp" alt="人物挡在白色网格前的成品" width="240" height="240" loading="lazy">
-        <strong>3. 保存成品</strong>
-        <p>确认网格效果后，点「导出」。</p>
+        <img src="./sample/guide-result.webp" data-i18n-alt="altResult" alt="人物挡在白色网格前的成品" width="240" height="240" loading="lazy">
+        <strong data-i18n="step3Title">3. 保存成品</strong>
+        <p data-i18n="step3Body">确认网格效果后，点「导出」。</p>
       </li>
     </ol>
     <div class="guide-footer">
-      <p class="subtle">在本机处理 · 历史保存在此浏览器</p>
-      <button class="btn primary" type="button" data-guide-import>导入我的照片</button>
+      <p class="subtle" data-i18n="localNote">在本机处理 · 历史保存在此浏览器</p>
+      <button class="btn primary" type="button" data-guide-import data-i18n="guideImport">导入我的照片</button>
     </div>
   </dialog>
   <dialog id="share-dialog" aria-labelledby="share-title">
     <div class="dialog-head">
-      <h2 id="share-title">分享破框</h2>
-      <form method="dialog"><button class="btn" aria-label="关闭分享">关闭</button></form>
+      <h2 id="share-title" data-i18n="shareTitle">分享破框</h2>
+      <form method="dialog"><button class="btn" data-i18n="close" data-i18n-aria="closeShare" aria-label="关闭分享">关闭</button></form>
     </div>
-    <div class="share-preview"><canvas width="1080" height="1160" role="img" aria-label="破框三步功能示例和二维码" hidden></canvas></div>
-    <input class="share-link" type="url" readonly aria-label="工具链接">
+    <div class="share-preview"><canvas width="1080" height="1160" role="img" data-i18n-aria="shareCanvasLabel" aria-label="破框三步功能示例和二维码" hidden></canvas></div>
+    <input class="share-link" type="url" readonly data-i18n-aria="shareLinkLabel" aria-label="工具链接">
     <div class="dialog-actions">
-      <button class="btn" type="button" data-share="copy">复制链接</button>
-      <button class="btn primary" type="button" data-share="download" disabled>下载卡片</button>
-      <button class="btn" type="button" data-share="native" hidden>系统分享</button>
+      <button class="btn" type="button" data-share="copy" data-i18n="copyLink">复制链接</button>
+      <button class="btn primary" type="button" data-share="download" data-i18n="downloadCard" disabled>下载卡片</button>
+      <button class="btn" type="button" data-share="native" data-i18n="systemShare" hidden>系统分享</button>
     </div>
     <p class="subtle share-status" role="status"></p>
   </dialog>

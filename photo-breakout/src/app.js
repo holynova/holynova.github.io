@@ -2,6 +2,7 @@ import {estimatePortrait} from './segment.js';
 import {addPhoto, listPhotos, readFile, readMask, removePhoto, saveMask, savePhoto, setPhotoRemoval} from './history.js';
 import {downloadBlob} from './download.js';
 import {openShare} from './share.js';
+import {applyDocument, getLang, setLang, t} from './i18n.js';
 
 const icons = {
   more: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
@@ -28,79 +29,80 @@ function button(action, label, symbol, extra = '') {
 }
 function historyButton() {
   return '<button type="button" class="btn" data-action="toggleHistory" aria-controls="photo-history" hidden>' +
-    icon('history') + '历史 <span data-history-count></span></button>';
+    icon('history') + t('history') + ' <span data-history-count></span></button>';
 }
 function header() {
-  return '<header class="app-head"><div class="brand"><div class="mark">' + icon('logo') + '</div><h1>破框</h1></div>' +
-    '<div class="head-actions"><button type="button" class="btn primary header-import" data-action="open" aria-label="导入照片">' +
-    icon('folder') + '<span>导入照片</span></button>' +
-    '<button type="button" class="btn" data-action="export" disabled>导出</button>' +
-    '<button type="button" class="btn icon-only more-button" popovertarget="editor-more" aria-controls="editor-more" aria-label="更多操作">' + icon('more') + '</button></div>' +
-    '<div id="editor-more" class="editor-more" popover role="group" aria-label="更多操作">' +
-    button('original', '原图对比', 'eye') + historyButton() +
-    button('tutorial', '使用教程', 'guide') + button('share', '分享工具', 'share') + '</div></header>';
+  return '<header class="app-head"><div class="brand"><div class="mark">' + icon('logo') + '</div><h1>' + t('brand') + '</h1></div>' +
+    '<div class="head-actions"><button type="button" class="btn primary header-import" data-action="open" aria-label="' + t('importPhoto') + '">' +
+    icon('folder') + '<span>' + t('importButton') + '</span></button>' +
+    '<button type="button" class="btn" data-action="export" disabled>' + t('export') + '</button>' +
+    '<button type="button" class="btn lang-toggle" data-action="lang" aria-label="' + t('langToggleLabel') + '">' + t('langToggle') + '</button>' +
+    '<button type="button" class="btn icon-only more-button" popovertarget="editor-more" aria-controls="editor-more" aria-label="' + t('moreActions') + '">' + icon('more') + '</button></div>' +
+    '<div id="editor-more" class="editor-more" popover role="group" aria-label="' + t('moreActions') + '">' +
+    button('original', t('compareOriginal'), 'eye') + historyButton() +
+    button('tutorial', t('tutorial'), 'guide') + button('share', t('shareTool'), 'share') + '</div></header>';
 }
 function stepper(axis, label) {
-  return '<div class="layout-row"><span class="control-label">' + label + '</span><div class="stepper" role="group" aria-label="' + label + '数量">' +
-    '<button type="button" data-axis="' + axis + '" data-step="-1" aria-label="减少' + label + '数量">−</button>' +
+  return '<div class="layout-row"><span class="control-label">' + label + '</span><div class="stepper" role="group" aria-label="' + t('countLabel', {label}) + '">' +
+    '<button type="button" data-axis="' + axis + '" data-step="-1" aria-label="' + t('decreaseCount', {label}) + '">−</button>' +
     '<output data-count="' + axis + '" aria-live="polite"></output>' +
-    '<button type="button" data-axis="' + axis + '" data-step="1" aria-label="增加' + label + '数量">+</button></div></div>';
+    '<button type="button" data-axis="' + axis + '" data-step="1" aria-label="' + t('increaseCount', {label}) + '">+</button></div></div>';
 }
 function field(key, label, min, max, step) {
   return '<div class="field"><div class="range-label"><label for="' + key + '">' + label +
     '</label><output data-value="' + key + '" for="' + key + '"></output></div>' +
     '<input data-range="' + key + '" id="' + key + '" type="range" min="' + min + '" max="' + max + '" step="' + step + '"></div>';
 }
-const widthControl = () => field('width', '线宽', .3, 4, .1);
-const insetControl = () => field('inset', '外框内缩', 1, 18, .5);
+const widthControl = () => field('width', t('lineWidth'), .3, 4, .1);
+const insetControl = () => field('inset', t('frameInset'), 1, 18, .5);
 const fileName = () => '<div class="filename">' + icon('folder') + '<span data-filename></span></div>';
 function brushTools() {
-  return button('add', '保留', null) + button('erase', '擦除', null) +
-    button('undo', '撤销笔画', 'reset', 'icon-only') + button('finish', '查看网格效果', null, 'primary');
+  return button('add', t('keep'), null) + button('erase', t('erase'), null) +
+    button('undo', t('undoStroke'), 'reset', 'icon-only') + button('finish', t('viewGrid'), null, 'primary');
 }
 function preview() {
-  return '<section class="workstage" aria-label="照片预览"><div class="workspace-meta">' + fileName() +
+  return '<section class="workstage" aria-label="' + t('photoPreview') + '"><div class="workspace-meta">' + fileName() +
     '<p class="subtle workspace-status" role="status" data-workspace-status></p></div>' +
     '<div class="main-image"><div class="image-wrap" data-photo-wrap hidden>' +
-    '<canvas data-image="result" role="img" aria-label="照片预览" tabindex="-1"></canvas>' +
+    '<canvas data-image="result" role="img" aria-label="' + t('photoPreview') + '" tabindex="-1"></canvas>' +
     '<span class="brush-cursor" data-brush-cursor aria-hidden="true"></span></div>' +
     '<div class="removal-recovery" hidden><span data-removal-message role="status"></span>' +
-    button('restore', '撤销', null) + '</div>' +
-    '<p id="mask-keys" class="sr-only">用方向键移动画笔，按空格落笔。按住 Shift 可加快移动。按 Tab 退出画布。</p>' +
+    button('restore', t('undo'), null) + '</div>' +
+    '<p id="mask-keys" class="sr-only">' + t('maskKeys') + '</p>' +
     '<p class="sr-only" data-brush-position role="status"></p>' +
-    '<p class="subtle" data-empty>从顶栏导入照片，可一次选择多张</p></div>' +
-    '<section id="photo-history" class="history" aria-label="编辑历史" data-history hidden>' +
-    '<button type="button" class="btn history-arrow" data-history-step="-1" aria-label="上一页历史" hidden>‹</button>' +
+    '<p class="subtle" data-empty>' + t('emptyHint') + '</p></div>' +
+    '<section id="photo-history" class="history" aria-label="' + t('editHistory') + '" data-history hidden>' +
+    '<button type="button" class="btn history-arrow" data-history-step="-1" aria-label="' + t('prevHistory') + '" hidden>‹</button>' +
     '<div class="filmstrip" data-filmstrip></div>' +
-    '<button type="button" class="btn history-arrow" data-history-step="1" aria-label="下一页历史" hidden>›</button>' +
-    '<button type="button" class="btn text" data-action="remove">从历史移除</button></section></section>';
+    '<button type="button" class="btn history-arrow" data-history-step="1" aria-label="' + t('nextHistory') + '" hidden>›</button>' +
+    '<button type="button" class="btn text" data-action="remove">' + t('removeFromHistory') + '</button></section></section>';
 }
 function footer() {
   return '<footer class="editor-footer subtle"><a href="https://github.com/holynova/photo-breakout">GitHub</a><span class="numbers">' + stage.dataset.version + '</span></footer>';
 }
 function subject() {
   return '<div class="subject-card"><span class="subject-icon">' + icon('person') + '</span>' +
-    '<strong>人物抠图</strong><span class="subtle" role="status" data-mask-status></span></div>';
+    '<strong>' + t('subjectCutout') + '</strong><span class="subtle" role="status" data-mask-status></span></div>';
 }
-const tools = {grid: ['网格', 'grid'], mask: ['抠图', 'brush']};
+const tools = {grid: ['grid', 'grid'], mask: ['cutout', 'brush']};
 function gridTools() {
-  return '<div class="layout-controls">' + stepper('rows', '横格') + stepper('columns', '竖格') + '</div>' +
+  return '<div class="layout-controls">' + stepper('rows', t('rows')) + stepper('columns', t('columns')) + '</div>' +
     '<div class="tool-sliders">' + widthControl() + insetControl() + '</div>';
 }
 function editor() {
   return '<div class="app work">' + header() + '<main class="workbody">' + preview() +
-    '<aside class="inspector" aria-label="调整面板">' +
-    '<div class="tool-head"><div class="tool-switch" role="group" aria-label="编辑工具">' +
-    Object.entries(tools).map(([key, [label, symbol]]) =>
-      '<button type="button" data-panel-button="' + key + '" aria-controls="tool-' + key + '">' + icon(symbol) + label + '</button>'
-    ).join('') + '</div><div class="tool-actions">' + button('reset', '重置网格', 'reset', 'icon-only') +
-    button('collapse', '收起编辑工具', 'down', 'icon-only') + '</div></div>' +
+    '<aside class="inspector" aria-label="' + t('inspector') + '">' +
+    '<div class="tool-head"><div class="tool-switch" role="group" aria-label="' + t('editorTools') + '">' +
+    Object.entries(tools).map(([key, [labelKey, symbol]]) =>
+      '<button type="button" data-panel-button="' + key + '" aria-controls="tool-' + key + '">' + icon(symbol) + t(labelKey) + '</button>'
+    ).join('') + '</div><div class="tool-actions">' + button('reset', t('resetGrid'), 'reset', 'icon-only') +
+    button('collapse', t('collapseTools'), 'down', 'icon-only') + '</div></div>' +
     '<div class="tool-panels">' +
     '<div id="tool-grid" class="tool-panel" data-panel="grid">' + gridTools() + '</div>' +
     '<div id="tool-mask" class="tool-panel" data-panel="mask" inert>' + subject() +
     '<div class="mobile-brush" data-brush-tools inert>' + brushTools() + '</div>' +
-    '<div class="mask-instruction" data-brush-tools inert><p class="subtle">涂抹照片，标记挡住白线的位置</p>' +
-    button('focusMask', '键盘修整', null, 'text') + '</div></div></div>' +
+    '<div class="mask-instruction" data-brush-tools inert><p class="subtle">' + t('maskInstruction') + '</p>' +
+    button('focusMask', t('keyboardTouchUp'), null, 'text') + '</div></div></div>' +
     footer() + '</aside></main></div>';
 }
 
@@ -119,12 +121,7 @@ const statusBar = document.getElementById('status');
 const fileInput = document.getElementById('local-file');
 const guide = document.getElementById('guide-dialog');
 const guideImport = guide.querySelector('[data-guide-import]');
-const maskStatusText = {
-  empty: '打开照片后自动识别',
-  preparing: '正在识别人像',
-  ready: '已选中人物',
-  manual: '可以用画笔标记人物',
-};
+const maskStatusKeys = {empty: 'maskEmpty', preparing: 'maskPreparing', ready: 'maskReady', manual: 'maskManual'};
 const entries = new Map();
 const thumbnailUrls = new Map();
 const pendingMasks = new Map();
@@ -203,7 +200,7 @@ function rememberPhoto(id) {
 function warnStorage(saved) {
   if (saved || warnedStorage) return;
   warnedStorage = true;
-  showStatus('无法保存到本机历史，部分更改只在当前页面保留');
+  showStatus(t('storageWarning'));
 }
 function saveSettings() {
   const id = selectedID;
@@ -268,7 +265,7 @@ async function openPhoto(id, {showTools = false} = {}) {
     if (revision !== photoRevision) return;
     state.maskStatus = 'empty';
     sync();
-    showStatus('无法读取这张照片，请尝试重新打开');
+    showStatus(t('readPhotoError'));
     return;
   }
   if (revision !== photoRevision) return;
@@ -308,14 +305,14 @@ async function openSample() {
     ]);
     if (revision !== photoRevision) return;
     showingSample = true;
-    state.filename = '示例照片';
+    state.filename = t('sampleName');
     state.maskStatus = 'ready';
     setPhoto(image);
     setMask(matte);
     if (state.panel === 'mask') state.brush = 'add';
     sync();
   } catch {
-    if (revision === photoRevision) showStatus('示例加载失败，可以打开自己的照片');
+    if (revision === photoRevision) showStatus(t('sampleLoadError'));
   }
 }
 function thumbnailFor(image) {
@@ -339,7 +336,7 @@ function refreshHistory({showSelected = false} = {}) {
     item.type = 'button';
     item.dataset.photo = entry.id;
     item.title = entry.name;
-    item.setAttribute('aria-label', '打开 ' + entry.name);
+    item.setAttribute('aria-label', t('openPhoto', {name: entry.name}));
     if (entry.thumbnail) {
       if (!thumbnailUrls.has(entry.id)) thumbnailUrls.set(entry.id, URL.createObjectURL(entry.thumbnail));
       const preview = new Image();
@@ -374,7 +371,7 @@ function syncRecovery() {
   recovery.hidden = !removal;
   if (!removal) return;
   const label = recovery.querySelector('[data-removal-message]');
-  const text = removal.entry.name + ' 已从历史移除';
+  const text = t('removedFromHistory', {name: removal.entry.name});
   if (label.textContent !== text) label.textContent = text;
   recovery.querySelector('[data-action=restore]').disabled = importing || removing;
 }
@@ -393,7 +390,7 @@ async function deleteSelected() {
   const removed = await setPhotoRemoval(id, undefined, removedAt);
   removing = false;
   if (!removed) {
-    showStatus('无法从历史移除，请重试');
+    showStatus(t('removeError'));
     return openPhoto(id);
   }
   entries.delete(id);
@@ -421,7 +418,7 @@ async function restoreRemoved() {
   pendingRemovals.delete(photo.id);
   if (!restored) {
     scheduleRemoval(entry);
-    showStatus('无法撤销移除，请重试');
+    showStatus(t('restoreError'));
     return sync();
   }
   entries.set(photo.id, photo);
@@ -429,7 +426,7 @@ async function restoreRemoved() {
   refreshHistory({showSelected: true});
   sync();
   stage.querySelector('.more-button').focus({preventScroll: true});
-  showStatus('已恢复照片和编辑记录');
+  showStatus(t('restored'));
 }
 function ratio() {
   const pad = Math.min(photo.width, photo.height) * state.inset / 100;
@@ -505,13 +502,13 @@ function queueRender() {
 function workspaceMessage(ready) {
   if (importing && importProgress) {
     const {current, total} = importProgress;
-    return total > 1 ? '正在读取照片 ' + current + ' / ' + total : '正在读取照片…';
+    return total > 1 ? t('readingPhotos', {current, total}) : t('readingPhoto');
   }
-  if (state.maskStatus === 'preparing') return ready ? '正在识别人像…' : '正在读取照片…';
-  if (state.original) return '正在查看原图，可切回网格效果';
-  if (state.maskStatus === 'manual') return '未自动选中人物，可以用画笔标记';
-  if (state.brush && state.maskStatus === 'ready' && !showingSample) return '人物已选中，可查看网格效果';
-  return '在本机处理 · 历史保存在此浏览器';
+  if (state.maskStatus === 'preparing') return ready ? t('detecting') : t('readingPhoto');
+  if (state.original) return t('viewingOriginal');
+  if (state.maskStatus === 'manual') return t('noSubject');
+  if (state.brush && state.maskStatus === 'ready' && !showingSample) return t('subjectReady');
+  return t('localNote');
 }
 function syncBrushPosition(announce = false) {
   const cursor = stage.querySelector('[data-brush-cursor]');
@@ -520,7 +517,7 @@ function syncBrushPosition(announce = false) {
   if (announce) {
     const x = Math.round(brushPosition.x * 100);
     const y = Math.round(brushPosition.y * 100);
-    stage.querySelector('[data-brush-position]').textContent = '横向 ' + x + '%，纵向 ' + y + '%';
+    stage.querySelector('[data-brush-position]').textContent = t('brushPosition', {x, y});
   }
 }
 function sync() {
@@ -552,7 +549,7 @@ function sync() {
     node.setAttribute('aria-pressed', node.dataset.photo === selectedID);
   });
   app.querySelectorAll('[data-filename]').forEach(node => node.textContent = state.filename);
-  app.querySelectorAll('[data-mask-status]').forEach(node => node.textContent = maskStatusText[state.maskStatus]);
+  app.querySelectorAll('[data-mask-status]').forEach(node => node.textContent = t(maskStatusKeys[state.maskStatus]));
   const toolsVisible = !phone.matches || mobileToolsOpen;
   app.querySelector('.tool-panels').hidden = !toolsVisible;
   app.querySelectorAll('[data-panel-button]').forEach(node => {
@@ -561,7 +558,7 @@ function sync() {
   app.querySelectorAll('[data-panel]').forEach(node => {
     node.inert = !toolsVisible || node.dataset.panel !== state.panel;
   });
-  app.querySelectorAll('[data-count]').forEach(node => node.value = state[node.dataset.count] + ' 格');
+  app.querySelectorAll('[data-count]').forEach(node => node.value = state[node.dataset.count] + t('countUnit'));
   app.querySelectorAll('[data-axis]').forEach(node => {
     const next = state[node.dataset.axis] + Number(node.dataset.step);
     node.disabled = !ready || removing || next < 1 || next > 12;
@@ -593,7 +590,7 @@ function sync() {
     node.dataset.edit = editing;
     node.tabIndex = editing ? 0 : -1;
     node.setAttribute('role', editing ? 'application' : 'img');
-    node.setAttribute('aria-label', editing ? '人物抠图画布' : '照片预览');
+    node.setAttribute('aria-label', editing ? t('maskCanvas') : t('photoPreview'));
     if (editing) node.setAttribute('aria-describedby', 'mask-keys');
     else node.removeAttribute('aria-describedby');
     syncBrushPosition();
@@ -603,16 +600,24 @@ function sync() {
 function exportImage() {
   if (!photo.dataset.ready) return;
   finishStroke();
-  const name = state.filename.replace(/\.[^.]+$/, '') + ' · 破框.png';
+  const name = state.filename.replace(/\.[^.]+$/, '') + t('exportSuffix');
   composite();
   result.toBlob(blob => {
-    if (!blob) return showStatus('无法生成 PNG');
+    if (!blob) return showStatus(t('pngError'));
     downloadBlob(blob, name);
-    showStatus('已生成 PNG');
+    showStatus(t('pngDone'));
   });
 }
 const actions = {
   open: () => fileInput.click(),
+  lang: () => {
+    setLang(getLang() === 'zh' ? 'en' : 'zh');
+    if (showingSample) state.filename = t('sampleName');
+    stage.innerHTML = editor();
+    setupMoreMenu();
+    updateLayout();
+    stage.querySelector('[data-action=lang]').focus({preventScroll: true});
+  },
   tutorial: () => guide.showModal(),
   toggleHistory: () => {
     historyOpen = !historyOpen;
@@ -738,7 +743,7 @@ fileInput.addEventListener('change', async () => {
     stage.querySelector('[data-filmstrip]').scrollLeft = 0;
   } else if (!selectedID && !showingSample) openSample();
   else sync();
-  if (failed) showStatus(failed + ' 张照片打不开，请尝试 JPG、PNG 或 WebP');
+  if (failed) showStatus(failed === 1 ? t('importFailedOne') : t('importFailedMany', {count: failed}));
   if (!persisted) warnStorage(false);
 });
 function endComparison() {
@@ -854,22 +859,24 @@ function showFirstVisitTutorial() {
   } catch { /* The editor still works without storage. */ }
 }
 
-stage.innerHTML = editor();
-const moreMenu = stage.querySelector('#editor-more');
-const moreTrigger = stage.querySelector('.more-button');
-const nativePopover = typeof moreMenu.showPopover === 'function';
+let moreMenu;
+let moreTrigger;
+const nativePopover = typeof HTMLElement.prototype.showPopover === 'function';
 
 function closeMoreMenu(returnFocus = false) {
   if (nativePopover) {
-    if (moreMenu.matches(':popover-open')) moreMenu.hidePopover();
-  } else {
+    if (moreMenu?.matches(':popover-open')) moreMenu.hidePopover();
+  } else if (moreMenu && moreTrigger) {
     moreMenu.hidden = true;
     moreTrigger.setAttribute('aria-expanded', 'false');
   }
-  if (returnFocus) moreTrigger.focus({preventScroll: true});
+  if (returnFocus) moreTrigger?.focus({preventScroll: true});
 }
 
-if (!nativePopover) {
+function setupMoreMenu() {
+  moreMenu = stage.querySelector('#editor-more');
+  moreTrigger = stage.querySelector('.more-button');
+  if (nativePopover) return;
   moreMenu.hidden = true;
   moreMenu.removeAttribute('popover');
   moreTrigger.setAttribute('aria-expanded', 'false');
@@ -877,13 +884,20 @@ if (!nativePopover) {
     moreMenu.hidden = !moreMenu.hidden;
     moreTrigger.setAttribute('aria-expanded', String(!moreMenu.hidden));
   });
+}
+
+if (!nativePopover) {
   document.addEventListener('pointerdown', event => {
-    if (!moreMenu.hidden && !moreMenu.contains(event.target) && !moreTrigger.contains(event.target)) closeMoreMenu();
+    if (moreMenu && !moreMenu.hidden && !moreMenu.contains(event.target) && !moreTrigger.contains(event.target)) closeMoreMenu();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !moreMenu.hidden) closeMoreMenu(true);
+    if (event.key === 'Escape' && moreMenu && !moreMenu.hidden) closeMoreMenu(true);
   });
 }
+
+applyDocument();
+stage.innerHTML = editor();
+setupMoreMenu();
 phone.addEventListener('change', updateLayout);
 updateLayout();
 const catalog = listPhotos().then(photos => {
