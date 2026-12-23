@@ -473,6 +473,10 @@
           "title": {
             "zh": "xiaosang AI图集",
             "en": "xiaosang AI Gallery"
+          },
+          "media": {
+            "width": 390,
+            "height": 844
           }
         },
         {
@@ -531,7 +535,11 @@
           "pushed_at": "2026-10-25",
           "commit_time": "2026-10-25T17:45:08+08:00",
           "hidden": false,
-          "action": "read"
+          "action": "read",
+          "media": {
+            "width": 800,
+            "height": 4806
+          }
         },
         {
           "name": "baking-variable-search",
@@ -546,7 +554,11 @@
           "pushed_at": "2026-10-25",
           "commit_time": "2026-10-25T17:42:08+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "media": {
+            "width": 800,
+            "height": 1731
+          }
         },
         {
           "name": "baking-encyclopedia",
@@ -561,7 +573,11 @@
           "pushed_at": "2026-10-25",
           "commit_time": "2026-10-25T17:39:41+08:00",
           "hidden": false,
-          "action": "read"
+          "action": "read",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "rock-in-pictures",
@@ -647,7 +663,11 @@
           "pushed_at": "2026-10-07",
           "commit_time": "2026-10-07T18:32:26+08:00",
           "hidden": false,
-          "action": "read"
+          "action": "read",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "translucent-toy-guard",
@@ -917,7 +937,11 @@
           "pushed_at": "2026-10-03",
           "commit_time": "2026-10-03T21:45:29+08:00",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "art-style-showcase",
@@ -1266,7 +1290,11 @@
           "hidden": false,
           "is_featured": true,
           "commit_time": "2026-11-15T23:53:07+08:00",
-          "action": "web"
+          "action": "web",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "game-rating-lookup",
@@ -1309,7 +1337,13 @@
           "screenshot": "screenshots/falling-text-physics.png",
           "pushed_at": "2026-12-22",
           "commit_time": "2026-12-22T11:57:40+08:00",
-          "hidden": false
+          "hidden": false,
+          "media": {
+            "preview": {
+              "type": "interactive",
+              "id": "falling-text"
+            }
+          }
         },
         {
           "name": "poker-card-studio",
@@ -1361,7 +1395,11 @@
           "pushed_at": "2026-12-21",
           "commit_time": "2026-12-21T00:00:43+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "piano-modes",
@@ -1460,7 +1498,11 @@
           "screenshot": "screenshots/band-name-radio.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:06+08:00",
-          "action": "web"
+          "action": "web",
+          "media": {
+            "width": 272,
+            "height": 560
+          }
         },
         {
           "name": "ucas-particles",
@@ -1478,7 +1520,11 @@
           "screenshot": "screenshots/ucas-particles.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:34+08:00",
-          "hidden": false
+          "hidden": false,
+          "media": {
+            "width": 1536,
+            "height": 1706
+          }
         },
         {
           "name": "beyond-the-print",
@@ -1569,6 +1615,13 @@
           "summary": {
             "zh": "任选 55 首曲目，看烟花随节奏绽开，照亮夜空，在湖面留下倒影。",
             "en": "Choose from 55 recordings and watch fireworks bloom in time with the music and shimmer across the lake."
+          },
+          "media": {
+            "preview": {
+              "type": "video",
+              "src": "previews/piano-fireworks.mp4",
+              "duration": 6
+            }
           }
         },
         {
@@ -1688,7 +1741,11 @@
           "commit_time": "2026-10-09T10:37:15+08:00",
           "hidden": false,
           "stars": 0,
-          "action": "web"
+          "action": "web",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "photo_align",
@@ -1927,7 +1984,11 @@
           "screenshot": "screenshots/ai-slop-fieldguide.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:06+08:00",
-          "action": "web"
+          "action": "web",
+          "media": {
+            "width": 259,
+            "height": 560
+          }
         },
         {
           "name": "preference-atlas",
@@ -1985,7 +2046,11 @@
           "screenshot": "screenshots/hospital-ocr.png",
           "pushed_at": "2026-10-15",
           "commit_time": "2026-10-15T05:21:42Z",
-          "hidden": false
+          "hidden": false,
+          "media": {
+            "width": 1265,
+            "height": 1270
+          }
         },
         {
           "name": "ask_all_ai",
@@ -2296,6 +2361,10 @@
           "title": {
             "zh": "齐行 · 等宽海报工坊",
             "en": "Typepress · Equal-width Posters"
+          },
+          "media": {
+            "width": 390,
+            "height": 844
           }
         },
         {
@@ -2447,6 +2516,10 @@
           "summary": {
             "zh": "OLED 暗房 3D 年鉴相册整理（Android APK + 桌面版），大视频诊断、焦点大图清理流与离线 260+ 城市解析。",
             "en": "OLED darkroom photo & video organizer with 3D yearbooks, large-video diagnostics, and offline city geocoding."
+          },
+          "media": {
+            "width": 1080,
+            "height": 2400
           }
         },
         {
@@ -2470,6 +2543,10 @@
           "summary": {
             "zh": "随机照片盲盒 + 刷自己的短视频 + 回到那天，支持 Web 在线体验与原生 Android APK 离线清理。",
             "en": "Turn photo decluttering into a randomized blind-box review with a vertical video feed on Web and native Android."
+          },
+          "media": {
+            "width": 780,
+            "height": 1688
           }
         },
         {
@@ -2493,6 +2570,10 @@
           "summary": {
             "zh": "全港 29 家米其林一星、知名名店与本地私藏一图总览，红磡出发随时导航。",
             "en": "29 vetted Hong Kong eateries mapped across Kowloon and Hong Kong Island with one-tap navigation."
+          },
+          "media": {
+            "width": 390,
+            "height": 844
           }
         },
         {
@@ -2785,7 +2866,11 @@
           "pushed_at": "2026-12-02",
           "commit_time": "2026-12-02T00:56:44+08:00",
           "hidden": false,
-          "action": "game"
+          "action": "game",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "warcraft-iii-survivors",
@@ -2804,7 +2889,11 @@
           "pushed_at": "2026-12-03",
           "commit_time": "2026-12-03T10:53:19+08:00",
           "hidden": false,
-          "action": "game"
+          "action": "game",
+          "media": {
+            "width": 390,
+            "height": 910
+          }
         },
         {
           "name": "bramble-brawl",
@@ -2823,7 +2912,11 @@
           "screenshot": "screenshots/bramble-brawl.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:31+08:00",
-          "action": "game"
+          "action": "game",
+          "media": {
+            "width": 259,
+            "height": 560
+          }
         },
         {
           "name": "game-shelf",
@@ -2869,6 +2962,15 @@
           "summary": {
             "zh": "在营地选好植物，再到三张地图里迎战尸潮。",
             "en": "Choose plants in camp, then take on zombie waves across three maps."
+          },
+          "media": {
+            "width": 390,
+            "height": 844,
+            "preview": {
+              "type": "video",
+              "src": "previews/plant-survivors-ui.mp4",
+              "duration": 6
+            }
           }
         },
         {
@@ -2922,7 +3024,11 @@
           "pushed_at": "2026-11-16",
           "commit_time": "2026-11-02T22:55:39+08:00",
           "hidden": false,
-          "action": "game"
+          "action": "game",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "24-solver",
@@ -3205,7 +3311,11 @@
             "en": "Iron Flank"
           },
           "screenshot": "screenshots/iron-flank.png",
-          "action": "game"
+          "action": "game",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "rogue-bastion",
@@ -3223,7 +3333,11 @@
             "en": "Rogue Bastion"
           },
           "screenshot": "screenshots/rogue-bastion.png",
-          "action": "game"
+          "action": "game",
+          "media": {
+            "width": 390,
+            "height": 844
+          }
         },
         {
           "name": "mobile-sensor-playground",

@@ -83,6 +83,13 @@
       languageToChinese: '切换为中文',
       themeToLight: '切换到浅色模式',
       themeToDark: '切换到深色模式',
+      previewPlay: '▶ 动态预览', previewPause: 'Ⅱ 暂停', previewUnavailable: '预览不可用',
+      previewPlayLabel: '播放 {name} 的动态预览', previewPauseLabel: '暂停 {name} 的动态预览',
+      previewUnavailableLabel: '{name} 的动态预览暂不可用',
+      previewTry: '▶ 轻量试玩', previewTryLabel: '打开 {name} 的轻量试玩',
+      miniLineOne: '让文字落下', miniLineTwo: '让想法飞起来', miniLabel: '轻量示意',
+      miniDrop: '释放', miniReset: '重置', miniClose: '关闭试玩',
+      originalImage: '完整图', originalImageLabel: '查看 {name} 的完整封面',
       heroSubtitle: '小桑的 {total} 个工程与设计作品'
     },
     en: {
@@ -115,6 +122,13 @@
       languageToChinese: '切换为中文',
       themeToLight: 'Switch to light mode',
       themeToDark: 'Switch to dark mode',
+      previewPlay: '▶ Preview', previewPause: 'Ⅱ Pause', previewUnavailable: 'Preview unavailable',
+      previewPlayLabel: 'Play motion preview of {name}', previewPauseLabel: 'Pause motion preview of {name}',
+      previewUnavailableLabel: 'Motion preview of {name} is unavailable',
+      previewTry: '▶ Try it', previewTryLabel: 'Open mini preview of {name}',
+      miniLineOne: 'Let words fall', miniLineTwo: 'Let ideas fly', miniLabel: 'Mini demo',
+      miniDrop: 'Drop', miniReset: 'Reset', miniClose: 'Close mini preview',
+      originalImage: 'Full image', originalImageLabel: 'View full cover of {name}',
       heroSubtitle: '{total} engineering and design projects by Xiaosang'
     }
   };
@@ -517,6 +531,7 @@
   // Load Data
   async function loadData(request = fetchCatalog()) {
     state.catalogStatus = 'loading';
+    window.PortfolioMedia?.clear(DOM.grid);
     DOM.grid.replaceChildren();
     DOM.grid.setAttribute('aria-busy', 'true');
     updateResultsSummary();
@@ -832,10 +847,12 @@
     const title = escapeHtml(repoTitle || repoName);
     const external = 'target="_blank" rel="noopener noreferrer"';
     const screenshot = repo.cover || repo.screenshot || '';
+    const mobilePoster = window.PortfolioMedia?.sameOriginPath(repo.media?.mobilePoster, 'screenshots');
+    const mobileSource = mobilePoster ? `<source media="(max-width: 639px)" srcset="${escapeHtml(mobilePoster)}">` : '';
     const webp = /\.(png|jpe?g)$/i.test(screenshot) ? screenshot.replace(/\.(png|jpe?g)$/i, '.webp') : '';
     const loading = index < 2 ? 'loading="eager"' : 'loading="lazy" decoding="async"';
     const mediaHtml = screenshot && imageTarget
-      ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><picture class="card-picture">${webp ? `<source srcset="${escapeHtml(webp)}" type="image/webp">` : ''}<img src="${escapeHtml(screenshot)}" alt="" class="card-demo-image" width="400" height="250" ${loading} ${index === 0 ? 'fetchpriority="high"' : ''}></picture></a>`
+      ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><picture class="card-picture">${mobileSource}${webp ? `<source srcset="${escapeHtml(webp)}" type="image/webp">` : ''}<img src="${escapeHtml(screenshot)}" alt="" class="card-demo-image" width="400" height="250" ${loading} ${index === 0 ? 'fetchpriority="high"' : ''}></picture></a>`
       : `<div class="card-name-placeholder"><span class="placeholder-repo-name">${title}</span></div>`;
 
     card.innerHTML = `
@@ -850,6 +867,7 @@
         <div class="card-action-links">
           ${imageTarget ? `<a href="${target}" ${external} class="card-action-btn card-live-demo-btn">${action} <span aria-hidden="true">↗</span></a>` : ''}
           ${repo.homepage && repo.url && repo.homepage !== repo.url ? `<a href="${escapeHtml(repo.url)}" ${external} class="card-action-btn card-github-btn" aria-label="GitHub · ${title}">GitHub</a>` : ''}
+          ${screenshot ? `<a class="card-original-link" href="${escapeHtml(screenshot)}" ${external} aria-label="${escapeHtml(t('originalImageLabel', { name: repoTitle }))}">${escapeHtml(t('originalImage'))}</a>` : ''}
           ${statusBadgeHtml}
         </div>
       </div>`;
@@ -873,7 +891,12 @@
         image.addEventListener('error', () => {
           const source = image.closest('picture')?.querySelector('source');
           if (source) {
-            source.remove();
+            const picture = image.closest('picture');
+            const activeSources = Array.from(picture.querySelectorAll('source'));
+            const current = activeSources.find(node => {
+              try { return new URL(node.srcset, document.baseURI).href === image.currentSrc; } catch { return false; }
+            });
+            (current || source).remove();
             return;
           }
           if (repo.cover && repo.screenshot && image.getAttribute('src') !== repo.screenshot) {
@@ -881,10 +904,12 @@
             return;
           }
           imageLink.replaceWith(createNamePlaceholder('card-name-placeholder', repoTitle));
+          card.querySelector('.card-original-link')?.remove();
         });
       }
     }
 
+    window.PortfolioMedia?.mount(card, repo, t, repoTitle);
     const likeButton = card.querySelector('.card-like-btn');
     if (likeButton) {
       likeButton.addEventListener('click', event => window.toggleLike(repoName, event));
@@ -984,6 +1009,7 @@
     if (state.catalogStatus !== 'ready') { updateResultsSummary(); return; }
     state.filteredRepos = getFilteredAndSortedRepos();
 
+    window.PortfolioMedia?.clear(DOM.grid);
     DOM.grid.innerHTML = '';
     state.renderedCount = 0;
     state.isLoadingMore = false;

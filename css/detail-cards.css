@@ -9,7 +9,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   pointer-events: none;
   z-index: 0;
@@ -1096,6 +1096,7 @@ html:has(.filter-sheet[open]) { overflow: hidden; }
 
 @media (max-width: 768px) {
   .site-wrapper { padding: 0 16px 40px; }
+  .progressive-blur-bg { width: calc(100% + 32px); }
   .site-header { padding: 0 16px; height: 58px; }
   .brand-pill { min-height: 44px; }
   .hero-section { padding: 18px 0 20px; }
@@ -1164,3 +1165,108 @@ html:has(.filter-sheet[open]) { overflow: hidden; }
     opacity: 0 !important;
   }
 }
+
+/* Responsive showcases. Keep original artwork fully visible, using the existing
+   tinted backplate instead of stretching or cutting screenshots. */
+.card-media-box.media-portrait { aspect-ratio: 4 / 3; }
+.card-media-box .card-demo-image { object-fit: contain; }
+.card-media-box .card-image-link::after,
+.detail-card:hover .card-media-box .card-image-link::after,
+.detail-card:focus-within .card-media-box .card-image-link::after { background: none; }
+.detail-card:hover .card-demo-image,
+.detail-card:focus-within .card-demo-image { filter: none; }
+.card-preview-button {
+  position: absolute;
+  z-index: 6;
+  right: 16px;
+  bottom: 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  background: rgba(15,16,19,.88);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.card-preview-button[hidden], .card-original-link[hidden] { display: none; }
+.card-preview-button:focus-visible,
+.card-original-link:focus-visible,
+.card-mini-controls button:focus-visible { outline: 2px solid #add7ff; outline-offset: 3px; }
+.card-original-link {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  text-decoration: none;
+}
+.has-portrait-media .card-original-link { display: inline-flex; }
+.card-original-link:hover { color: var(--text-primary); }
+.card-preview-button:disabled { opacity: .75; cursor: not-allowed; }
+.card-preview-video {
+  display: block;
+  position: absolute;
+  z-index: 4;
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  object-fit: contain;
+  opacity: 0;
+  border-radius: 12px;
+  background: #111216;
+  pointer-events: none;
+}
+.media-preview-open .card-preview-video { opacity: 1; }
+.card-mini-preview {
+  position: absolute;
+  z-index: 4;
+  inset: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f0eee8;
+  color: #20201e;
+}
+.card-mini-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.card-mini-words {
+  position: absolute;
+  inset: 15% 8px auto;
+  text-align: center;
+  font: 700 clamp(18px, 3.6vw, 28px)/1.4 Georgia, "Songti SC", serif;
+  letter-spacing: .02em;
+}
+.card-mini-words span { display: inline-block; }
+.card-mini-controls {
+  display: flex; align-items: center; gap: 5px; padding: 6px; flex-wrap: wrap;
+  border-top: 1px solid #ddd8cb;
+}
+.card-mini-controls span { flex: 1; color: #514e49; font-size: 10px; min-width: 65px; }
+.card-mini-controls button {
+  min-height: 44px; min-width: 44px; padding: 5px 8px;
+  font-family: inherit; font-size: 11px; font-weight: 600; line-height: 1.1;
+  color: #fff; background: #27272a; border: 0; border-radius: 8px; cursor: pointer;
+}
+@media (max-width: 639px) {
+  .card-media-box.media-portrait {
+    aspect-ratio: auto;
+    height: clamp(315px, 120vw, 480px);
+  }
+  /* On very tall page captures, a separate original-image link lets the
+     reader zoom without changing the existing project link. */
+  .card-media-box.media-long { height: 480px; }
+  .card-media-box:not(.media-portrait) { aspect-ratio: 16 / 10; }
+  .card-mini-words { font-size: 22px; }
+}
+
+.has-portrait-media .card-action-links { flex-wrap: wrap; }

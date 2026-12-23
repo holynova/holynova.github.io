@@ -60,6 +60,21 @@
 3. 更新 `totalRepos` 与 `lastUpdated`。
 4. 运行 `node scripts/sync-metadata.mjs` 自动同步 `sitemap.xml` 与 `llms.txt`，再执行 `node scripts/check-demo-links.mjs` 和 `node scripts/verify-data-source.mjs` 校验。
 
+**动态预览与移动端封面**：全站卡片默认保留原图完整比例，竖版截图在窄屏加高舞台并提供「完整图」入口。可在条目中增加 `media`：
+
+```json
+"media": {
+  "width": 390,
+  "height": 844,
+  "mobilePoster": "screenshots/example-mobile.webp",
+  "preview": { "type": "video", "src": "previews/example.mp4", "duration": 6 }
+}
+```
+
+所有字段可选；`width/height` 为默认封面的实际像素尺寸，缺省时从已加载图片识别，`mobilePoster` 为单独制作的手机封面（不是强制裁切）。视频建议无音轨、H.264 MP4、6–10 秒、尽量不超过 500 KB；封面始终保留，桌面悬停或点击、手机点击后才加载，移出视口、切后台或重新筛选时释放。系统减少动态或节省流量时不悬停自动播放。少量精品可使用 `preview: { "type": "interactive", "id": "falling-text" }`，仅在用户点击时运行自包含试玩，不嵌第三方 iframe。
+
+首批动态素材：《花火琴房》来自原项目的 `media/maidens-prayer.mp4`，植物幸存者来自仓库 `plant-survivors-ui/qa/v10/combat.webm`；均截取 6 秒、去掉音轨。落字卡片提供独立轻量重力文字演示，不替代原 Matter.js 作品。运行 `node scripts/verify-card-media.mjs` 校验配置。
+
 **隐藏项目**：把该条的 `hidden` 设为 `true` 即可下架展示，数据保留。
 
 ## 本地运行

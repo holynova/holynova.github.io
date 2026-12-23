@@ -105,3 +105,9 @@ Push `master` with `git push origin master` and deploy `xiaosang-portfolio` via 
 - GitHub: [holynova](https://github.com/holynova)
 
 <a href="https://xiaosang.cc/"><img src="assets/readme/qr.png" width="112" alt="Scan to explore the portfolio"></a>
+
+
+## Card media
+Every cover is fitted without cropping; portrait covers get a taller mobile stage and a full-image link. Optional `media.width` and `media.height` reserve space before loading; `media.mobilePoster` can point to a dedicated local mobile image. Add `media.preview: { "type": "video", "src": "previews/example.mp4", "duration": 6 }` for an opt-in, silent H.264 loop (target 6–10 seconds and under 500 KB), or `{ "type": "interactive", "id": "falling-text" }` for the self-contained text-gravity mini demo. The default remains a static poster; desktop hover and deliberate activation load motion, while offscreen, hidden-tab, reduced motion, save-data and filter changes are handled. The original project links remain unchanged.
+
+The initial video pilots use the original Piano Fireworks movie and the checked-in Plant Survivors UI combat footage. Run `node scripts/verify-card-media.mjs` before PRs.
