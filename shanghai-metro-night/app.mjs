@@ -10,12 +10,14 @@ const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 const scroller=$('map-scroll');
 const routeCanvas=createRouteRenderer($('route-canvas'),scroller,$('map-stage'));
 const savedCity=(()=>{try{const p=new URLSearchParams(location.search).get('city')||localStorage.getItem('metro-city');return cities[p]?p:'shanghai';}catch{return 'shanghai';}})();
+const savedLabels=(()=>{try{return localStorage.getItem('metro-labels')!=='0';}catch{return true;}})();
 let city=getCity(savedCity);
-let minute=shanghaiMinute(),date=todayShanghai(),live=true,playing=false,zoom=.7,autoFit=true;
+let minute=shanghaiMinute(),date=todayShanghai(),live=true,playing=false,zoom=.7,autoFit=true,showLabels=savedLabels;
 let uiMode='normal',rangeMode='all',filter='all',selectedStation=city.defaultStation;
 let showPlan=null,showWorker=null,fastForward=false,skippingPlateau=false,cueQueue=[],lastCueAt=0,cueLane=0;
 let edgeStates=new Uint8Array(0),nodes=new Map(),phaseCache={key:'',value:null},lastNetKey='';
 let rafId=null,drawRafId=null,lastFrameAt=0,playHead=minute,fromMinute=minute,beatElapsed=0,beatDuration=140,pendingSnap=true;
+let hintTimer=null;
 
 function el(tag,attrs,parent=$('map')){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;}
 function phases(forDate=date){
@@ -23,6 +25,33 @@ function phases(forDate=date){
  const key=`${city.id}|${forDate}`;
  if(phaseCache.key!==key){phaseCache={key,value:computeTransitionPhases(forDate,city.edges,city.edgeInfo)};}
  return phaseCache.value;
+}
+
+function applyLabelsVisibility(){
+ document.body.classList.toggle('hide-labels',!showLabels);
+ const btn=$('labels-toggle');
+ btn.setAttribute('aria-pressed',String(showLabels));
+ btn.setAttribute('aria-label',showLabels?'隐藏地铁站名':'显示地铁站名');
+ btn.title=showLabels?'当前显示站名，点击隐藏':'当前隐藏站名，点击显示';
+ try{localStorage.setItem('metro-labels',showLabels?'1':'0');}catch{}
+}
+
+function dismissGestureHint(){
+ const hint=$('gesture-hint');
+ if(!hint||hint.hidden)return;
+ if(hintTimer){clearTimeout(hintTimer);hintTimer=null;}
+ hint.classList.add('fading');
+ setTimeout(()=>{hint.hidden=true;},360);
+ try{sessionStorage.setItem('metro-zoom-hint','1');}catch{}
+}
+
+function maybeShowGestureHint(){
+ try{if(sessionStorage.getItem('metro-zoom-hint')==='1')return;}catch{}
+ const hint=$('gesture-hint');
+ if(!hint)return;
+ hint.textContent=(matchMedia('(pointer: coarse)').matches||innerWidth<=900)?'双指捏合或 ± 缩放地图 · 点车站看时刻':'双指捏合 / Ctrl+滚轮 / ± 可缩放地图 · 拖动浏览';
+ hint.hidden=false;
+ hintTimer=setTimeout(dismissGestureHint,3600);
 }
 
 function renderFreshnessInfo(){
@@ -157,11 +186,17 @@ function updateSliderVisual(val=playing?playHead:minute){
 
 function updateModeStatus(){
  const t=timeLabel(minute),cinema=uiMode==='cinema',endMin=showPlan?showPlan.phases.evening.end:1680;
+ const modeText=live?`${city.name}当前时间`:showWorker?'准备放映…':cinema?(minute>=endMin?'放映结束':!playing?'放映已暂停':skippingPlateau?'快进跳过白天平稳时段':fastForward?'平稳时段 · 快进':'重点放映：开线与收车'):playing?'匀速播放':rangeMode==='morning'?'早间开线变化段':rangeMode==='evening'?'夜间收车变化段':rangeMode==='night'?'夜间放大时段':'所选时间';
+ const eff=selectedDate();
  $('selected-time').textContent=(minute>=1440?'次日 ':'')+t;
- $('mode').textContent=live?`${city.name}当前时间`:showWorker?'准备放映…':cinema?(minute>=endMin?'放映结束':!playing?'放映已暂停':skippingPlateau?'快进跳过白天平稳时段':fastForward?'平稳时段 · 快进':'重点放映：开线与收车'):playing?'匀速播放':rangeMode==='morning'?'早间开线变化段':rangeMode==='evening'?'夜间收车变化段':rangeMode==='night'?'夜间放大时段':'所选时间';
+ $('mode').textContent=modeText;
+ $('mode-popover').textContent=modeText;
+ $('viewing-date').textContent=eff;
+ $('viewing-date-popover').textContent=eff;
+ $('dock-status').hidden=!(cinema||showWorker||!$('show-status').hidden);
  $('zen-clock').textContent=(playing||cinema)?`${minute>=1440?'次日 ':''}${t}`:'';
  $('now').setAttribute('aria-pressed',String(live));
- $('now').querySelector('.btn-label').textContent=innerWidth<=900?(live?'实时':'回现在'):(live?'实时中':'回到现在');
+ $('now').querySelector('.btn-label').textContent=live?'实时':'回现在';
 }
 
 function render(now=performance.now()){
@@ -169,7 +204,7 @@ function render(now=performance.now()){
  updateModeStatus();
  updateSliderVisual();
  $('slider').setAttribute('aria-valuetext',t);
- $('time-input').value=t;$('date').value=date;$('viewing-date').textContent=eff;
+ $('time-input').value=t;$('date').value=date;
  $('date-label').textContent=uiMode==='cinema'?'放映起始日期':(rangeMode==='night'||rangeMode==='evening')?'夜间起始日期':'查看日期';
  $('calendar-note').textContent=city.calendarNote(eff);
 
@@ -246,6 +281,21 @@ function setTime(n){
  minute=n;playHead=n;fromMinute=n;render();
 }
 
+function syncTimeOptionButtons(open){
+ for(const id of ['time-options-toggle','time-options-desktop']){
+  const b=$(id);if(!b)continue;
+  b.setAttribute('aria-expanded',String(open));
+  b.setAttribute('aria-pressed',String(open));
+  b.setAttribute('aria-label',open?'收起日期与时间选项':'展开日期与时间选项');
+ }
+}
+
+function closeTopPopovers(except=''){
+ if(except!=='search-controls')panelOpen('search-controls','search-toggle',false);
+ if(except!=='extra-tools')panelOpen('extra-tools','tools-toggle',false);
+ if(except!=='about-panel')panelOpen('about-panel','about-toggle',false);
+}
+
 function setUiMode(nextMode){
  uiMode=nextMode;
  document.body.classList.toggle('cinema',nextMode==='cinema');
@@ -253,14 +303,12 @@ function setUiMode(nextMode){
  $('zen-toggle').setAttribute('aria-pressed',String(nextMode==='zen'));
  $('zen-exit').hidden=nextMode!=='zen';
  if(nextMode==='zen'){
+  closeTopPopovers();
   panelOpen('station-details','show-detail',false);
-  panelOpen('about-panel','about-toggle',false);
-  panelOpen('extra-tools','tools-toggle',false);
-  panelOpen('search-controls','search-toggle',false);
+  $('time-options').hidden=true;syncTimeOptionButtons(false);
  }
  if(autoFit)fitAll();
  updateModeStatus();
- positionPanels();
 }
 
 function exitShow(){
@@ -284,9 +332,9 @@ function configureShow(){
  $('play').disabled=false;setPlayControl(true);
  $('restart-show').hidden=false;$('show-status').hidden=true;
  clearCues();
- panelOpen('station-details','show-detail',false);panelOpen('about-panel','about-toggle',false);panelOpen('time-options','time-options-toggle',false);
- $('time-options-toggle').setAttribute('aria-pressed','false');
- $('time-options-toggle').setAttribute('aria-label','展开日期与时间选项');
+ closeTopPopovers();
+ panelOpen('station-details','show-detail',false);
+ $('time-options').hidden=true;syncTimeOptionButtons(false);
  autoFit=true;updateFitButton();
  setUiMode('cinema');
  render();
@@ -309,7 +357,7 @@ function emitNextCue(){
  if(!cueQueue.length)return;
  const pill=cueQueue.shift();
  const line=city.lines.find(l=>l.id===pill.line),node=document.createElement('div');
- node.className='danmaku-item';node.style.setProperty('--cue-color',line.color);node.style.top=`${4+(cueLane++%4)*5.2}%`;
+ node.className='danmaku-item';node.style.setProperty('--cue-color',line.color);node.style.top=`${6+(cueLane++%4)*5.4}%`;
  const names=pill.lines.map(id=>city.lineLabel(city.lines.find(l=>l.id===id))).join('、');
  node.textContent=`${pill.minute>=1440?'次日 ':''}${timeLabel(pill.minute)}  ${names} · ${pill.text}`;
  $('danmaku').append(node);$('show-announcement').textContent=node.textContent;
@@ -349,9 +397,10 @@ function switchCity(id){
  buildCityMap();
  autoFit=true;updateFitButton();
  if(rangeMode!=='all'){applyRange(rangeMode,true);}else{applyRange('all',false);}
- render();fitAll();positionPanels();
+ render();fitAll();
 }
 
+$('labels-toggle').onclick=()=>{showLabels=!showLabels;applyLabelsVisibility();};
 $('cinema').onclick=()=>{if(uiMode==='cinema'||showWorker){exitShow();render();}else beginShow();};
 $('restart-show').onclick=()=>configureShow();
 $('slider').oninput=e=>setTime(Math.round(Number(e.target.value)));
@@ -391,7 +440,7 @@ document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>switchCity(b.d
 
 $('zen-toggle').onclick=()=>setUiMode(uiMode==='zen'?'normal':'zen');
 $('zen-exit').onclick=()=>setUiMode('normal');
-$('freshness-badge').onclick=()=>{$('about-toggle').click();};
+$('freshness-badge').onclick=()=>{closeTopPopovers('about-panel');panelOpen('station-details','show-detail',false);panelOpen('about-panel','about-toggle',$('about-panel').hidden);};
 
 $('copy-prompt').onclick=async()=>{
  const btn=$('copy-prompt');
@@ -457,50 +506,89 @@ setInterval(()=>{
 },1000);
 
 function panelOpen(panel,button,open){$(panel).hidden=!open;if(button)$(button).setAttribute('aria-expanded',String(open));}
-function showDetails(){if(innerWidth<=900&&!$('time-options').hidden)$('time-options-toggle').click();panelOpen('about-panel','about-toggle',false);panelOpen('station-details','show-detail',true);renderDetail();positionPanels();}
-$('search-toggle').onclick=()=>{panelOpen('search-controls','search-toggle',$('search-controls').hidden);positionPanels();};
-$('tools-toggle').onclick=()=>panelOpen('extra-tools','tools-toggle',$('extra-tools').hidden);
-function positionPanels(){
- const search=document.querySelector('.search-panel').getBoundingClientRect(),timeline=document.querySelector('.timeline').getBoundingClientRect();
- for(const id of ['station-details','about-panel']){
-  const panel=$(id);panel.style.top=`${search.bottom+10}px`;
-  const bottom=innerWidth<=900?timeline.top-10:innerHeight-18;
-  const available=Math.max(110,bottom-search.bottom-10);
-  panel.style.maxHeight=`${innerWidth<=900?Math.min(300,available*.65):available}px`;
- }
+function showDetails(){
+ if(innerWidth<=900){$('time-options').hidden=true;syncTimeOptionButtons(false);closeTopPopovers();}
+ panelOpen('about-panel','about-toggle',false);
+ panelOpen('station-details','show-detail',true);
+ renderDetail();
 }
-$('close-detail').onclick=()=>{panelOpen('station-details','show-detail',false);$('show-detail').focus();};
-$('about-toggle').onclick=()=>{const open=$('about-panel').hidden;panelOpen('station-details','show-detail',false);panelOpen('about-panel','about-toggle',open);positionPanels();};
-$('close-about').onclick=()=>{panelOpen('about-panel','about-toggle',false);$('about-toggle').focus();};
-$('time-options-toggle').onclick=()=>{const open=$('time-options').hidden;panelOpen('time-options','time-options-toggle',open);$('time-options-toggle').setAttribute('aria-pressed',String(open));$('time-options-toggle').setAttribute('aria-label',open?'收起日期与时间选项':'展开日期与时间选项');if(open&&innerWidth<=900){panelOpen('station-details','show-detail',false);panelOpen('about-panel','about-toggle',false);}positionPanels();};
+$('search-toggle').onclick=()=>{const open=$('search-controls').hidden;closeTopPopovers('search-controls');panelOpen('search-controls','search-toggle',open);if(open)$('station').focus();};
+$('tools-toggle').onclick=()=>{const open=$('extra-tools').hidden;closeTopPopovers('extra-tools');panelOpen('extra-tools','tools-toggle',open);};
+$('close-detail').onclick=()=>{panelOpen('station-details','show-detail',false);$('search-toggle').focus();};
+$('about-toggle').onclick=()=>{const open=$('about-panel').hidden;closeTopPopovers('about-panel');panelOpen('station-details','show-detail',false);panelOpen('about-panel','about-toggle',open);};
+$('close-about').onclick=()=>{panelOpen('about-panel','about-toggle',false);$('tools-toggle').focus();};
+function toggleTimeOptions(){
+ const open=$('time-options').hidden;
+ $('time-options').hidden=!open;
+ syncTimeOptionButtons(open);
+ if(open&&innerWidth<=900){panelOpen('station-details','show-detail',false);closeTopPopovers();}
+}
+$('time-options-toggle').onclick=toggleTimeOptions;
+$('time-options-desktop').onclick=toggleTimeOptions;
+
 document.addEventListener('keydown',e=>{
+ const inField=document.activeElement&&(document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='SELECT');
  if(e.key==='Escape'){
   if(uiMode==='zen')setUiMode('normal');
   else if(!$('station-details').hidden)$('close-detail').click();
   else if(!$('about-panel').hidden)$('close-about').click();
-  else if(!$('time-options').hidden)$('time-options-toggle').click();
- }else if((e.key==='z'||e.key==='Z')&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){
+  else if(!$('search-controls').hidden)panelOpen('search-controls','search-toggle',false);
+  else if(!$('extra-tools').hidden)panelOpen('extra-tools','tools-toggle',false);
+  else if(!$('time-options').hidden)toggleTimeOptions();
+ }else if(!inField&&(e.key==='z'||e.key==='Z')){
   setUiMode(uiMode==='zen'?'normal':'zen');
+ }else if(!inField&&(e.key==='+'||e.key==='=')){
+  e.preventDefault();dismissGestureHint();zoomAt(Math.min(1.6,zoom+.15));
+ }else if(!inField&&e.key==='-'){
+  e.preventDefault();dismissGestureHint();zoomAt(Math.max(.12,zoom-.15));
+ }else if(!inField&&e.key==='0'){
+  e.preventDefault();autoFit=true;updateFitButton();fitAll();
  }
 });
 
-function scale(){$('map').style.width=`${city.mapSize.width*zoom}px`;$('map').style.height=`${city.mapSize.height*zoom}px`;routeCanvas.setZoom(zoom);routeCanvas.syncPadding();drawCanvasNow();}
+/* Click outside popovers closes lightweight menus */
+document.addEventListener('pointerdown',e=>{
+ const t=e.target;
+ if(!$('extra-tools').hidden&&!t.closest('#extra-tools,#tools-toggle'))panelOpen('extra-tools','tools-toggle',false);
+ if(!$('search-controls').hidden&&!t.closest('#search-controls,#search-toggle'))panelOpen('search-controls','search-toggle',false);
+});
+
+function scale(){$('map').style.width=`${city.mapSize.width*zoom}px`;$('map').style.height=`${city.mapSize.height*zoom}px`;routeCanvas.setZoom(zoom);routeCanvas.syncPadding();updateFitButton();drawCanvasNow();}
 function visibleCenter(){
  const s=$('map-scroll');
  if(uiMode==='zen')return {x:s.clientWidth/2,y:s.clientHeight/2};
- const top=Math.max(document.querySelector('.search-panel').getBoundingClientRect().bottom,$('station-details').hidden?0:$('station-details').getBoundingClientRect().bottom);
- const bottom=document.querySelector('.timeline').getBoundingClientRect().top||s.clientHeight;
- return {x:uiMode==='cinema'?s.clientWidth/2:innerWidth>900?(280+s.clientWidth-68)/2:s.clientWidth/2,y:uiMode==='cinema'?(16+bottom)/2:innerWidth>900?(36+bottom)/2:(top+bottom)/2};
+ const top=innerWidth>900?48:52;
+ const bottom=document.querySelector('.dock-capsule').getBoundingClientRect().top||s.clientHeight;
+ return {x:s.clientWidth/2,y:(top+bottom)/2};
 }
 function centerOn(x,y){const s=$('map-scroll'),c=visibleCenter();s.scrollTo({left:x*zoom+s.clientWidth/2-c.x,top:y*zoom+s.clientHeight/2-c.y});scheduleCanvasDraw();}
-function zoomAt(value){const s=$('map-scroll'),c=visibleCenter(),x=(s.scrollLeft+c.x-s.clientWidth/2)/zoom,y=(s.scrollTop+c.y-s.clientHeight/2)/zoom;autoFit=false;updateFitButton();zoom=value;scale();centerOn(x,y);}
-function updateFitButton(){$('fit').setAttribute('aria-pressed',String(autoFit));}
+function zoomAtPoint(value,clientX,clientY){
+ const next=Math.max(.12,Math.min(1.8,value));
+ if(Math.abs(next-zoom)<1e-4)return;
+ const s=$('map-scroll'),rect=s.getBoundingClientRect();
+ const vx=clientX-rect.left,vy=clientY-rect.top;
+ const mapX=(s.scrollLeft+vx-s.clientWidth/2)/zoom;
+ const mapY=(s.scrollTop+vy-s.clientHeight/2)/zoom;
+ autoFit=false;zoom=next;scale();
+ s.scrollTo({left:mapX*zoom+s.clientWidth/2-vx,top:mapY*zoom+s.clientHeight/2-vy});
+ drawCanvasNow();
+}
+function zoomAt(value){
+ const c=visibleCenter(),rect=scroller.getBoundingClientRect();
+ zoomAtPoint(value,rect.left+c.x,rect.top+c.y);
+}
+function updateFitButton(){
+ const btn=$('fit');
+ btn.setAttribute('aria-pressed',String(autoFit));
+ btn.textContent=autoFit?'全图':`${Math.round(zoom*100)}%`;
+ btn.title=autoFit?'当前为全图自适应 (快捷键 0)':'点击恢复全图自适应 (快捷键 0)';
+}
 
 function fitAll(){
  const s=$('map-scroll');
- const padX=uiMode==='zen'?24:uiMode==='cinema'?32:innerWidth>900?360:24;
- const topOcc=uiMode==='zen'?16:uiMode==='cinema'?16:innerWidth>900?40:document.querySelector('.search-panel').getBoundingClientRect().bottom+12;
- const botOcc=uiMode==='zen'?16:(document.querySelector('.timeline').getBoundingClientRect().height||100)+32;
+ const padX=uiMode==='zen'?24:innerWidth>900?64:20;
+ const topOcc=uiMode==='zen'?16:uiMode==='cinema'?16:innerWidth>900?58:58;
+ const botOcc=uiMode==='zen'?16:innerWidth>900?84:108;
  const availW=Math.max(120,s.clientWidth-padX);
  const availH=Math.max(120,s.clientHeight-topOcc-botOcc);
  zoom=Math.min(availW/city.mapSize.width,availH/city.mapSize.height);
@@ -508,29 +596,71 @@ function fitAll(){
  centerOn(city.mapSize.width/2,city.mapSize.height/2);
 }
 
-$('plus').onclick=()=>zoomAt(Math.min(1.6,zoom+.15));
-$('minus').onclick=()=>zoomAt(Math.max(.12,zoom-.15));
-$('fit').onclick=()=>{autoFit=true;updateFitButton();fitAll();};
-$('readable').onclick=()=>{autoFit=false;updateFitButton();zoom=1;scale();centerOn(...city.positions[selectedStation]);};
+$('plus').onclick=()=>{dismissGestureHint();zoomAt(Math.min(1.8,zoom*1.25));};
+$('minus').onclick=()=>{dismissGestureHint();zoomAt(Math.max(.12,zoom/1.25));};
+$('fit').onclick=()=>{dismissGestureHint();autoFit=true;fitAll();};
+$('readable').onclick=()=>{
+ panelOpen('extra-tools','tools-toggle',false);dismissGestureHint();
+ if(!showLabels){showLabels=true;applyLabelsVisibility();}
+ autoFit=false;zoom=1;scale();centerOn(...city.positions[selectedStation]);
+};
 $('city').onclick=()=>{
- autoFit=false;updateFitButton();
+ panelOpen('extra-tools','tools-toggle',false);dismissGestureHint();
+ autoFit=false;
  const s=$('map-scroll'),b=city.cityBounds;
- zoom=Math.max(.5,Math.min(.9,(s.clientWidth-(innerWidth>900?380:70))/(b.right-b.left),(s.clientHeight-210)/(b.bottom-b.top)));
+ zoom=Math.max(.5,Math.min(.95,(s.clientWidth-(innerWidth>900?120:40))/(b.right-b.left),(s.clientHeight-180)/(b.bottom-b.top)));
  scale();centerOn((b.left+b.right)/2,(b.top+b.bottom)/2);
 };
 
-window.addEventListener('resize',()=>{positionPanels();routeCanvas.resize();if(autoFit)fitAll();else drawCanvasNow();});
+/* Desktop pinch-to-zoom (macOS trackpad / Ctrl+wheel) + Double-click zoom */
+scroller.addEventListener('wheel',e=>{
+ if(!(e.ctrlKey||e.metaKey))return;
+ e.preventDefault();dismissGestureHint();
+ const factor=Math.exp(-e.deltaY*0.006);
+ zoomAtPoint(zoom*factor,e.clientX,e.clientY);
+},{passive:false});
+
+scroller.addEventListener('dblclick',e=>{
+ if(e.target.closest('.stop'))return;
+ dismissGestureHint();
+ if(zoom>=1.2){autoFit=true;fitAll();}
+ else zoomAtPoint(Math.min(1.6,zoom*1.6),e.clientX,e.clientY);
+});
+
+/* Mobile two-finger pinch-to-zoom */
+let pinch=null;
+scroller.addEventListener('touchstart',e=>{
+ if(e.touches.length===2){
+  dismissGestureHint();
+  const [a,b]=e.touches;
+  pinch={dist:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,startZoom:zoom};
+ }else{pinch=null;}
+},{passive:true});
+scroller.addEventListener('touchmove',e=>{
+ if(e.touches.length===2&&pinch){
+  e.preventDefault();
+  const [a,b]=e.touches;
+  const dist=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
+  const mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2;
+  zoomAtPoint(pinch.startZoom*(dist/pinch.dist),mx,my);
+ }
+},{passive:false});
+scroller.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null;},{passive:true});
+
+window.addEventListener('resize',()=>{routeCanvas.resize();if(autoFit)fitAll();else drawCanvasNow();});
 new MutationObserver(()=>{routeCanvas.syncTheme();drawCanvasNow();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 scroller.addEventListener('scroll',scheduleCanvasDraw,{passive:true});
+
+applyLabelsVisibility();
 routeCanvas.resize();
 buildCityMap();
 applyRange('all',false);
 render();
 fitAll();
-positionPanels();
+maybeShowGestureHint();
 
 let drag=null;
 scroller.onpointerdown=e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,y:e.clientY,left:scroller.scrollLeft,top:scroller.scrollTop,moved:false};}};
-scroller.onpointermove=e=>{if(!drag||!e.buttons)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){autoFit=false;updateFitButton();scroller.scrollLeft=drag.left-dx;scroller.scrollTop=drag.top-dy;drawCanvasNow();e.preventDefault();}};
+scroller.onpointermove=e=>{if(!drag||!e.buttons)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5){drag.moved=true;dismissGestureHint();}if(drag.moved){autoFit=false;updateFitButton();scroller.scrollLeft=drag.left-dx;scroller.scrollTop=drag.top-dy;drawCanvasNow();e.preventDefault();}};
 scroller.addEventListener('click',e=>{if(drag?.moved){e.preventDefault();e.stopPropagation();}drag=null;},true);
 window.addEventListener('pointerup',()=>setTimeout(()=>drag=null,0));
