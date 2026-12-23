@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "totalRepos": 194,
   "categories": [
     {
@@ -2397,14 +2397,14 @@
             "en": "WattBar"
           },
           "desc": {
-            "zh": "仅 324 KB 的原生 macOS 菜单栏工具：基于 IOKit 监听内建接口线缆插入，充电时实时显示充电功率与 PD 握手防抖轻提示",
-            "en": "324 KB native macOS menu bar utility powered by Swift and IOKit: detects built-in cable insertion and displays live charging wattage with PD-debounced HUD toasts"
+            "zh": "原生 macOS 菜单栏工具（Swift / IOKit）：定制应用图标、中英双语、原生 About 页面，监听线缆插入并在充电时实时显示功率与屏幕右侧轻提示",
+            "en": "Native macOS menu bar utility (Swift / IOKit) with custom app icon, bilingual UI, native About window, live charging wattage, and top-right PD-debounced HUD toasts"
           },
           "url": "https://github.com/holynova/wattbar",
           "homepage": "https://tools.xiaosang.cc/wattbar/",
           "screenshot": "screenshots/wattbar.png",
-          "pushed_at": "2026-12-22",
-          "commit_time": "2026-12-22T16:55:17+08:00",
+          "pushed_at": "2026-12-23",
+          "commit_time": "2026-12-23T13:28:26+08:00",
           "hidden": false
         },
         {
