@@ -341,7 +341,7 @@
     {
       "slug": "wattbar",
       "title": "WattBar · Mac 充电功率状态栏工具",
-      "commit": "ca8758a38986e9f6310e878cb13720b687948c76",
+      "commit": "fd2d0e82f974509999bee3d0acb6bdeefa78c40b",
       "artifact": "site/"
     }
   ]
