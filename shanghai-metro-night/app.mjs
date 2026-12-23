@@ -1,19 +1,21 @@
 import {cities,cityOrder,getCity} from './cities.mjs';
 import {timeLabel,shanghaiMinute} from './network.mjs';
 import {todayShanghai,serviceTime} from './schedule.mjs';
-import {offsetRoute,routeMidpoint} from './layout.mjs';
 import {computeTransitionPhases,nextShowStep,crossedCues} from './show-plan.mjs';
 import {effectiveDate,applyRangeMode} from './timeline.mjs';
 import {UPDATE_DATA_PROMPT} from './update-prompt.mjs';
+import {createRouteRenderer} from './route-canvas.mjs';
 
 const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
+const scroller=$('map-scroll');
+const routeCanvas=createRouteRenderer($('route-canvas'),scroller,$('map-stage'));
 const savedCity=(()=>{try{const p=new URLSearchParams(location.search).get('city')||localStorage.getItem('metro-city');return cities[p]?p:'shanghai';}catch{return 'shanghai';}})();
 let city=getCity(savedCity);
 let minute=shanghaiMinute(),date=todayShanghai(),live=true,playing=false,zoom=.7,autoFit=true;
 let uiMode='normal',rangeMode='all',filter='all',selectedStation=city.defaultStation;
 let showPlan=null,showWorker=null,fastForward=false,skippingPlateau=false,cueQueue=[],lastCueAt=0,cueLane=0;
-let drawn=[],nodes=new Map(),phaseCache={key:'',value:null},lastNetKey='';
-let rafId=null,lastFrameAt=0,playHead=minute,fromMinute=minute,beatElapsed=0,beatDuration=140;
+let edgeStates=new Uint8Array(0),nodes=new Map(),phaseCache={key:'',value:null},lastNetKey='';
+let rafId=null,drawRafId=null,lastFrameAt=0,playHead=minute,fromMinute=minute,beatElapsed=0,beatDuration=140,pendingSnap=true;
 
 function el(tag,attrs,parent=$('map')){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;}
 function phases(forDate=date){
@@ -34,8 +36,22 @@ function renderFreshnessInfo(){
  $('update-prompt-preview').textContent=UPDATE_DATA_PROMPT;
 }
 
+function drawCanvasNow(now=performance.now()){
+ const stillAnimating=routeCanvas.render(now);
+ if(stillAnimating&&rafId===null)rafId=requestAnimationFrame(frameLoop);
+ return stillAnimating;
+}
+
+function scheduleCanvasDraw(){
+ if(rafId!==null||drawRafId!==null)return;
+ drawRafId=requestAnimationFrame(now=>{drawRafId=null;drawCanvasNow(now);});
+}
+
 function buildCityMap(){
- const svg=$('map');svg.replaceChildren();nodes=new Map();lastNetKey='';
+ const svg=$('map');svg.replaceChildren();nodes=new Map();lastNetKey='';pendingSnap=true;
+ edgeStates=new Uint8Array(city.edges.length*2);
+ routeCanvas.setCity(city);
+ routeCanvas.setFilter('all');
  svg.setAttribute('viewBox',`0 0 ${city.mapSize.width} ${city.mapSize.height}`);
  svg.setAttribute('aria-label',`${city.title} ${city.lines.length} 条线路双向服务示意图`);
  document.title=`末班之后｜${city.title}时间地图`;
@@ -43,11 +59,9 @@ function buildCityMap(){
 
  const geography=el('g',{'aria-hidden':'true'},svg);
  if(city.landmarks.type==='shanghai'){
-  el('path',{d:city.landmarks.riverPath,stroke:'var(--river)','stroke-width':35,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'},geography);
   const riverLabel=el('text',{x:city.landmarks.riverLabelAt[0]+20,y:city.landmarks.riverLabelAt[1]+70,class:'river-label'},geography);riverLabel.textContent='黄浦江';
  }else if(city.landmarks.type==='beijing'){
   const [tx,ty]=city.landmarks.tam;
-  el('rect',{x:tx-48,y:ty-16,width:96,height:30,rx:6,class:'landmark-box'},geography);
   const tam=el('text',{x:tx,y:ty+5,'text-anchor':'middle',class:'landmark-label'},geography);tam.textContent='天安门';
   const [cx,cy]=city.landmarks.capAirport;
   const ca=el('text',{x:cx,y:cy,'text-anchor':'middle',class:'landmark-label'},geography);ca.textContent='✈ 首都机场';
@@ -56,19 +70,7 @@ function buildCityMap(){
  }
  const north=el('text',{x:city.mapSize.width-120,y:130,class:'map-orientation'},geography);north.textContent='↑ 北';
 
- const lineLayer=el('g',{},svg),nodeLayer=el('g',{},svg);
- drawn=city.edges.map(edge=>{
-  const line=city.lines.find(l=>l.id===edge.line);
-  const points=offsetRoute(city.paths[`${edge.line}|${edge.from}|${edge.to}`]);
-  const g=el('g',{'data-line':edge.line,'data-from':edge.from,'data-to':edge.to},lineLayer);
-  g.style.color=line.color;
-  const d=points.map((p,i)=>(i?'L':'M')+p.join(',')).join('');
-  const halo=el('path',{d,fill:'none',stroke:line.color,'stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round',class:'route-halo'},g);
-  const path=el('path',{d,fill:'none',stroke:line.color,'stroke-width':2.7,'stroke-linecap':'round','stroke-linejoin':'round',class:'route-stroke'},g);
-  const {x:mx,y:my,ux,uy}=routeMidpoint(points);
-  const arrow=el('path',{d:`M${mx-ux*4-uy*2.5},${my-uy*4+ux*2.5}L${mx+ux*2},${my+uy*2}L${mx-ux*4+uy*2.5},${my-uy*4-ux*2.5}`,fill:'none',stroke:line.color,'stroke-width':1.5},g);
-  return {edge,line,g,path,arrow,halo,vis:null,state:null,extra:null,color:null};
- });
+ const nodeLayer=el('g',{},svg);
 
  for(const name of city.stations){
   const [x,y]=city.positions[name],interchange=city.stationLines(name).length>1,susp=Boolean(city.suspended[name]);
@@ -162,7 +164,7 @@ function updateModeStatus(){
  $('now').querySelector('.btn-label').textContent=innerWidth<=900?(live?'实时':'回现在'):(live?'实时中':'回到现在');
 }
 
-function render(){
+function render(now=performance.now()){
  const t=timeLabel(minute),eff=selectedDate();
  updateModeStatus();
  updateSliderVisual();
@@ -175,26 +177,20 @@ function render(){
  if(lastNetKey!==netKey){
   lastNetKey=netKey;
   let open=0,total=0;const available=new Set();
-  for(const e of drawn){
-   const vis=filter==='all'||filter===e.edge.line;
-   if(e.vis!==vis){e.vis=vis;e.g.style.display=vis?'':'none';}
+  const nEdges=city.edges.length;
+  for(let i=0;i<nEdges;i++){
+   const edge=city.edges[i];
+   const vis=filter==='all'||filter===edge.line;
+   const s=info(edge);
+   edgeStates[i]=s.state==='open'?1:s.state==='unknown'?2:0;
+   edgeStates[nEdges+i]=s.extraOnly?1:0;
    if(!vis)continue;
-   const s=info(e.edge),color=s.state==='open'?e.line.color:s.state==='unknown'?'#bd97ce':'var(--closed)';
    total++;
-   if(s.state==='open'){open++;available.add(e.edge.from);}
-   const stateChanged=e.state!==s.state;
-   if(stateChanged){
-    e.state=s.state;e.g.dataset.state=s.state;
-   }
-   if(e.extra!==s.extraOnly||stateChanged){
-    const dash=s.extraOnly||s.state==='unknown'?'5 5':'none';
-    if(e.extra!==s.extraOnly){e.extra=s.extraOnly;e.g.dataset.extra=String(s.extraOnly);}
-    e.path.setAttribute('stroke-dasharray',dash);
-   }
-   if(e.color!==color){
-    e.color=color;e.path.setAttribute('stroke',color);e.arrow.setAttribute('stroke',color);
-   }
+   if(s.state==='open'){open++;available.add(edge.from);}
   }
+  routeCanvas.setFilter(filter);
+  routeCanvas.syncStates(edgeStates,now,pendingSnap,fastForward||skippingPlateau);
+  pendingSnap=false;
   for(const [name,n]of nodes){
    const vis=filter==='all'||city.stationLines(name).some(l=>l.id===filter);
    if(n.vis!==vis){n.vis=vis;n.g.style.display=vis?'':'none';}
@@ -207,6 +203,7 @@ function render(){
   }
   const countStations=city.stations.filter(n=>filter==='all'||city.stationLines(n).some(l=>l.id===filter)).length;
   $('count').textContent=`有车方向 ${open} / ${total}，${countStations} 站`;
+  drawCanvasNow(now);
  }
  renderDetail();
 }
@@ -242,7 +239,12 @@ function startLoop(){
  lastFrameAt=0;fromMinute=minute;playHead=minute;beatElapsed=0;beatDuration=140;
  rafId=requestAnimationFrame(frameLoop);
 }
-function setTime(n){stop();clearCues();live=false;minute=n;playHead=n;fromMinute=n;render();}
+function setTime(n){
+ const jump=Math.abs(n-minute)>3||n<minute;
+ stop();clearCues();live=false;
+ if(jump)pendingSnap=true;
+ minute=n;playHead=n;fromMinute=n;render();
+}
 
 function setUiMode(nextMode){
  uiMode=nextMode;
@@ -273,7 +275,7 @@ function exitShow(){
 function configureShow(){
  filter='all';$('line-select').value='all';
  const start=showPlan.phases.morning.start,end=showPlan.phases.evening.end;
- live=false;playing=true;fastForward=false;skippingPlateau=false;
+ live=false;playing=true;fastForward=false;skippingPlateau=false;pendingSnap=true;
  document.body.classList.remove('playback-paused');
  minute=start;playHead=start;fromMinute=start;beatElapsed=0;beatDuration=140;rangeMode='all';
  $('slider').min=start;$('slider').max=end;
@@ -329,7 +331,7 @@ function setPresetTicks(mode,min,max){
 function applyRange(mode,moveClock=true){
  rangeMode=mode;
  const next=applyRangeMode(date,minute,mode,d=>phases(d));
- if(moveClock){date=next.date;minute=next.minute;playHead=minute;fromMinute=minute;}
+ if(moveClock){date=next.date;minute=next.minute;playHead=minute;fromMinute=minute;pendingSnap=true;}
  $('slider').min=next.min;$('slider').max=next.max;
  setPresetTicks(mode,next.min,next.max);
  $('range').textContent=mode==='night'?'切回全天':'夜间 21:00–02:00';
@@ -362,19 +364,19 @@ $('date').onchange=()=>{if(!$('date').value){$('date').value=date;return;}const 
 
 $('now').onclick=()=>{
  if(uiMode==='cinema')exitShow();
- stop();clearCues();
+ stop();clearCues();pendingSnap=true;
  live=true;date=todayShanghai();minute=shanghaiMinute();playHead=minute;fromMinute=minute;
  applyRange('all',false);render();
 };
 
 $('play').onclick=()=>{
  playing=!playing;live=false;
- if(playing&&minute>=Number($('slider').max)){minute=Number($('slider').min);playHead=minute;fromMinute=minute;clearCues();}
+ if(playing&&minute>=Number($('slider').max)){minute=Number($('slider').min);playHead=minute;fromMinute=minute;pendingSnap=true;clearCues();}
  document.body.classList.toggle('is-playing',playing);
  document.body.classList.toggle('playback-paused',!playing);
  setPlayControl(playing);
  render();
- if(playing)startLoop();else if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;lastFrameAt=0;}
+ if(playing)startLoop();
 };
 
 $('range').onclick=()=>{if(uiMode==='cinema')exitShow();stop();live=false;applyRange(rangeMode==='night'?'all':'night',true);render();};
@@ -402,11 +404,16 @@ $('copy-prompt').onclick=async()=>{
 };
 
 function frameLoop(now){
- if(!playing){rafId=null;return;}
+ if(!playing){
+  const sweeping=routeCanvas.render(now);
+  if(sweeping){rafId=requestAnimationFrame(frameLoop);return;}
+  rafId=null;lastFrameAt=0;return;
+ }
  if(!lastFrameAt){lastFrameAt=now;rafId=requestAnimationFrame(frameLoop);return;}
  const dt=Math.min(0.05,Math.max(0,(now-lastFrameAt)/1000));
  lastFrameAt=now;
  const maxMin=Number($('slider').max);
+ let renderedThisFrame=false;
  if(uiMode==='cinema'&&showPlan){
   if(cueQueue.length&&now-lastCueAt>=360){emitNextCue();lastCueAt=now;}
   if(minute<maxMin){
@@ -424,19 +431,20 @@ function frameLoop(now){
    }
    const t=minute>=maxMin?1:Math.min(1,beatElapsed/beatDuration);
    playHead=fromMinute+(minute-fromMinute)*(1-(1-t)*(1-t));
-   if(stepped)render();else if(playHead!==minute)updateSliderVisual(playHead);
+   if(stepped){render(now);renderedThisFrame=true;}else if(playHead!==minute)updateSliderVisual(playHead);
   }
   if(minute>=maxMin&&!cueQueue.length){
    minute=maxMin;playHead=maxMin;updateSliderVisual(maxMin);
-   stop();document.body.classList.remove('playback-paused');render();return;
+   stop();document.body.classList.remove('playback-paused');render(now);return;
   }
  }else{
   playHead=Math.min(maxMin,playHead+dt*6.5);
   const nextMin=Math.min(maxMin,Math.floor(playHead+1e-6));
-  if(nextMin!==minute){minute=nextMin;render();}
+  if(nextMin!==minute){minute=nextMin;render(now);renderedThisFrame=true;}
   else updateSliderVisual(playHead);
-  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();render();return;}
+  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();render(now);return;}
  }
+ if(!renderedThisFrame)routeCanvas.render(now);
  rafId=requestAnimationFrame(frameLoop);
 }
 
@@ -475,7 +483,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 
-function scale(){$('map').style.width=`${city.mapSize.width*zoom}px`;$('map').style.height=`${city.mapSize.height*zoom}px`;}
+function scale(){$('map').style.width=`${city.mapSize.width*zoom}px`;$('map').style.height=`${city.mapSize.height*zoom}px`;routeCanvas.setZoom(zoom);routeCanvas.syncPadding();drawCanvasNow();}
 function visibleCenter(){
  const s=$('map-scroll');
  if(uiMode==='zen')return {x:s.clientWidth/2,y:s.clientHeight/2};
@@ -483,7 +491,7 @@ function visibleCenter(){
  const bottom=document.querySelector('.timeline').getBoundingClientRect().top||s.clientHeight;
  return {x:uiMode==='cinema'?s.clientWidth/2:innerWidth>900?(280+s.clientWidth-68)/2:s.clientWidth/2,y:uiMode==='cinema'?(16+bottom)/2:innerWidth>900?(36+bottom)/2:(top+bottom)/2};
 }
-function centerOn(x,y){const s=$('map-scroll'),c=visibleCenter();s.scrollTo({left:x*zoom+s.clientWidth/2-c.x,top:y*zoom+s.clientHeight/2-c.y});}
+function centerOn(x,y){const s=$('map-scroll'),c=visibleCenter();s.scrollTo({left:x*zoom+s.clientWidth/2-c.x,top:y*zoom+s.clientHeight/2-c.y});scheduleCanvasDraw();}
 function zoomAt(value){const s=$('map-scroll'),c=visibleCenter(),x=(s.scrollLeft+c.x-s.clientWidth/2)/zoom,y=(s.scrollTop+c.y-s.clientHeight/2)/zoom;autoFit=false;updateFitButton();zoom=value;scale();centerOn(x,y);}
 function updateFitButton(){$('fit').setAttribute('aria-pressed',String(autoFit));}
 
@@ -510,15 +518,18 @@ $('city').onclick=()=>{
  scale();centerOn((b.left+b.right)/2,(b.top+b.bottom)/2);
 };
 
-window.addEventListener('resize',()=>{positionPanels();if(autoFit)fitAll();});
+window.addEventListener('resize',()=>{positionPanels();routeCanvas.resize();if(autoFit)fitAll();else drawCanvasNow();});
+new MutationObserver(()=>{routeCanvas.syncTheme();drawCanvasNow();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+scroller.addEventListener('scroll',scheduleCanvasDraw,{passive:true});
+routeCanvas.resize();
 buildCityMap();
 applyRange('all',false);
 render();
 fitAll();
 positionPanels();
 
-let drag=null;const scroller=$('map-scroll');
+let drag=null;
 scroller.onpointerdown=e=>{if(e.pointerType==='mouse'){drag={x:e.clientX,y:e.clientY,left:scroller.scrollLeft,top:scroller.scrollTop,moved:false};}};
-scroller.onpointermove=e=>{if(!drag||!e.buttons)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){autoFit=false;updateFitButton();scroller.scrollLeft=drag.left-dx;scroller.scrollTop=drag.top-dy;e.preventDefault();}};
+scroller.onpointermove=e=>{if(!drag||!e.buttons)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){autoFit=false;updateFitButton();scroller.scrollLeft=drag.left-dx;scroller.scrollTop=drag.top-dy;drawCanvasNow();e.preventDefault();}};
 scroller.addEventListener('click',e=>{if(drag?.moved){e.preventDefault();e.stopPropagation();}drag=null;},true);
 window.addEventListener('pointerup',()=>setTimeout(()=>drag=null,0));
