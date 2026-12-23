@@ -111,8 +111,10 @@ function syncSelectionRings(){
 }
 
 function renderDetail(){
+ const name=selectedStation;
+ $('show-detail').setAttribute('aria-label',`查看${name}时刻`);
  if($('station-details').hidden){syncSelectionRings();return;}
- const name=selectedStation,sl=city.stationLines(name);
+ const sl=city.stationLines(name);
  let html=`<h2>${name}</h2><p class="station-meta">${sl.map(l=>city.lineLabel(l)).join(' / ')}${sl.length>1?' · 换乘站':''}</p>`;
  if(city.suspended[name]){
   const susp=city.suspended[name];
@@ -122,7 +124,7 @@ function renderDetail(){
   const l=city.lines.find(l=>l.id===e.line),s=info(e);
   html+=`<div class="direction"><strong style="--direction-color:${l.color}">${city.lineLabel(l)}${s.directionLabel?' · '+s.directionLabel:''} → ${e.to}</strong><div class="status ${s.state}">${s.state==='open'?'●':'○'} ${s.reason}${s.remaining!=null&&s.remaining<=30?` · 距末班 ${s.remaining} 分钟`:''}</div><dl><div><dt>首班</dt><dd>${serviceTime(s.first)}</dd></div><div><dt>最后可上车</dt><dd>${serviceTime(s.last)}</dd></div><div><dt>最晚班次终点</dt><dd>${s.destination||'待核实'}</dd></div></dl>${s.carry?'<p class="note">延续 '+s.date+' 的运营服务</p>':''}${s.notes.map(n=>`<p class="note">${n}</p>`).join('')}</div>`;
  }
- $('detail').innerHTML=html;$('show-detail').textContent='车站时刻';$('show-detail').setAttribute('aria-label',`查看${name}时刻`);
+ $('detail').innerHTML=html;
  syncSelectionRings();
 }
 
@@ -209,11 +211,21 @@ function render(){
  renderDetail();
 }
 
+function setCinemaControl(text,pressed,ariaLabel){
+ const b=$('cinema');
+ b.querySelector('.btn-label').textContent=text;
+ b.setAttribute('aria-pressed',String(pressed));
+ b.setAttribute('aria-label',ariaLabel);
+}
+
 function clearCues(){cueQueue=[];$('danmaku').replaceChildren();}
 function enqueueCues(list){
- if(!list.length)return;
- cueQueue.push(...list);
- if(cueQueue.length>8)cueQueue.splice(0,cueQueue.length-8);
+ for(const c of list){
+  const pill=cueQueue.find(p=>p.minute===c.minute&&p.kind===c.kind&&p.lines.length<4);
+  if(pill)pill.lines.push(c.line);
+  else cueQueue.push({minute:c.minute,kind:c.kind,line:c.line,lines:[c.line],text:c.text});
+ }
+ if(cueQueue.length>16)cueQueue.splice(0,cueQueue.length-16);
 }
 function stop(){
  playing=false;skippingPlateau=false;fastForward=false;
@@ -222,7 +234,7 @@ function stop(){
  document.body.classList.remove('is-playing');
  document.body.classList.add('playback-paused');
  setPlayControl(false);
- if(showWorker){showWorker.terminate();showWorker=null;$('play').disabled=false;$('cinema').querySelector('.btn-label').textContent='放映';$('show-status').hidden=true;}
+ if(showWorker){showWorker.terminate();showWorker=null;$('play').disabled=false;setCinemaControl('放映',false,'重点放映');$('show-status').hidden=true;}
 }
 function startLoop(){
  document.body.classList.add('is-playing');
@@ -254,7 +266,7 @@ function exitShow(){
  if(uiMode==='cinema'){date=selectedDate();minute%=1440;playHead=minute;fromMinute=minute;}
  showPlan=null;
  setUiMode('normal');
- $('cinema').querySelector('.btn-label').textContent='放映';$('cinema').setAttribute('aria-pressed','false');$('restart-show').hidden=true;$('show-status').hidden=true;
+ setCinemaControl('放映',false,'重点放映');$('restart-show').hidden=true;$('show-status').hidden=true;
  applyRange('all',false);
 }
 
@@ -266,7 +278,7 @@ function configureShow(){
  minute=start;playHead=start;fromMinute=start;beatElapsed=0;beatDuration=140;rangeMode='all';
  $('slider').min=start;$('slider').max=end;
  $('ticks').innerHTML=[start,showPlan.phases.morning.allOpen,showPlan.phases.evening.firstClose,end].map(m=>`<span>${m>=1440?'次日 ':''}${timeLabel(m)}</span>`).join('');
- $('cinema').querySelector('.btn-label').textContent='退出';$('cinema').setAttribute('aria-pressed','true');
+ setCinemaControl('退出',true,'退出重点放映');
  $('play').disabled=false;setPlayControl(true);
  $('restart-show').hidden=false;$('show-status').hidden=true;
  clearCues();
@@ -282,7 +294,7 @@ function configureShow(){
 function beginShow(){
  stop();date=selectedDate();minute%=1440;playHead=minute;live=false;
  $('show-status').hidden=false;$('show-status').textContent='正在整理早晚变化时段…';
- $('cinema').querySelector('.btn-label').textContent='取消';$('play').disabled=true;
+ setCinemaControl('取消',false,'取消放映准备');$('play').disabled=true;
  const worker=showWorker=new Worker(new URL('./show-worker.mjs',import.meta.url),{type:'module'});
  render();
  const fail=()=>{if(showWorker!==worker)return;stop();$('show-status').hidden=false;$('show-status').textContent='放映准备失败，请重试；仍可拖动时间轴查看。';render();};
@@ -293,15 +305,11 @@ function beginShow(){
 
 function emitNextCue(){
  if(!cueQueue.length)return;
- const first=cueQueue.shift(),group=[first];
- for(let i=0;i<cueQueue.length&&group.length<4;){
-  if(cueQueue[i].minute===first.minute&&cueQueue[i].kind===first.kind)group.push(cueQueue.splice(i,1)[0]);
-  else i++;
- }
- const line=city.lines.find(l=>l.id===first.line),node=document.createElement('div');
+ const pill=cueQueue.shift();
+ const line=city.lines.find(l=>l.id===pill.line),node=document.createElement('div');
  node.className='danmaku-item';node.style.setProperty('--cue-color',line.color);node.style.top=`${4+(cueLane++%4)*5.2}%`;
- const names=group.map(c=>city.lineLabel(city.lines.find(l=>l.id===c.line))).join('、');
- node.textContent=`${first.minute>=1440?'次日 ':''}${timeLabel(first.minute)}  ${names} · ${first.text}`;
+ const names=pill.lines.map(id=>city.lineLabel(city.lines.find(l=>l.id===id))).join('、');
+ node.textContent=`${pill.minute>=1440?'次日 ':''}${timeLabel(pill.minute)}  ${names} · ${pill.text}`;
  $('danmaku').append(node);$('show-announcement').textContent=node.textContent;
  node.addEventListener('animationend',()=>node.remove(),{once:true});
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>node.remove(),5500);

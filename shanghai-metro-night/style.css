@@ -21,7 +21,7 @@ svg .river-label{font-size:17px;fill:var(--river-text);stroke:none}svg .landmark
 svg .landmark-label{font-size:15px;fill:var(--river-text);stroke:var(--bg);stroke-width:3px;paint-order:stroke}
 svg .stop{cursor:pointer}svg .stop:focus circle{stroke:var(--accent);stroke-width:4}
 .route-halo{opacity:.16;pointer-events:none}
-g:not([data-state=open]) .route-halo{visibility:hidden}
+g:not([data-state=open])>.route-halo{visibility:hidden}
 .route-stroke{transition:stroke 140ms var(--ease-out),opacity 140ms var(--ease-out)}
 body.is-playing .route-stroke{transition:none}
 g[data-state=open] .route-stroke{stroke-width:4.6}
