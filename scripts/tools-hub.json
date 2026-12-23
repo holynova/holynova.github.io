@@ -334,8 +334,8 @@
     },
     {
       "slug": "falling-text-physics",
-      "title": "落字 · 真实物理文字实验室",
-      "commit": "043ef2eccd2d86ad6f46f69a64a16dac1d0ee920",
+      "title": "Falling Words · 落字",
+      "commit": "3dc5253f6b9e0e4475f59e9ba2d4ba4631205ea4",
       "artifact": "dist/"
     },
     {
