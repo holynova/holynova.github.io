@@ -409,22 +409,24 @@ function frameLoop(now){
  const maxMin=Number($('slider').max);
  if(uiMode==='cinema'&&showPlan){
   if(cueQueue.length&&now-lastCueAt>=360){emitNextCue();lastCueAt=now;}
-  beatElapsed+=dt*1000;
-  let stepped=false;
-  while(beatElapsed>=beatDuration&&minute<maxMin){
-   beatElapsed-=beatDuration;
-   const previous=minute,next=nextShowStep(showPlan,minute);
-   fromMinute=previous;
-   minute=Math.min(maxMin,next.minute);
-   fastForward=next.fast;skippingPlateau=next.skippingPlateau;
-   beatDuration=next.fast?44:140;
-   enqueueCues(crossedCues(showPlan,previous,minute));
-   stepped=true;
+  if(minute<maxMin){
+   beatElapsed+=dt*1000;
+   let stepped=false;
+   while(beatElapsed>=beatDuration&&minute<maxMin){
+    beatElapsed-=beatDuration;
+    const previous=minute,next=nextShowStep(showPlan,minute);
+    fromMinute=previous;
+    minute=Math.min(maxMin,next.minute);
+    fastForward=next.fast;skippingPlateau=next.skippingPlateau;
+    beatDuration=next.fast?44:140;
+    enqueueCues(crossedCues(showPlan,previous,minute));
+    stepped=true;
+   }
+   const t=minute>=maxMin?1:Math.min(1,beatElapsed/beatDuration);
+   playHead=fromMinute+(minute-fromMinute)*(1-(1-t)*(1-t));
+   if(stepped)render();else if(playHead!==minute)updateSliderVisual(playHead);
   }
-  const t=Math.min(1,beatElapsed/beatDuration);
-  playHead=fromMinute+(minute-fromMinute)*(1-(1-t)*(1-t));
-  if(stepped)render();else updateSliderVisual(playHead);
-  if(minute>=maxMin){
+  if(minute>=maxMin&&!cueQueue.length){
    minute=maxMin;playHead=maxMin;updateSliderVisual(maxMin);
    stop();document.body.classList.remove('playback-paused');render();return;
   }
