@@ -435,14 +435,15 @@ function frameLoop(now){
   }
   if(minute>=maxMin&&!cueQueue.length){
    minute=maxMin;playHead=maxMin;updateSliderVisual(maxMin);
-   stop();document.body.classList.remove('playback-paused');render(now);return;
+   stop();document.body.classList.remove('playback-paused');render(now);
+   drawCanvasNow(now);return;
   }
  }else{
   playHead=Math.min(maxMin,playHead+dt*6.5);
   const nextMin=Math.min(maxMin,Math.floor(playHead+1e-6));
   if(nextMin!==minute){minute=nextMin;render(now);renderedThisFrame=true;}
   else updateSliderVisual(playHead);
-  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();render(now);return;}
+  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();render(now);drawCanvasNow(now);return;}
  }
  if(!renderedThisFrame)routeCanvas.render(now);
  rafId=requestAnimationFrame(frameLoop);

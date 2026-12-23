@@ -131,16 +131,19 @@ export function createRouteRenderer(canvas,scroller,stage){
     stateArr[i]=code;
     if(instant){
      sweepStart[i]=-1e9;
+     extraArr[i]=extra;
     }else if(code===1||prev===1){
      sweepStart[i]=now;
      sweepDur[i]=code===1?openDur:closeDur;
+     if(code===1)extraArr[i]=extra;
     }else{
      sweepStart[i]=-1e9;
+     extraArr[i]=extra;
     }
-   }else if(instant){
-    sweepStart[i]=-1e9;
+   }else{
+    if(instant)sweepStart[i]=-1e9;
+    if(code!==0)extraArr[i]=extra;
    }
-   extraArr[i]=extra;
   }
  }
 
