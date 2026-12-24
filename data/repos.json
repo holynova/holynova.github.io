@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23",
+  "lastUpdated": "2026-12-24",
   "totalRepos": 194,
   "categories": [
     {
@@ -1301,14 +1301,14 @@
             "en": "Falling Words · Physics Typography Lab"
           },
           "desc": {
-            "zh": "基于 Matter.js 的暖纸墨色真实刚体落字实验室：17 种模式（7 物理 + 10 朱赢椿《设计诗》拆字/溶解/模糊/洇粗变化）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板",
-            "en": "Matter.js 2D rigid-body typography lab with 17 modes (7 physics + 10 Zhu Yingchun Design Poetry dissolve/fracture/blur/ink-bleed effects), 10x GPU sprite-atlas engine, EN/ZH UI, and collapsible tuning studio"
+            "zh": "基于 Matter.js 的暖纸墨色真实刚体落字实验室：18 种模式（7 物理 + 11 朱赢椿《设计诗》景深呼吸/焦面扫掠/纵深散落/焚字成灰/溶解/拆字）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板",
+            "en": "Matter.js 2D rigid-body typography lab with 18 modes (7 physics + 11 Zhu Yingchun Design Poetry optical depth-of-field blur, burning words, dissolve & fracture effects), 10x GPU atlas engine, EN/ZH UI, and collapsible tuning studio"
           },
           "url": "https://github.com/holynova/falling-text-physics",
           "homepage": "https://tools.xiaosang.cc/falling-text-physics/",
           "screenshot": "screenshots/falling-text-physics.png",
-          "pushed_at": "2026-12-23",
-          "commit_time": "2026-12-23T23:56:12+08:00",
+          "pushed_at": "2026-12-24",
+          "commit_time": "2026-12-24T00:28:30+08:00",
           "hidden": false
         },
         {
