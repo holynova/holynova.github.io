@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-23",
   "totalRepos": 194,
   "categories": [
     {
@@ -1298,17 +1298,17 @@
           "lang": "TypeScript",
           "title": {
             "zh": "落字 · 真实物理文字实验室",
-            "en": "Falling Text Physics"
+            "en": "Falling Words · Physics Typography Lab"
           },
           "desc": {
-            "zh": "基于 Matter.js 的空白页真实刚体落字实验：静止 1 秒后墙体塌陷，内置 7 种物理模式、自定义文字排版、实时调参面板与离线二维码分享卡",
-            "en": "Blank-page 2D rigid-body text physics lab powered by Matter.js: 1s wall collapse, 7 physics modes, custom typography, live parameter tuning, and offline QR share cards"
+            "zh": "基于 Matter.js 的暖纸墨色真实刚体落字实验室：17 种模式（7 物理 + 10 朱赢椿《设计诗》拆字/溶解/模糊/洇粗变化）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板",
+            "en": "Matter.js 2D rigid-body typography lab with 17 modes (7 physics + 10 Zhu Yingchun Design Poetry dissolve/fracture/blur/ink-bleed effects), 10x GPU sprite-atlas engine, EN/ZH UI, and collapsible tuning studio"
           },
           "url": "https://github.com/holynova/falling-text-physics",
           "homepage": "https://tools.xiaosang.cc/falling-text-physics/",
           "screenshot": "screenshots/falling-text-physics.png",
-          "pushed_at": "2026-12-22",
-          "commit_time": "2026-12-22T11:57:40+08:00",
+          "pushed_at": "2026-12-23",
+          "commit_time": "2026-12-23T23:56:12+08:00",
           "hidden": false
         },
         {
@@ -1900,14 +1900,14 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "精选 67 条高杠杆 AI 提示词工作台，含 38 条英文原句中译、实时检索、分类筛选、一键复制与离线二维码分享卡。",
-            "en": "Curated minimalist workbench of 67 high-leverage AI prompts with 38 Chinese translations, instant search, one-click copy, and offline QR share cards."
+            "zh": "精选 140 条高杠杆 AI 提示词与 @poteto 实战手册，涵盖 Next Token 播客与 X 开发者实践，支持实时检索、双语对照与二维码分享卡。",
+            "en": "Curated bilingual workbench of 140 high-leverage AI prompts, @poteto engineering field notes, Next Token podcast workflows, and X builder practices."
           },
           "url": "https://github.com/holynova/magic-prompts",
           "homepage": "https://tools.xiaosang.cc/magic-prompts/",
           "screenshot": "screenshots/magic-prompts.png",
-          "pushed_at": "2026-12-20",
-          "commit_time": "2026-12-20T12:55:43+08:00",
+          "pushed_at": "2026-12-22",
+          "commit_time": "2026-12-22T22:53:19+08:00",
           "hidden": false
         },
         {
@@ -2397,14 +2397,14 @@
             "en": "WattBar"
           },
           "desc": {
-            "zh": "仅 324 KB 的原生 macOS 菜单栏工具：基于 IOKit 监听内建接口线缆插入，充电时实时显示充电功率与 PD 握手防抖轻提示",
-            "en": "324 KB native macOS menu bar utility powered by Swift and IOKit: detects built-in cable insertion and displays live charging wattage with PD-debounced HUD toasts"
+            "zh": "原生 macOS 菜单栏工具（Swift / IOKit）：定制应用图标、中英双语、原生 About 页面，监听线缆插入并在充电时实时显示功率与屏幕右侧轻提示",
+            "en": "Native macOS menu bar utility (Swift / IOKit) with custom app icon, bilingual UI, native About window, live charging wattage, and top-right PD-debounced HUD toasts"
           },
           "url": "https://github.com/holynova/wattbar",
           "homepage": "https://tools.xiaosang.cc/wattbar/",
           "screenshot": "screenshots/wattbar.png",
-          "pushed_at": "2026-12-22",
-          "commit_time": "2026-12-22T16:55:17+08:00",
+          "pushed_at": "2026-12-23",
+          "commit_time": "2026-12-23T13:28:26+08:00",
           "hidden": false
         },
         {

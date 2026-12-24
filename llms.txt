@@ -158,8 +158,8 @@
 
 ## 创意视觉
 
-- [落字 · 真实物理文字实验室](https://tools.xiaosang.cc/falling-text-physics/): 基于 Matter.js 的空白页真实刚体落字实验：静止 1 秒后墙体塌陷，内置 7 种物理模式、自定义文字排版、实时调参面板与离线二维码分享卡
-  EN: Blank-page 2D rigid-body text physics lab powered by Matter.js: 1s wall collapse, 7 physics modes, custom typography, live parameter tuning, and offline QR share cards
+- [落字 · 真实物理文字实验室](https://tools.xiaosang.cc/falling-text-physics/): 基于 Matter.js 的暖纸墨色真实刚体落字实验室：17 种模式（7 物理 + 10 朱赢椿《设计诗》拆字/溶解/模糊/洇粗变化）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板
+  EN: Matter.js 2D rigid-body typography lab with 17 modes (7 physics + 10 Zhu Yingchun Design Poetry dissolve/fracture/blur/ink-bleed effects), 10x GPU sprite-atlas engine, EN/ZH UI, and collapsible tuning studio
 - [poker-card-studio](https://poker-card-studio.xiaosang.cc/): 3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影
   EN: 3D WebGL playing card choreography studio with 12 zero-clipping acts, Yaoji classic deck, 5 studio lighting rigs, and real-time SSCS/HBAO shadows
 - [纸间 · Paper Flow](https://paper-flow.xiaosang.cc/): 121 本豆瓣已读纸质书的 3D 书流陈列与拟真翻页短评手记：平装书脊光影、丝滑直开过渡、平铺检索与离线二维码分享卡。
@@ -225,8 +225,8 @@
 
 ## AI 工具
 
-- [神奇提示词](https://tools.xiaosang.cc/magic-prompts/): 精选 67 条高杠杆 AI 提示词工作台，含 38 条英文原句中译、实时检索、分类筛选、一键复制与离线二维码分享卡。
-  EN: Curated minimalist workbench of 67 high-leverage AI prompts with 38 Chinese translations, instant search, one-click copy, and offline QR share cards.
+- [神奇提示词](https://tools.xiaosang.cc/magic-prompts/): 精选 140 条高杠杆 AI 提示词与 @poteto 实战手册，涵盖 Next Token 播客与 X 开发者实践，支持实时检索、双语对照与二维码分享卡。
+  EN: Curated bilingual workbench of 140 high-leverage AI prompts, @poteto engineering field notes, Next Token podcast workflows, and X builder practices.
 - [AI Slop 观察图鉴](https://ai-slop-fieldguide.xiaosang.cc/): 逐项对照 60 个中文样本的原稿和修改稿，8 条关联真实事件或研究。
   EN: Compare 60 Chinese examples and their revisions, including eight linked to real events or studies.
 - [风格样本室](https://preference-atlas.xiaosang.cc/): 比较中文写作、界面、配色等 8 个主题的 96 个样本，把评分和备注整理成给 AI 的个人风格指南。
@@ -288,8 +288,8 @@
 
 ## 生活效率
 
-- [WattBar · Mac 充电功率状态栏工具](https://tools.xiaosang.cc/wattbar/): 仅 324 KB 的原生 macOS 菜单栏工具：基于 IOKit 监听内建接口线缆插入，充电时实时显示充电功率与 PD 握手防抖轻提示
-  EN: 324 KB native macOS menu bar utility powered by Swift and IOKit: detects built-in cable insertion and displays live charging wattage with PD-debounced HUD toasts
+- [WattBar · Mac 充电功率状态栏工具](https://tools.xiaosang.cc/wattbar/): 原生 macOS 菜单栏工具（Swift / IOKit）：定制应用图标、中英双语、原生 About 页面，监听线缆插入并在充电时实时显示功率与屏幕右侧轻提示
+  EN: Native macOS menu bar utility (Swift / IOKit) with custom app icon, bilingual UI, native About window, live charging wattage, and top-right PD-debounced HUD toasts
 - [潮流周刊资源索引](https://tools.xiaosang.cc/weekly-tools-atlas/): 可搜索、筛选潮流周刊第 226 至 275 期推荐的 263 个工具、网站和文章。
   EN: Search and filter 263 tools, sites, and articles from issues 226–275 of Trend Weekly.
 - [PhotoClean · 极简暗房相册整理](https://photoclean.xiaosang.cc/): OLED 极简暗房本地相册整理工具（Android 原生 APK + macOS/Windows）：3D 年鉴翻页书、大视频与相似连拍诊断、焦点大图清理流、离线上百城拍摄地解析，零网络权限。

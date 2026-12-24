@@ -52,12 +52,15 @@ body[data-workbench] .brand { gap: 7px; }
 body[data-workbench] .brand h1 { font-size: 20px; letter-spacing: -.035em; }
 
 body[data-workbench] .app-head {
-  display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--gap);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--gap);
   min-height: 60px;
   padding: max(5px, env(safe-area-inset-top)) max(var(--rail), env(safe-area-inset-right)) 5px max(var(--rail), env(safe-area-inset-left));
 }
-body[data-workbench] .head-actions { grid-column: 2/-1; justify-content: end; gap: var(--gap); }
-body[data-workbench] .head-actions .btn { width: var(--tap); padding-inline: 0; }
+body[data-workbench] .brand { flex: none; }
+body[data-workbench] .head-actions { flex: none; justify-content: end; gap: var(--gap); }
+body[data-workbench] .head-actions .btn { width: auto; padding-inline: 10px; }
+body[data-workbench] .head-actions .btn.lang-toggle { padding-inline: 8px; }
+body[data-workbench] .head-actions .btn.icon-only { width: var(--tap); padding-inline: 0; }
 body[data-workbench] :is(.head-actions .btn svg, .tool-head .btn.icon-only svg) { display: block; width: 17px; height: 17px; }
 body[data-workbench] .workstage {
   padding: var(--gap) var(--rail); gap: var(--gap);
@@ -80,19 +83,19 @@ body[data-workbench] .image-wrap { box-shadow: 0 6px 22px #23332b12, 0 0 0 1px #
 body[data-workbench] .inspector { padding-inline: var(--rail); padding-block-start: 5px; }
 body[data-workbench] .mobile .inspector { padding-bottom: max(5px, env(safe-area-inset-bottom)); }
 body[data-workbench] .tool-head {
-  display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); align-items: center;
+  display: flex; align-items: center; justify-content: space-between;
   gap: var(--gap); border-bottom: 1px solid var(--line);
 }
 body[data-workbench] .tool-head .tool-switch {
-  grid-column: 1 / 3; justify-content: start; gap: var(--gap);
+  justify-content: start; gap: var(--gap); flex: 1; min-width: 0;
 }
 body[data-workbench] .tool-switch button {
-  padding-inline: 7px; border-bottom-width: 0; white-space: nowrap;
+  flex: none; padding-inline: 7px; border-bottom-width: 0; white-space: nowrap;
   font-weight: 620; gap: 5px; color: var(--muted);
 }
 body[data-workbench] .tool-switch button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
 body[data-workbench] .tool-switch button svg { width: 15px; height: 15px; }
-body[data-workbench] .tool-actions { grid-column: 3/-1; justify-content: end; gap: var(--gap); }
+body[data-workbench] .tool-actions { flex: none; justify-content: end; gap: var(--gap); }
 body[data-workbench] .tool-panel { gap: var(--gap); padding-block: var(--gap) 4px; }
 body[data-workbench] :is(.layout-controls,.tool-sliders) { gap: var(--gap); grid-template-columns: repeat(2,minmax(0,1fr)); }
 body[data-workbench] .layout-row { grid-template-columns: minmax(0,1fr); gap: 3px; }
@@ -124,9 +127,24 @@ body[data-workbench] .editor-more .btn:is([aria-pressed=true], [aria-expanded=tr
 }
 body[data-workbench] dialog .btn { padding-inline: 10px; }
 
+@media (max-width: 420px) {
+  body[data-workbench] .app-head {
+    padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right));
+    gap: 6px;
+  }
+  body[data-workbench] .brand { gap: 6px; }
+  body[data-workbench] .mark { width: 28px; height: 28px; }
+  body[data-workbench] .mark svg { width: 18px; height: 18px; }
+  body[data-workbench] .brand h1 { font-size: 17px; }
+  body[data-workbench] .head-actions { gap: 5px; }
+  body[data-workbench] .head-actions .btn,
+  body[data-workbench] .head-actions .btn.header-import { padding-inline: 8px; font-size: 12px; }
+  body[data-workbench] .head-actions .btn.lang-toggle { padding-inline: 6px; }
+}
 @media (max-width: 375px) {
   body[data-workbench] .app .tool-switch button { padding-inline: 6px; }
   body[data-workbench] .workspace-meta .workspace-status { font-size: 10px; }
+  body[data-workbench] .head-actions .btn.header-import svg { display: none; }
 }
 @media (orientation: landscape) and (max-height: 480px) {
   body[data-workbench] .app-head { min-height: 54px; }

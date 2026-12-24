@@ -120,7 +120,7 @@ dialog {
 dialog::backdrop { background: #17202280; }
 .dialog-head, .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 dialog h2 { font-size: 21px; letter-spacing: -.04em; }
-.dialog-actions .btn { flex: 1; }
+.dialog-actions .btn { flex: 1 0 auto; }
 
 .layout-controls { display: grid; gap: 12px; }
 .layout-row { display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: center; gap: 6px; }
@@ -205,7 +205,7 @@ dialog h2 { font-size: 21px; letter-spacing: -.04em; }
   border-top: 1px solid var(--line); padding-top: 5px;
 }
 .history .filmstrip { flex: 1; min-width: 0; }
-.history .btn { white-space: normal; text-align: center; flex: 0 0 auto; max-width: 92px; font-size: 12px; }
+.history .btn { white-space: normal; text-align: center; flex: 0 0 auto; max-width: 116px; font-size: 12px; line-height: 1.2; }
 .filmstrip { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 4px; scrollbar-width: thin; }
 .filmstrip button {
   display: grid; justify-items: stretch; gap: 3px; flex: 0 0 80px; min-width: 0; padding: 3px;
@@ -263,6 +263,8 @@ dialog h2 { font-size: 21px; letter-spacing: -.04em; }
 .guide-steps strong { font-size: 14px; }
 .guide-steps p { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 4px; }
 .guide-footer { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.guide-footer p { min-width: 0; }
+.guide-footer .btn { flex: none; }
 @media (max-width: 500px) {
   #guide-dialog { padding: 14px; }
   .guide-steps strong { font-size: 12px; }
