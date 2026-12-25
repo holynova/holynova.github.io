@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 200,
+  "totalRepos": 201,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1333,6 +1333,25 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "arowana-aquarium",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "银龙水境",
+            "en": "Silver River"
+          },
+          "desc": {
+            "zh": "一大一小两条银龙在沉木和水草间巡游。听回水和气泡声，切到月光下，看豹纹翼甲鲶沿砂床觅食。",
+            "en": "Watch two silver arowanas glide between driftwood and aquatic plants. Turn on water sounds and switch to moonlight to follow a sailfin pleco along the sand."
+          },
+          "url": "https://github.com/holynova/arowana-aquarium",
+          "homepage": "https://tools.xiaosang.cc/arowana-aquarium/",
+          "screenshot": "screenshots/arowana-aquarium.png",
+          "video": "screenshots/arowana-aquarium.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T01:25:46+08:00",
+          "hidden": false
+        },
         {
           "name": "frosted-christmas",
           "lang": "TypeScript",

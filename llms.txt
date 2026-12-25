@@ -162,6 +162,8 @@
 
 ## 创意视觉
 
+- [银龙水境](https://tools.xiaosang.cc/arowana-aquarium/): 一大一小两条银龙在沉木和水草间巡游。听回水和气泡声，切到月光下，看豹纹翼甲鲶沿砂床觅食。
+  EN: Watch two silver arowanas glide between driftwood and aquatic plants. Turn on water sounds and switch to moonlight to follow a sailfin pleco along the sand.
 - [Frosted Noël · 毛玻璃圣诞贺卡](https://tools.xiaosang.cc/frosted-christmas/): 拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。
   EN: Rotate 11 frosted glass scenes, tune the glow, try four stars on Velvet Pine and save a high-resolution card with or without a QR code.
 - [切点 · 视频术语图鉴](https://cut-terms.xiaosang.cc/): 查 112 个视频术语，跟着七组练习解决镜头接不上的问题。把镜头排成短片，复制分镜提示词。
