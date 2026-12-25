@@ -84,7 +84,7 @@ function buildCityMap(){
  svg.setAttribute('viewBox',`0 0 ${city.mapSize.width} ${city.mapSize.height}`);
  svg.setAttribute('aria-label',`${city.title} ${city.lines.length} 条线路双向服务示意图`);
  document.title=`末班之后｜${city.title}时间地图`;
- $('map-attribution').textContent=`${city.title}官方示意图 · 采集 ${city.retrieved}`;
+ $('map-attribution').textContent=city.id==='guangzhou'?`广州地铁官方时刻表 · 高德线网示意图 · 采集 ${city.retrieved}`:`${city.title}官方示意图 · 采集 ${city.retrieved}`;
 
  const geography=el('g',{'aria-hidden':'true'},svg);
  if(city.landmarks.type==='shanghai'){
@@ -96,6 +96,11 @@ function buildCityMap(){
   const ca=el('text',{x:cx,y:cy,'text-anchor':'middle',class:'landmark-label'},geography);ca.textContent='✈ 首都机场';
   const [dx,dy]=city.landmarks.dxAirport;
   const da=el('text',{x:dx,y:dy,'text-anchor':'middle',class:'landmark-label'},geography);da.textContent='✈ 大兴机场';
+ }else if(city.landmarks.type==='guangzhou'){
+  const [bx,by]=city.landmarks.baiyunAirport;
+  const ba=el('text',{x:bx,y:by,'text-anchor':'start',class:'landmark-label'},geography);ba.textContent='✈ 白云机场';
+  const [sx,sy]=city.landmarks.gzSouth;
+  const gs=el('text',{x:sx,y:sy,'text-anchor':'middle',class:'landmark-label'},geography);gs.textContent='🚄 广州南站';
  }
  const north=el('text',{x:city.mapSize.width-120,y:130,class:'map-orientation'},geography);north.textContent='↑ 北';
 

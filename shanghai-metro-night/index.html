@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>末班之后｜城市地铁时间地图</title><meta name="description" content="在全屏线路图上查看上海与北京地铁各站双向首末班服务变化，支持早间开线与夜间收车重点放映、全图自适应、站名开关与纯净禅模式。"><script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg" type="image/svg+xml"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>末班之后｜城市地铁时间地图</title><meta name="description" content="在全屏线路图上查看上海、北京与广州地铁各站双向首末班服务变化，支持早间开线与夜间收车重点放映、全图自适应、站名开关与纯净禅模式。"><script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg" type="image/svg+xml"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script></head>
 <body class="map-app">
 <main aria-label="城市地铁时间地图">
 <canvas id="route-canvas" aria-hidden="true"></canvas>
@@ -7,7 +7,7 @@
 
 <header class="hud-top-left" aria-label="品牌与城市切换">
 <a class="brand" href="index.html"><span class="mark" aria-hidden="true">↗</span><strong>末班之后</strong></a>
-<div class="city-switch" role="group" aria-label="切换城市"><button type="button" data-city="shanghai" aria-pressed="true"><span class="city-full">上海</span><span class="city-short">沪</span></button><button type="button" data-city="beijing" aria-pressed="false"><span class="city-full">北京</span><span class="city-short">京</span></button></div>
+<div class="city-switch" role="group" aria-label="切换城市"><button type="button" data-city="shanghai" aria-pressed="true"><span class="city-full">上海</span><span class="city-short">沪</span></button><button type="button" data-city="beijing" aria-pressed="false"><span class="city-full">北京</span><span class="city-short">京</span></button><button type="button" data-city="guangzhou" aria-pressed="false"><span class="city-full">广州</span><span class="city-short">穗</span></button></div>
 <button id="freshness-badge" type="button" class="freshness-pill" title="查看数据采集日期与 AI 更新提示词">采集 —</button>
 </header>
 
@@ -42,7 +42,7 @@
 <p>首班未开始和末班已结束都显示灰色。每条线路从本站到相邻站算一个方向。支持<strong>双指捏合 / Ctrl+滚轮 / 右下角 ±</strong>缩放地图，双击地图也可快速放大。</p>
 <div class="freshness-card"><strong>数据采集核验</strong><ul id="city-freshness-list"></ul><p class="freshness-tip">含官方常规首末班快照，不含临时运营调整。<a href="sources.html">来源与规则说明</a></p></div>
 <div class="prompt-card"><div class="prompt-head"><strong>AI 更新数据提示词</strong><button id="copy-prompt" type="button" class="copy-button">复制提示词</button></div><p class="freshness-tip">觉得数据过期时，复制下方提示词发给 AI 即可拉取最新官网时刻表与路网图。</p><details><summary>展开查看完整提示词</summary><pre id="update-prompt-preview"></pre></details></div>
-<footer>独立工具，非地铁官方产品。<br>v1.1.0 · <a href="https://github.com/holynova/shanghai-metro-night" target="_blank" rel="noopener">GitHub</a></footer></section>
+<footer>独立工具，非地铁官方产品。<br>v1.2.0 · <a href="https://github.com/holynova/shanghai-metro-night" target="_blank" rel="noopener">GitHub</a></footer></section>
 
 <button id="zen-exit" type="button" class="zen-exit floating" hidden aria-label="退出禅模式"><span id="zen-clock"></span><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v3h-3M12.5 4.5v3h3M15.5 12.5h-3v3M4.5 12.5h3v3"/></svg><span>退出禅模式</span></button>
 

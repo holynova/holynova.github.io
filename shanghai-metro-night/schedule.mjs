@@ -1,7 +1,8 @@
 import data from './official-data.mjs';
 import beijingData from './beijing-data.mjs';
+import guangzhouData from './guangzhou-data.mjs';
 import {lines} from './network.mjs';
-export {data,beijingData};
+export {data,beijingData,guangzhouData};
 export function parseTime(s){if(!s||s.includes('到达')||!s.match(/\d\d:\d\d/))return null;const [h,m]=s.match(/\d\d:\d\d/)[0].split(':').map(Number);return h*60+m+(s.includes('次')?1440:0);}
 const shiftCache=new Map(),extCache=new Map();
 export function dateShift(date,days){const k=`${date}|${days}`;let v=shiftCache.get(k);if(!v){v=new Date(Date.parse(date+'T12:00:00Z')+days*86400000).toISOString().slice(0,10);shiftCache.set(k,v);}return v;}
@@ -103,6 +104,50 @@ function beijingDayWindow(edge,date){
 }
 export function beijingEdgeInfo(edge,date,minute){
  const current=beijingDayWindow(edge,date),previous=beijingDayWindow(edge,dateShift(date,-1));
+ if(!current)return {state:'unknown',reason:'数据待核实',notes:[],remaining:null};
+ const carry=previous&&previous.last-1440>minute;
+ const w=carry?previous:current;
+ const t=carry?minute+1440:minute;
+ const open=carry||(minute>=current.first&&minute<current.last);
+ return {...w,state:open?'open':'closed',reason:open?(carry?'前一运营日服务延续':'仍在服务时段'):minute<current.first?'首班尚未开始':'本站该方向已收车',extraOnly:false,carry:!!carry,remaining:open?w.last-t:null};
+}
+
+const gzLineById=new Map(guangzhouData.lines.map(l=>[l.id,l]));
+const gzLineIndex=new Map(guangzhouData.lines.map(l=>[l.id,new Map(l.names.map((n,i)=>[n,i]))]));
+function guangzhouDirectionKey(lineObj,edge){
+ const idx=gzLineIndex.get(lineObj.id);
+ if(lineObj.loop){
+  const i=idx.get(edge.from),j=idx.get(edge.to);
+  return (i+1)%lineObj.names.length===j?'up':'dn';
+ }
+ return idx.get(edge.to)>idx.get(edge.from)?'up':'dn';
+}
+function guangzhouDirectionLabel(lineObj,dirKey){
+ if(lineObj.id==='11')return dirKey==='up'?'外环（逆时针）':'内环（顺时针）';
+ return null;
+}
+function guangzhouDayWindow(edge,date){
+ const lineObj=gzLineById.get(edge.line);
+ const row=guangzhouData.timetables[edge.line]?.[edge.from];
+ if(!lineObj||!row)return null;
+ const dirKey=guangzhouDirectionKey(lineObj,edge);
+ const ent=row[dirKey];
+ if(!ent||ent.first==null)return null;
+ const candidates=[];
+ if(ent.last!=null)candidates.push({dest:ent.dest,last:ent.last,short:false});
+ for(const [hDest,hLast] of ent.half||[]){if(hLast!=null)candidates.push({dest:hDest,last:hLast,short:true});}
+ if(!candidates.length)return null;
+ const latest=candidates.reduce((a,b)=>b.last>a.last?b:a);
+ const notes=[];
+ if(latest.short&&ent.last!=null&&latest.last>ent.last){
+  const fullLabel=lineObj.loop?'全程环线末班':`全程往${ent.dest}末班`;
+  notes.push(`${fullLabel} ${serviceTime(ent.last)}；之后部分列车终到 ${latest.dest}`);
+ }
+ if(guangzhouData.stationNotes?.[edge.from])notes.push(guangzhouData.stationNotes[edge.from]);
+ return {first:ent.first,last:latest.last,regularLast:latest.last,destination:latest.dest,notes,date,directionLabel:guangzhouDirectionLabel(lineObj,dirKey)};
+}
+export function guangzhouEdgeInfo(edge,date,minute){
+ const current=guangzhouDayWindow(edge,date),previous=guangzhouDayWindow(edge,dateShift(date,-1));
  if(!current)return {state:'unknown',reason:'数据待核实',notes:[],remaining:null};
  const carry=previous&&previous.last-1440>minute;
  const w=carry?previous:current;
