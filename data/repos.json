@@ -3002,14 +3002,14 @@
           "name": "mafa-survivor",
           "lang": "TypeScript",
           "desc": {
-            "zh": "玛法幸存者 v1.0.0，战法道三职业、十张地图、三档难度。可同时保留两局冒险，支持旧档续玩。",
-            "en": "Mafa Survivor v1.0.0 brings three classes, ten maps, three difficulty levels and two save slots. Continue an existing run or start a new one."
+            "zh": "玛法幸存者 v1.0.1，战法道三职业、十张地图、三档难度。自动保存当前冒险，刷新后可续玩。",
+            "en": "Mafa Survivor v1.0.1 offers three classes, ten maps and three difficulty levels. Your current run saves automatically and can resume after a refresh."
           },
           "url": "https://github.com/holynova/mafa-survivor",
           "homepage": "https://xiaosang.cc/mafa-survivor/?survivor",
           "screenshot": "screenshots/mafa-survivor.png",
           "pushed_at": "2026-12-25",
-          "commit_time": "2026-12-25T17:25:04+08:00",
+          "commit_time": "2026-12-25T17:56:33+08:00",
           "hidden": false,
           "action": "game"
         },
