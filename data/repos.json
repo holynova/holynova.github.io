@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 201,
+  "totalRepos": 202,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2921,6 +2921,27 @@
         "en": "Games"
       },
       "repos": [
+        {
+          "name": "bronze-match3",
+          "title": {
+            "zh": "路普循环 · 青铜三消",
+            "en": "Bronze Match 3"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "先消盘，再消匜，水流冲过整列。为编钟蓄力，敲响后让水浪与剑光交汇。图鉴里能查 11 件青铜器的读音和用途。",
+            "en": "Match basins, then pouring vessels to clear a column. Ring the bell to combine waves and sword strikes. Explore the names and uses of 11 bronzes in Chinese."
+          },
+          "url": "https://github.com/holynova/bronze-match3",
+          "homepage": "https://bronze-match3.xiaosang.cc/",
+          "screenshot": "screenshots/bronze-match3.png",
+          "video": "screenshots/bronze-match3.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T01:41:15+08:00",
+          "hidden": false,
+          "action": "game",
+          "viewport": "mobile"
+        },
         {
           "name": "styx-fare",
           "lang": "JavaScript",

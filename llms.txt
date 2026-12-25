@@ -341,6 +341,8 @@
 
 ## 游戏交互
 
+- [路普循环 · 青铜三消](https://bronze-match3.xiaosang.cc/): 先消盘，再消匜，水流冲过整列。为编钟蓄力，敲响后让水浪与剑光交汇。图鉴里能查 11 件青铜器的读音和用途。
+  EN: Match basins, then pouring vessels to clear a column. Ring the bell to combine waves and sword strikes. Explore the names and uses of 11 bronzes in Chinese.
 - [styx-fare](https://tools.xiaosang.cc/styx-fare/): 冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏
   EN: Styx Fare: a mobile survival game with six weapons, divine builds, six bounties, a scrolling world and a 268-entry codex
 - [魔兽幸存者](https://xiaosang.cc/warcraft-iii-survivors/): 从十二位经典英雄中选一位，在三场高难战役中迎击敌潮、进化专属技能并击败首领。
