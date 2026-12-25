@@ -356,6 +356,12 @@
       "title": "BroClean · 后台浏览器清理工具",
       "commit": "29e674e0fb8b62205032944accca0eec447ee394",
       "artifact": "site/"
+    },
+    {
+      "slug": "frosted-christmas",
+      "title": "Frosted Noël · 毛玻璃圣诞贺卡",
+      "commit": "500fe0163fdd78c5594dae192ece2fe3a89def17",
+      "artifact": "dist/"
     }
   ]
 }
