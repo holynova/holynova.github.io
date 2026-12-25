@@ -2576,15 +2576,15 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "看上海、北京、广州的地铁线路随首班车逐段亮起，再随末班车熄灭。广州收录 23 条线路、333 座车站，支持早晚放映和禅模式。",
-            "en": "Watch metro lines light up at dawn and fade after the last train in Shanghai, Beijing and Guangzhou. Guangzhou covers 23 lines and 333 stations. Includes morning and evening playback and Zen mode."
+            "zh": "看上海、北京、广州的地铁线路随首班车逐段亮起，再随末班车熄灭。播放时可切换日志和弹幕，按线路颜色查看开线与收车时间。",
+            "en": "Watch metro lines light up at dawn and fade after the last train in Shanghai, Beijing and Guangzhou. Follow opening and closing times in a live log or scrolling captions, colour-coded by line."
           },
           "url": "https://github.com/holynova/shanghai-metro-night",
           "homepage": "https://xiaosang.cc/shanghai-metro-night/",
           "screenshot": "screenshots/shanghai-metro-night.png",
           "video": "screenshots/shanghai-metro-night.mp4",
           "pushed_at": "2026-12-25",
-          "commit_time": "2026-12-25T14:09:04+08:00",
+          "commit_time": "2026-12-25T15:59:47+08:00",
           "hidden": false,
           "action": "web"
         },

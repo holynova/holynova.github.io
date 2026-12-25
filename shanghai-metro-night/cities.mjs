@@ -12,7 +12,7 @@ function makeStationLines(lineList){
 
 export const cities={
  shanghai:{
-  id:'shanghai',
+  id:'shanghai',checked:'2026-12-25',
   name:'上海',
   title:'上海地铁',
   retrieved:officialData.retrieved,
@@ -37,7 +37,7 @@ export const cities={
   lineLabel:line=>line.label||`${line.id} 号线`,
  },
  beijing:{
-  id:'beijing',
+  id:'beijing',checked:'2026-12-25',
   name:'北京',
   title:'北京地铁',
   retrieved:beijingData.retrieved,

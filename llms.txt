@@ -306,8 +306,8 @@
   EN: Mobile-first Hong Kong food map and dining guide with 29 vetted spots: 5 affordable 1-Michelin-star eateries, 8 iconic classics, and 16 local favorites, with itineraries and one-tap navigation.
 - [VPN 流量账本](https://vpn-ledger.xiaosang.cc/): 按应用查看 Windows 的 VPN 与全局网络用量，查看未知连接线索和本机历史记录。
   EN: Track per-app VPN or system-wide traffic on Windows, inspect unidentified connections, and browse local history.
-- [末班之后](https://xiaosang.cc/shanghai-metro-night/): 看上海、北京、广州的地铁线路随首班车逐段亮起，再随末班车熄灭。广州收录 23 条线路、333 座车站，支持早晚放映和禅模式。
-  EN: Watch metro lines light up at dawn and fade after the last train in Shanghai, Beijing and Guangzhou. Guangzhou covers 23 lines and 333 stations. Includes morning and evening playback and Zen mode.
+- [末班之后](https://xiaosang.cc/shanghai-metro-night/): 看上海、北京、广州的地铁线路随首班车逐段亮起，再随末班车熄灭。播放时可切换日志和弹幕，按线路颜色查看开线与收车时间。
+  EN: Watch metro lines light up at dawn and fade after the last train in Shanghai, Beijing and Guangzhou. Follow opening and closing times in a live log or scrolling captions, colour-coded by line.
 - [热点账本](https://xiaosang.cc/hotspot-ledger/): 热点账本：Mac 网卡用量与进程活动排行，支持异常提醒、可选断连和重启续接。
   EN: Local macOS hotspot monitoring with interface usage, process activity, alerts, optional disconnection and session resumption.
 - [psy-talks](https://psy-talks.xiaosang.cc/): 心理咨询常见对话微技能的移动端练习地图，含 v1 练习与 v2 阅读版

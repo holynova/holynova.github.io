@@ -1,7 +1,7 @@
 import {cities,cityOrder,getCity} from './cities.mjs';
 import {timeLabel,shanghaiMinute} from './network.mjs';
 import {todayShanghai,serviceTime} from './schedule.mjs';
-import {computeTransitionPhases,nextShowStep,crossedCues} from './show-plan.mjs';
+import {computeTransitionPhases,nextShowStep,lineChanges} from './show-plan.mjs';
 import {effectiveDate,applyRangeMode} from './timeline.mjs';
 import {UPDATE_DATA_PROMPT} from './update-prompt.mjs';
 import {createRouteRenderer} from './route-canvas.mjs';
@@ -14,7 +14,7 @@ const savedLabels=(()=>{try{return localStorage.getItem('metro-labels')!=='0';}c
 let city=getCity(savedCity);
 let minute=shanghaiMinute(),date=todayShanghai(),live=true,playing=false,zoom=.7,autoFit=true,showLabels=savedLabels;
 let uiMode='normal',rangeMode='all',filter='all',selectedStation=city.defaultStation;
-let showPlan=null,showWorker=null,fastForward=false,skippingPlateau=false,cueQueue=[],lastCueAt=0,cueLane=0;
+let showPlan=null,showWorker=null,fastForward=false,skippingPlateau=false;
 let edgeStates=new Uint8Array(0),nodes=new Map(),phaseCache={key:'',value:null},lastNetKey='';
 let rafId=null,drawRafId=null,lastFrameAt=0,playHead=minute,fromMinute=minute,beatElapsed=0,beatDuration=140,pendingSnap=true;
 let hintTimer=null;
@@ -56,11 +56,11 @@ function maybeShowGestureHint(){
 
 function renderFreshnessInfo(){
  const today=todayShanghai();
- $('freshness-badge').textContent=`采集 ${city.retrieved}`;
+ $('freshness-badge').textContent=city.checked?`核验 ${city.checked}`:`采集 ${city.retrieved}`;
  $('city-freshness-list').innerHTML=cityOrder.map(id=>{
   const c=cities[id];
   const days=Math.max(0,Math.round((Date.parse(today+'T12:00:00Z')-Date.parse(c.retrieved+'T12:00:00Z'))/86400000));
-  return `<li><strong>${c.name}</strong>：采集于 ${c.retrieved}（距当前 ${days} 天，版本 ${c.version}，${c.lines.length} 条线）</li>`;
+  return `<li><strong>${c.name}</strong>：采集于 ${c.retrieved}（距当前 ${days} 天，版本 ${c.version}，${c.lines.length} 条线）${c.checked?'，首末班复核于 '+c.checked:''}</li>`;
  }).join('');
  $('update-prompt-preview').textContent=UPDATE_DATA_PROMPT;
 }
@@ -165,6 +165,7 @@ function renderDetail(){
 }
 
 function setFilter(id){
+ clearCues();
  filter=id;$('line-select').value=id;
  if(id!=='all'&&!city.stationLines(selectedStation).some(l=>l.id===id)){
   selectedStation=city.edges.find(e=>e.line===id)?.from||city.lines.find(l=>l.id===id)?.names[0]||selectedStation;
@@ -213,9 +214,11 @@ function render(now=performance.now()){
  $('date-label').textContent=uiMode==='cinema'?'放映起始日期':(rangeMode==='night'||rangeMode==='evening')?'夜间起始日期':'查看日期';
  $('calendar-note').textContent=city.calendarNote(eff);
 
+ if(playing)$('events').hidden=false;
  const netKey=`${city.id}|${eff}|${minute%1440}|${filter}`;
  if(lastNetKey!==netKey){
   lastNetKey=netKey;
+  const counts=Object.fromEntries(city.lines.filter(l=>filter==='all'||l.id===filter).map(l=>[l.id,0]));
   let open=0,total=0;const available=new Set();
   const nEdges=city.edges.length;
   for(let i=0;i<nEdges;i++){
@@ -226,8 +229,9 @@ function render(now=performance.now()){
    edgeStates[nEdges+i]=s.extraOnly?1:0;
    if(!vis)continue;
    total++;
-   if(s.state==='open'){open++;available.add(edge.from);}
+   if(s.state==='open'){counts[edge.line]++;open++;available.add(edge.from);}
   }
+  publishChanges(counts);
   routeCanvas.setFilter(filter);
   routeCanvas.syncStates(edgeStates,now,pendingSnap,fastForward||skippingPlateau);
   pendingSnap=false;
@@ -255,14 +259,73 @@ function setCinemaControl(text,pressed,ariaLabel){
  b.setAttribute('aria-label',ariaLabel);
 }
 
-function clearCues(){cueQueue=[];$('danmaku').replaceChildren();}
-function enqueueCues(list){
- for(const c of list){
-  const pill=cueQueue.find(p=>p.minute===c.minute&&p.kind===c.kind&&p.lines.length<4);
-  if(pill)pill.lines.push(c.line);
-  else cueQueue.push({minute:c.minute,kind:c.kind,line:c.line,lines:[c.line],text:c.text});
+let feed='log',lastCounts=null,lane=0;
+const closingLines=new Set();
+const feedButtons=document.querySelectorAll('[data-feed]');
+function setFeed(mode){
+ feed=mode;
+ for(const button of feedButtons)button.setAttribute('aria-pressed',String(button.dataset.feed===mode));
+ $('events').dataset.feed=mode;
+ $('danmaku').replaceChildren();
+ if(mode==='log')$('event-log').scrollTop=$('event-log').scrollHeight;
+}
+for(const button of feedButtons)button.onclick=()=>setFeed(button.dataset.feed);
+setFeed(feed);
+function clearCues(){
+ lastNetKey='';lastCounts=null;closingLines.clear();lane=0;
+ $('event-log').replaceChildren();$('danmaku').replaceChildren();$('events').hidden=true;
+}
+function publishChanges(counts){
+ const cues=lineChanges(lastCounts,counts,minute,closingLines);
+ lastCounts=counts;
+ if(!playing||!cues.length)return;
+ const log=$('event-log'),groups=new Map();
+ const clock=(minute>=1440?'次日 ':'')+timeLabel(minute);
+ for(const cue of cues){
+  const line=city.lines.find(l=>l.id===cue.line);
+  const row=document.createElement('div'),name=document.createElement('b');
+  row.className='event-row';
+  name.style.setProperty('--route',line.color);
+  name.textContent=city.lineLabel(line);
+  const action={open:'开线',closing:'部分收车',closed:'收车'}[cue.kind];
+  row.append(clock+' ',name,' '+action);
+  log.append(row);
+  if(!groups.has(action))groups.set(action,[]);
+  groups.get(action).push(name);
  }
- if(cueQueue.length>16)cueQueue.splice(0,cueQueue.length-16);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ log.scrollTo({top:log.scrollHeight,behavior:reduced?'instant':'smooth'});
+ if(feed!=='fly')return;
+ const lanes=Math.max(3,Math.min(6,Math.floor((innerHeight-178)/34)));
+ const speed=Math.max(175,innerWidth/5);
+ for(const [action,names] of groups){
+  while(names.length){
+   const node=document.createElement('div');
+   node.className='danmaku-item event-row';
+   const track=lane++%lanes;
+   node.style.top=track*34+'px';
+   node.append(clock+' '+action);
+   $('danmaku').append(node);
+   do{
+    node.append(names.shift().cloneNode(true));
+   }while(names.length&&node.offsetWidth<Math.min(innerWidth-120,360));
+   const duration=(innerWidth+node.offsetWidth)/speed;
+   node.style.animationDuration=duration+'s';
+   // Keep a safe gap from the preceding message even after pausing.
+   const prev=Array.from($('danmaku').children).findLast(n=>n!==node&&n.style.top===node.style.top);
+   if(prev){
+    if(reduced)prev.remove();
+    else{
+     const gap=prev.getBoundingClientRect().right+20-innerWidth;
+     const pending=prev.getAnimations()[0]?.effect.getComputedTiming();
+     const wait=pending?Math.max(0,pending.delay-pending.localTime):0;
+     node.style.animationDelay=(wait+Math.max(0,gap/speed*1000))+'ms';
+    }
+   }
+   node.onanimationend=()=>node.remove();
+   if(reduced)setTimeout(()=>node.remove(),4000);
+  }
+ }
 }
 function stop(){
  playing=false;skippingPlateau=false;fastForward=false;
@@ -358,18 +421,6 @@ function beginShow(){
  worker.postMessage({cityId:city.id,date});
 }
 
-function emitNextCue(){
- if(!cueQueue.length)return;
- const pill=cueQueue.shift();
- const line=city.lines.find(l=>l.id===pill.line),node=document.createElement('div');
- node.className='danmaku-item';node.style.setProperty('--cue-color',line.color);node.style.top=`${6+(cueLane++%4)*5.4}%`;
- const names=pill.lines.map(id=>city.lineLabel(city.lines.find(l=>l.id===id))).join('、');
- node.textContent=`${pill.minute>=1440?'次日 ':''}${timeLabel(pill.minute)}  ${names} · ${pill.text}`;
- $('danmaku').append(node);$('show-announcement').textContent=node.textContent;
- node.addEventListener('animationend',()=>node.remove(),{once:true});
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>node.remove(),5500);
-}
-
 function setPresetTicks(mode,min,max){
  if(mode==='morning'||mode==='evening'){
   const mid=Math.round((min+max)/2);
@@ -382,6 +433,7 @@ function setPresetTicks(mode,min,max){
 }
 
 function applyRange(mode,moveClock=true){
+ clearCues();
  rangeMode=mode;
  const next=applyRangeMode(date,minute,mode,d=>phases(d));
  if(moveClock){date=next.date;minute=next.minute;playHead=minute;fromMinute=minute;pendingSnap=true;}
@@ -414,7 +466,7 @@ function searchStation(){const name=$('station').value.trim();if(city.stations.i
 $('station').onchange=searchStation;$('station').oninput=()=>{if(city.stations.includes($('station').value.trim()))searchStation();};
 $('line-select').onchange=e=>setFilter(e.target.value);
 $('show-detail').onclick=()=>{showDetails();autoFit=false;updateFitButton();centerOn(...city.positions[selectedStation]);$('close-detail').focus();};
-$('date').onchange=()=>{if(!$('date').value){$('date').value=date;return;}const value=$('date').value;if(uiMode==='cinema')exitShow();date=value;live=false;stop();if(rangeMode==='morning'||rangeMode==='evening')applyRange(rangeMode,true);render();};
+$('date').onchange=()=>{if(!$('date').value){$('date').value=date;return;}const value=$('date').value;if(uiMode==='cinema')exitShow();date=value;live=false;stop();clearCues();if(rangeMode==='morning'||rangeMode==='evening')applyRange(rangeMode,true);render();};
 
 $('now').onclick=()=>{
  if(uiMode==='cinema')exitShow();
@@ -469,7 +521,7 @@ function frameLoop(now){
  const maxMin=Number($('slider').max);
  let renderedThisFrame=false;
  if(uiMode==='cinema'&&showPlan){
-  if(cueQueue.length&&now-lastCueAt>=360){emitNextCue();lastCueAt=now;}
+
   if(minute<maxMin){
    beatElapsed+=dt*1000;
    let stepped=false;
@@ -480,14 +532,14 @@ function frameLoop(now){
     minute=Math.min(maxMin,next.minute);
     fastForward=next.fast;skippingPlateau=next.skippingPlateau;
     beatDuration=next.fast?44:140;
-    enqueueCues(crossedCues(showPlan,previous,minute));
+
     stepped=true;
    }
    const t=minute>=maxMin?1:Math.min(1,beatElapsed/beatDuration);
    playHead=fromMinute+(minute-fromMinute)*(1-(1-t)*(1-t));
    if(stepped){render(now);renderedThisFrame=true;}else if(playHead!==minute)updateSliderVisual(playHead);
   }
-  if(minute>=maxMin&&!cueQueue.length){
+  if(minute>=maxMin){
    minute=maxMin;playHead=maxMin;updateSliderVisual(maxMin);
    stop();document.body.classList.remove('playback-paused');render(now);
    drawCanvasNow(now);return;
@@ -497,7 +549,7 @@ function frameLoop(now){
   const nextMin=Math.min(maxMin,Math.floor(playHead+1e-6));
   if(nextMin!==minute){minute=nextMin;render(now);renderedThisFrame=true;}
   else updateSliderVisual(playHead);
-  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();render(now);drawCanvasNow(now);return;}
+  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();document.body.classList.remove('playback-paused');render(now);drawCanvasNow(now);return;}
  }
  if(!renderedThisFrame)routeCanvas.render(now);
  rafId=requestAnimationFrame(frameLoop);

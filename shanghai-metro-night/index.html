@@ -32,17 +32,23 @@
 <button id="about-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="about-panel"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.3M10 6.5h.01"/></svg><span>图例与数据说明</span></button>
 </div>
 
-<div id="danmaku" aria-hidden="true"></div><span id="show-announcement" class="sr-only" role="status"></span>
+<aside id="events" hidden>
+<div class="event-switch floating" role="group" aria-label="播放提示">
+<button data-feed="log">日志</button><button data-feed="fly">弹幕</button><button data-feed="off" aria-label="隐藏播放提示">×</button>
+</div>
+<div id="event-log" class="floating" role="log" aria-label="线路动态"></div>
+</aside>
+<div id="danmaku" aria-hidden="true"></div>
 
 <aside id="station-details" class="floating" tabindex="-1" aria-label="车站时刻" hidden><div class="panel-heading"><span>车站时刻</span><button id="close-detail" type="button" class="icon-button" aria-label="关闭车站时刻"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div><div class="detail-scroll"><div id="detail"></div></div></aside>
 
 <section id="about-panel" class="floating" aria-label="图例与数据说明" hidden><div class="panel-heading"><strong>怎样看这张图</strong><button id="close-about" type="button" class="icon-button" aria-label="关闭说明"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div>
 <div class="legend"><span><i class="open-key"></i>彩色：该方向仍有后续车</span><span><i class="closed-key"></i>灰色：该方向无车可乘</span><span><i class="extra-key"></i>虚线：仅加班车</span></div>
-<p>全天仅在<strong>早间开线</strong>与<strong>夜间收车</strong>两段发生明显变化，白天全网运营状态固定不变。“放映”会自动快进跳过中间平稳时段，重点呈现一头一尾的变化。</p>
+<p>全天仅在<strong>早间开线</strong>与<strong>夜间收车</strong>两段发生明显变化，白天全网运营状态固定不变。“放映”会自动跳过白天的平稳时段。播放时可在右上角切换「日志」和「弹幕」，色点与线路颜色一致。</p>
 <p>首班未开始和末班已结束都显示灰色。每条线路从本站到相邻站算一个方向。支持<strong>双指捏合 / Ctrl+滚轮 / 右下角 ±</strong>缩放地图，双击地图也可快速放大。</p>
 <div class="freshness-card"><strong>数据采集核验</strong><ul id="city-freshness-list"></ul><p class="freshness-tip">含官方常规首末班快照，不含临时运营调整。<a href="sources.html">来源与规则说明</a></p></div>
 <div class="prompt-card"><div class="prompt-head"><strong>AI 更新数据提示词</strong><button id="copy-prompt" type="button" class="copy-button">复制提示词</button></div><p class="freshness-tip">觉得数据过期时，复制下方提示词发给 AI 即可拉取最新官网时刻表与路网图。</p><details><summary>展开查看完整提示词</summary><pre id="update-prompt-preview"></pre></details></div>
-<footer>独立工具，非地铁官方产品。<br>v1.2.0 · <a href="https://github.com/holynova/shanghai-metro-night" target="_blank" rel="noopener">GitHub</a></footer></section>
+<footer>独立工具，非地铁官方产品。<br>v1.3.0 · <a href="https://github.com/holynova/shanghai-metro-night" target="_blank" rel="noopener">GitHub</a></footer></section>
 
 <button id="zen-exit" type="button" class="zen-exit floating" hidden aria-label="退出禅模式"><span id="zen-clock"></span><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v3h-3M12.5 4.5v3h3M15.5 12.5h-3v3M4.5 12.5h3v3"/></svg><span>退出禅模式</span></button>
 

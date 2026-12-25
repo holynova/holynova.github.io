@@ -32,13 +32,8 @@ export function buildShowPlan(date,edges,read=edgeInfo){
    const state=read(edges[i],actual,minute%1440).state==='open'?1:0;
    if(state!==previous[i])changed=true;previous[i]=state;counts[edges[i].line]+=state;
   }
-  if(changed){const cues=[];
-   if(previousCounts)for(const id of ids){
-    const was=previousCounts[id],now=counts[id];
-    if(!was&&now)cues.push({line:id,kind:'open',text:'开始有车可乘'});
-    else if(was&&!now)cues.push({line:id,kind:'closed',text:'全部方向收车'});
-    else if(minute>=720&&now<was&&!closingNotified.has(id)){closingNotified.add(id);cues.push({line:id,kind:'closing',text:'部分方向收车'});}
-   }
+  if(changed){
+   const cues=lineChanges(previousCounts,counts,minute,closingNotified);
    events.push({minute,counts,cues});previousCounts=counts;
   }
  }
@@ -71,3 +66,14 @@ export function nextShowStep(plan,minute){
  return {minute:Math.min(target,minute+step),fast:true,skippingPlateau};
 }
 export function crossedCues(plan,from,to){return plan.events.filter(e=>e.minute>from&&e.minute<=to).flatMap(e=>e.cues.map(c=>({...c,minute:e.minute})));}
+
+export function lineChanges(previousCounts,counts,minute,closingNotified){
+ const cues=[];
+   if(previousCounts)for(const id of Object.keys(counts)){
+    const was=previousCounts[id],now=counts[id];
+    if(!was&&now)cues.push({line:id,kind:'open',text:'开始有车可乘'});
+    else if(was&&!now)cues.push({line:id,kind:'closed',text:'全部方向收车'});
+    else if(minute>=720&&now<was&&!closingNotified.has(id)){closingNotified.add(id);cues.push({line:id,kind:'closing',text:'部分方向收车'});}
+   }
+ return cues;
+}
