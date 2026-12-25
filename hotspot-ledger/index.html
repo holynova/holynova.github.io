@@ -1,4 +1,1628 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>热点账本 — 看清每一份热点流量</title><meta name="description" content="Mac 上的热点流量记录工具。按应用查看用量，异常提醒，可选自动断连，重启续接记录。"><link rel="icon" href="./assets/icon.png"><meta property="og:title" content="热点账本"><meta property="og:description" content="看清流量花在哪里。macOS 本地热点流量记录工具。"><meta property="og:image" content="https://xiaosang.cc/hotspot-ledger/assets/icon.png"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script><style>
-:root{color-scheme:light;--bg:#fffefa;--text:#24221f;--muted:#716b64;--line:#e9e5df;--accent:#e54f45}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}nav,main,footer{max-width:1040px;margin:auto;padding:0 32px}nav{height:100px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:650}.brand img{width:42px;height:42px;border-radius:10px}.navlinks{display:flex;gap:24px;font-size:14px}.hero{display:grid;grid-template-columns:1fr 374px;gap:64px;align-items:center;padding:66px 0}.eyebrow{font-size:14px;color:var(--muted)}h1{font-size:52px;line-height:1.16;letter-spacing:-2px;font-weight:650;margin:22px 0}h1 span{color:var(--accent)}.lead{max-width:400px;color:var(--muted);margin:24px 0 30px}.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.download{background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:550}.meta{font-size:13px;color:var(--muted);margin:16px 0}.note{font-size:13px;color:var(--muted);max-width:420px}.preview{margin:0}.preview img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px}.preview figcaption{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:12px;gap:8px}.theme{background:none;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font:inherit;cursor:pointer;white-space:nowrap}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;border-top:1px solid var(--line);padding:38px 0}.features h2{font-size:18px;font-weight:600;margin:0 0 10px}.features p{font-size:14px;color:var(--muted);margin:0}.faq{border-top:1px solid var(--line);padding:28px 0 48px}.faq h2{font-size:22px;font-weight:600}details{padding:16px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-size:15px;font-weight:550}details p{font-size:14px;color:var(--muted);max-width:760px;margin-bottom:4px}details a{text-decoration:underline}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px;padding-bottom:30px;font-size:13px;color:var(--muted);gap:20px}code{font-size:13px;overflow-wrap:anywhere}@media(max-width:800px){nav,main,footer{padding-left:22px;padding-right:22px}nav{height:78px}.hero{grid-template-columns:1fr;gap:36px;padding:36px 0}h1{font-size:40px;letter-spacing:-1px}.preview{max-width:374px;justify-self:center;width:100%}.features{grid-template-columns:1fr;gap:24px}.lead{max-width:none}.navlinks{gap:16px}}
-</style></head><body><nav><a class="brand" href="./"><img src="./assets/icon.png" alt="">热点账本</a><div class="navlinks"><a href="#questions">使用说明</a><a href="https://github.com/holynova/hotspot-ledger">GitHub ↗</a></div></nav><main><section class="hero"><div><div class="eyebrow">为 Mac 的手机热点时刻而做</div><h1>流量花在哪里，<br><span>一眼看清。</span></h1><p class="lead">刚连上热点，流量就少了一大截？<br>在一个小窗口里，查看用量、找到应用，及时发现意外传输。</p><div class="actions"><a class="download" href="https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip">下载 Mac 版 ↓</a><a href="https://github.com/holynova/hotspot-ledger">查看源码 ↗</a></div><p class="meta">免费 · v0.4.0 · Apple Silicon · macOS 14+</p><p class="note">早期版本，尚未通过 Apple 公证。首次打开可能被系统拦截，安装说明见下方。Intel Mac 暂不提供预编译包。</p></div><figure class="preview"><img id="preview" src="./assets/screenshot.png" width="768" height="1228" alt="热点账本实际应用界面，展示用量柱形图和应用排行"><figcaption><span>界面预览，使用示例数据</span><button class="theme" id="theme" type="button" aria-pressed="false">查看黑色主题</button></figcaption></figure></section><section class="features"><article><h2>找出消耗来源</h2><p>累计用量、密集速度柱形图和应用排行。区分进程活动与 Wi-Fi 出口，查看代理转发及部分 Git 活动的来源。</p></article><article><h2>提醒，也能断开</h2><p>累计与短时用量提醒，手动关闭 Wi-Fi。可选达到阈值后自动断开，默认关闭。</p></article><article><h2>退出后，接着记</h2><p>同名热点、同一网卡下重启，续接累计记录与应用排行。退出期间流量不补计。历史可按连接或按天查看。</p></article></section><section id="questions" class="faq"><h2>开始前，了解这几件事</h2><details><summary>如何安装和开始记录？</summary><p>下载 ZIP，解压后将“热点账本.app”拖到“应用程序”。连接热点后，点击“记录此 Wi-Fi”；以后连接已标记的热点会自动记录。关闭窗口仍继续采样，完全退出则停止。</p><p>本版采用本地签名，未通过 Apple 公证。如果 macOS 阻止打开，请先核对下载来源与 Release 提供的 SHA-256。确认信任后，可在系统设置“隐私与安全性”中使用“仍要打开”（若系统提供）。也可以从 GitHub 获取源码，在本机构建。</p></details><details><summary>和手机显示的流量完全一致吗？</summary><p>不完全一致。总量来自 Mac 无线网卡，包含局域网传输与协议开销；进程约每 2 秒采样，可能漏掉短连接。此工具用于定位来源，不是运营商账单。</p></details><details><summary>开 Clash 或 TUN 时怎么查看？</summary><p>“应用活动”记录各进程收发活动，同一份数据可能同时出现在 ChatGPT 和 Clash 中；代理数字包含转发，并非它自身独立消耗。“Wi-Fi 出口”可能把外部传输记到代理名下。应用与代理分别展示，不显示易被误读的占比。本版尚未实现代理去重后的原始应用分账。</p></details><details><summary>断连会影响什么？</summary><p>断连会关闭 Mac 的 Wi-Fi，影响所有使用无线网络的应用；以太网不受影响。可在首页重新开启。自动断连按采样周期检查，可能超过阈值，并非严格流量上限。</p></details><details><summary>记录保存在哪里？</summary><p>应用把记录保存在本机，不上传流量记录，不采集网络内容。可从设置打开数据目录。此产品介绍页使用 Umami 统计页面访问；Mac 应用不包含该统计脚本。</p></details></section></main><footer><span>热点账本 v0.4.0</span><span><a href="https://xiaosang.cc/">更多作品</a> &nbsp; / &nbsp; <a href="https://github.com/holynova/hotspot-ledger/issues">反馈问题</a></span></footer><script>document.querySelector('#theme').addEventListener('click',function(){const dark=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(dark));this.textContent=dark?'查看浅色主题':'查看黑色主题';document.querySelector('#preview').src=dark?'./assets/screenshot-dark.png':'./assets/screenshot.png'});</script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>热点账本 · 看清每一份热点流量</title>
+  <meta name="description" content="极简原生 macOS 热点流量记录工具：按应用查看用量排行、实时速度曲线、超额提醒与可选自动断连。数据仅存本机。" />
+  <link rel="icon" type="image/png" href="./assets/icon-256.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-256.png" />
+  <meta property="og:title" content="热点账本 · 流量花在哪里，一眼看清" />
+  <meta property="og:description" content="macOS 本地热点流量记录工具：应用排行、速度曲线、用量提醒与重启续接，零上传。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xiaosang.cc/hotspot-ledger/" />
+  <meta property="og:image" content="https://xiaosang.cc/hotspot-ledger/assets/icon-256.png" />
+  <meta name="theme-color" content="#f5f5f7" />
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-top: #ffffff;
+      --surface: #ffffff;
+      --ink: #101216;
+      --ink-secondary: #525866;
+      --ink-tertiary: #666d7a;
+      --line: rgba(16, 18, 22, 0.08);
+      --line-strong: rgba(16, 18, 22, 0.14);
+      --obsidian: #0f1014;
+      --accent: #e54f45;
+      --accent-bright: #ff6b61;
+      --accent-deep: #c93b32;
+      --accent-soft: rgba(229, 79, 69, 0.10);
+      --shadow-card: 0 1px 2px rgba(16, 18, 22, 0.04), 0 16px 38px -18px rgba(16, 18, 22, 0.10);
+      --shadow-stage: 0 38px 90px -28px rgba(14, 12, 16, 0.36), 0 12px 30px -12px rgba(14, 12, 16, 0.16);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-xl: 24px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 50% -60px, var(--bg-top) 0%, rgba(255, 255, 255, 0) 70%),
+        var(--bg);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background: rgba(229, 79, 69, 0.22);
+      color: var(--ink);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-inline: 24px;
+    }
+
+    /* Sticky Frosted Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 60px;
+      background: rgba(245, 245, 247, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+    }
+
+    .nav.scrolled {
+      background: rgba(248, 248, 250, 0.86);
+      border-bottom-color: var(--line);
+    }
+
+    .nav-inner {
+      height: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-inline: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6.5px;
+      display: block;
+      box-shadow: 0 2px 5px rgba(16, 18, 22, 0.14), inset 0 0 0 1px rgba(16, 18, 22, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-ghost {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-ghost:hover {
+      color: var(--ink);
+      background: rgba(16, 18, 22, 0.055);
+    }
+
+    .nav-dl {
+      height: 32px;
+      padding: 0 14px;
+      margin-left: 4px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px -4px rgba(16, 18, 22, 0.28);
+      transition: transform 0.12s var(--ease-out), background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .nav-dl:hover {
+      background: #1c212a;
+      box-shadow: 0 6px 16px -4px rgba(16, 18, 22, 0.34);
+    }
+
+    .nav-dl:active { transform: scale(0.96); }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 30px;
+      text-align: center;
+    }
+
+    .hero-icon-wrap {
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+
+    .hero-icon {
+      width: 82px;
+      height: 82px;
+      display: block;
+      border-radius: 20px;
+      box-shadow:
+        0 20px 38px -12px rgba(229, 79, 69, 0.24),
+        0 10px 22px -8px rgba(16, 18, 22, 0.16),
+        0 0 0 1px rgba(16, 18, 22, 0.06);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .hero-icon-wrap:hover .hero-icon {
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    .hero h1 {
+      margin: 0 auto 12px;
+      max-width: 15ch;
+      font-size: clamp(38px, 5.6vw, 60px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.038em;
+      text-wrap: balance;
+      hanging-punctuation: allow-end;
+    }
+
+    .hero-sub {
+      margin: 0 auto 24px;
+      max-width: 38ch;
+      font-size: clamp(16px, 1.9vw, 19px);
+      font-weight: 400;
+      color: var(--ink-secondary);
+      letter-spacing: -0.012em;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .hero-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 30px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      box-shadow: 0 14px 30px -10px rgba(16, 18, 22, 0.38), 0 2px 6px rgba(16, 18, 22, 0.12);
+      transition: transform 0.14s var(--ease-out), background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-download:hover {
+      background: #1d222c;
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px -10px rgba(16, 18, 22, 0.44), 0 3px 8px rgba(16, 18, 22, 0.14);
+    }
+
+    .btn-download:active { transform: translateY(0) scale(0.97); }
+
+    .btn-download svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      transition: transform 0.22s var(--ease-out);
+    }
+
+    .btn-download:hover .dl-arrow { transform: translateY(2px); }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      gap: 6px 8px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta .dot { opacity: 0.45; }
+
+    .hero-meta a {
+      color: var(--ink-secondary);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 18, 22, 0.18);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+
+    .hero-meta a:hover {
+      color: var(--ink);
+      text-decoration-color: rgba(16, 18, 22, 0.45);
+    }
+
+    /* Interactive macOS Display Stage */
+    .stage-section {
+      padding: 14px 0 92px;
+    }
+
+    .display-bezel {
+      position: relative;
+      border-radius: 22px;
+      padding: 1px;
+      background: linear-gradient(180deg, rgba(16, 18, 22, 0.16) 0%, rgba(16, 18, 22, 0.08) 100%);
+      box-shadow: var(--shadow-stage);
+    }
+
+    .display-screen {
+      position: relative;
+      min-height: 492px;
+      border-radius: 21px;
+      overflow: hidden;
+      background: #101014;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+    }
+
+    .wallpaper {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(62% 68% at 14% 96%, rgba(88, 62, 72, 0.36) 0%, transparent 70%),
+        radial-gradient(56% 62% at 86% 12%, rgba(229, 79, 69, 0.28) 0%, transparent 66%),
+        radial-gradient(70% 56% at 54% 72%, rgba(44, 34, 42, 0.65) 0%, transparent 75%),
+        linear-gradient(155deg, #211b1e 0%, #141215 52%, #0c0b0e 100%);
+      transition: filter 0.6s var(--ease-out);
+    }
+
+    .wallpaper-glow {
+      position: absolute;
+      top: -110px;
+      right: -60px;
+      width: 540px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 79, 69, 0.32) 0%, rgba(229, 79, 69, 0.08) 45%, transparent 72%);
+      opacity: 0.78;
+      transform: scale(1);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+      pointer-events: none;
+    }
+
+    .display-screen[data-mode="alert"] .wallpaper-glow {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+
+    .wallpaper-arc {
+      position: absolute;
+      left: -12%;
+      right: -12%;
+      bottom: -44%;
+      height: 82%;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.048) 0%, rgba(12, 10, 14, 0.36) 28%, rgba(8, 8, 10, 0.85) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.065);
+      pointer-events: none;
+    }
+
+    /* macOS Menu Bar */
+    .mac-bar {
+      position: relative;
+      z-index: 5;
+      height: 34px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(16, 15, 18, 0.58);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+      color: rgba(255, 255, 255, 0.90);
+      font-size: 12.5px;
+      user-select: none;
+    }
+
+    .mac-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 500;
+    }
+
+    .mac-bar-left .dim {
+      color: rgba(255, 255, 255, 0.64);
+      font-weight: 400;
+    }
+
+    .mac-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hl-pill {
+      height: 23px;
+      padding: 0 9px;
+      border-radius: 5px;
+      background: rgba(229, 79, 69, 0.24);
+      color: #fff1f0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hl-pill svg {
+      width: 13px;
+      height: 13px;
+      color: var(--accent-bright);
+    }
+
+    .mac-clock {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.84);
+      font-weight: 500;
+    }
+
+    /* Stage Interior: Split Left Big Telemetry + Right Real Native Window */
+    .stage-grid {
+      position: relative;
+      z-index: 4;
+      flex: 1;
+      padding: 26px 40px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .stage-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .stage-metric-val {
+      font-size: clamp(46px, 6.8vw, 76px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-metric-val span {
+      font-size: 0.36em;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.58);
+      margin-left: 6px;
+    }
+
+    .stage-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+    }
+
+    .stage-mini-stats {
+      margin-top: 12px;
+      display: flex;
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-mini-stats div strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .stage-mini-stats div span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.54);
+    }
+
+    /* Alert Toast inside stage */
+    .alert-toast {
+      position: absolute;
+      top: 48px;
+      right: 18px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(26, 22, 24, 0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 107, 97, 0.35);
+      box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.58);
+      color: #ffffff;
+      max-width: 310px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out), transform 0.34s var(--ease-out);
+    }
+
+    .display-screen[data-mode="alert"] .alert-toast {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .alert-toast-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(229, 79, 69, 0.22);
+      color: var(--accent-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .alert-toast strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .alert-toast span {
+      display: block;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Real App Window Frame */
+    .app-shot-wrap {
+      width: 282px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 60px -14px rgba(0, 0, 0, 0.66), 0 4px 12px rgba(0, 0, 0, 0.28);
+      background: #ffffff;
+      transition: transform 0.45s var(--ease-out);
+    }
+
+    .app-shot-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Segmented Switcher */
+    .switcher-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(16, 18, 22, 0.055);
+      border: 1px solid rgba(16, 18, 22, 0.05);
+    }
+
+    .seg-btn {
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.16s ease, background 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn:active { transform: scale(0.96); }
+
+    .seg-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(16, 18, 22, 0.08), 0 4px 10px -4px rgba(16, 18, 22, 0.12);
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.14;
+      text-wrap: balance;
+    }
+
+    /* Band 1: 3 Visual Capability Highlights */
+    .states-section { padding: 12px 0 92px; }
+
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .state-item {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mini-visual {
+      height: 132px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .mini-visual.dark {
+      background:
+        radial-gradient(90% 100% at 85% 20%, rgba(229, 79, 69, 0.24), transparent 68%),
+        linear-gradient(155deg, #1d191b 0%, #100f12 100%);
+      border-color: rgba(16, 18, 22, 0.08);
+      color: #ffffff;
+    }
+
+    .rank-line {
+      display: grid;
+      grid-template-columns: 58px 1fr 56px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-name { font-weight: 600; color: var(--ink); }
+    .rank-track { height: 6px; border-radius: 999px; background: rgba(16, 18, 22, 0.06); overflow: hidden; }
+    .rank-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .rank-fill.muted { background: rgba(229, 79, 69, 0.45); }
+    .rank-val { text-align: right; font-family: var(--mono); font-size: 11px; color: var(--ink-secondary); }
+
+    .spark-bars {
+      height: 58px;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .spark-bars i {
+      flex: 1;
+      display: block;
+      border-radius: 3px 3px 1px 1px;
+      background: var(--accent-bright);
+    }
+
+    .spark-bars i.dim { background: rgba(255, 107, 97, 0.32); }
+
+    .threshold-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fafafb;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .threshold-pill strong {
+      font-family: var(--mono);
+      color: var(--accent-deep);
+    }
+
+    .toggle-dot {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      padding: 2px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .toggle-dot::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .state-label {
+      padding: 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .state-label span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-tertiary);
+    }
+
+    /* Band 2: Bento */
+    .bento-section { padding: 0 0 88px; }
+
+    .bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .panel h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .panel-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .mini-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(16, 18, 22, 0.055);
+      align-self: flex-start;
+    }
+
+    .mini-seg button {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .mini-seg button.active {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(16, 18, 22, 0.09);
+    }
+
+    .proxy-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .proxy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fafafb;
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proxy-row strong {
+      font-family: var(--mono);
+      font-size: 14px;
+    }
+
+    .proxy-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .resume-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(90% 100% at 88% 12%, rgba(229, 79, 69, 0.22), transparent 68%),
+        linear-gradient(155deg, #1b1719 0%, #0f0e11 100%);
+      color: #ffffff;
+    }
+
+    .resume-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .resume-step span { color: rgba(255, 255, 255, 0.72); }
+    .resume-step strong { font-family: var(--mono); color: #ffffff; }
+    .resume-step.active { border-color: rgba(255, 107, 97, 0.45); background: rgba(229, 79, 69, 0.14); }
+    .resume-step.active strong { color: #ffc5c0; }
+
+    /* Spec Strip */
+    .specs-section { padding: 0 0 92px; }
+
+    .specs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 34px 0;
+      gap: 24px;
+    }
+
+    .spec { text-align: center; }
+
+    .spec-num {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-lbl {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Finale */
+    .finale {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: 72px 28px 56px;
+      text-align: center;
+      background: var(--obsidian);
+      color: #ffffff;
+      box-shadow: 0 34px 80px -28px rgba(14, 12, 16, 0.45);
+      isolation: isolate;
+    }
+
+    .finale::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(229, 79, 69, 0.24) 0%, rgba(229, 79, 69, 0.06) 45%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .finale > * { position: relative; z-index: 1; }
+
+    .finale-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 20px;
+      display: block;
+      border-radius: 17px;
+      box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .finale h2 {
+      margin: 0 auto 10px;
+      max-width: 16ch;
+      font-size: clamp(32px, 4.8vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .finale-sub {
+      margin: 0 auto 28px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.64);
+    }
+
+    .finale-cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-download-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 54px;
+      padding: 0 34px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--obsidian);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.14s var(--ease-out), background 0.18s ease;
+    }
+
+    .btn-download-light:hover {
+      background: #fff1f0;
+      transform: translateY(-1px);
+    }
+
+    .btn-download-light:active { transform: translateY(0) scale(0.97); }
+    .btn-download-light svg { width: 17px; height: 17px; }
+
+    .finale-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.58);
+    }
+
+    .finale-links a:hover { color: #ffffff; }
+
+    .install-details {
+      max-width: 580px;
+      margin: 28px auto 0;
+      text-align: center;
+    }
+
+    .install-details summary {
+      list-style: none;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.56);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .install-details summary::-webkit-details-marker { display: none; }
+    .install-details summary:hover { color: rgba(255, 255, 255, 0.88); background: rgba(255, 255, 255, 0.06); }
+    .install-details summary .chev { display: inline-block; transition: transform 0.2s var(--ease-out); }
+    .install-details[open] summary .chev { transform: rotate(90deg); }
+
+    .install-box {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.65;
+      text-align: left;
+    }
+
+    .install-box p { margin: 0 0 10px; }
+    .install-box p:last-child { margin-bottom: 0; }
+    .install-box strong { color: rgba(255, 255, 255, 0.92); }
+    .install-box code { font-family: var(--mono); font-size: 12px; color: #ffb4ae; }
+
+    .code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .code-row pre {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #ffd5d1;
+      white-space: pre;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Footer */
+    .footer {
+      padding: 36px 0 56px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+    }
+
+    .footer-links { display: flex; align-items: center; gap: 18px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero { padding: 40px 0 28px; }
+      .stage-section, .states-section, .bento-section, .specs-section { padding-bottom: 64px; }
+      .stage-grid { grid-template-columns: 1fr; padding: 24px 20px 28px; justify-items: center; text-align: center; gap: 22px; }
+      .stage-status { justify-content: center; }
+      .stage-mini-stats { justify-content: center; }
+      .app-shot-wrap { width: min(100%, 300px); }
+      .states-grid, .bento { grid-template-columns: 1fr; }
+      .specs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+    }
+
+    @media (max-width: 640px) {
+      .container, .nav-inner { padding-inline: 18px; }
+      .nav-ghost span.hide-xs { display: none; }
+      .hero-meta { font-size: 12px; gap: 4px 6px; }
+      .mac-bar-left .dim { display: none; }
+      .stage-metric-val { font-size: 48px; }
+      .panel { padding: 24px; }
+      .finale { padding: 56px 20px 44px; border-radius: 22px; }
+      .segmented { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; scrollbar-width: none; padding: 4px; gap: 2px; }
+      .segmented::-webkit-scrollbar { display: none; }
+      .seg-btn { height: 32px; padding: 0 11px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="topbar">
+    <div class="nav-inner">
+      <a href="#" class="brand" aria-label="热点账本">
+        <img src="./assets/icon-256.png" alt="热点账本" width="26" height="26" />
+        <span data-i18n="brandName">热点账本</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary">
+        <button type="button" id="lang-toggle" class="nav-ghost">EN</button>
+        <a class="nav-ghost" href="https://github.com/holynova/hotspot-ledger" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="hide-xs">GitHub</span>
+        </a>
+        <a class="nav-dl" href="https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip" data-umami-event="download-nav" data-i18n="navDownload">下载</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-icon-wrap">
+        <img class="hero-icon" src="./assets/icon-256.png" alt="热点账本图标" width="82" height="82" />
+      </div>
+      <h1 id="hero-title">流量花在哪里，<br />一眼看清。</h1>
+      <p class="hero-sub" data-i18n="heroSub">极简原生 macOS 热点流量记录工具。</p>
+      <div class="hero-cta-wrap">
+        <a class="btn-download" href="https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip" data-umami-event="download-hero">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path class="dl-arrow" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+            <path d="M5 19h14"/>
+          </svg>
+          <span data-i18n="ctaDownload">下载热点账本</span>
+        </a>
+        <div class="hero-meta">
+          <span>v0.4.0</span>
+          <span class="dot">·</span>
+          <span>macOS 14+</span>
+          <span class="dot">·</span>
+          <span>Apple Silicon</span>
+          <span class="dot">·</span>
+          <span>1.5 MB</span>
+          <span class="dot">·</span>
+          <a href="https://github.com/holynova/hotspot-ledger" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive macOS Stage -->
+    <section class="stage-section container" aria-label="Hotspot Ledger preview">
+      <div class="display-bezel">
+        <div class="display-screen" id="display-screen" data-mode="light">
+          <div class="wallpaper" aria-hidden="true">
+            <div class="wallpaper-glow"></div>
+            <div class="wallpaper-arc"></div>
+          </div>
+
+          <!-- macOS Menu Bar -->
+          <div class="mac-bar">
+            <div class="mac-bar-left">
+              <svg width="12" height="14" viewBox="0 0 14 17" fill="currentColor" aria-hidden="true"><path d="M11.6 9.02c-.02-2.06 1.68-3.05 1.76-3.1-.96-1.4-2.45-1.59-2.98-1.61-1.27-.13-2.48.75-3.12.75-.64 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.39 2.05-1.45 2.51-.37 6.23 1.04 8.27.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.43-.67 2.69-.67 1.26 0 1.61.67 2.7.65 1.12-.02 1.83-1.02 2.51-2.02.79-1.16 1.12-2.28 1.14-2.34-.02-.01-2.22-.85-2.24-3.35zM9.55 2.97c.57-.7.96-1.66.85-2.63-.82.03-1.82.55-2.41 1.24-.53.61-.99 1.59-.87 2.54.92.07 1.86-.47 2.43-1.15z"/></svg>
+              <span>Finder</span>
+              <span class="dim" data-i18n="menuFile">文件</span>
+              <span class="dim" data-i18n="menuEdit">编辑</span>
+            </div>
+            <div class="mac-bar-right">
+              <span class="hl-pill">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6a8.6 8.6 0 0112 0"/><path d="M4.5 8.8a5 5 0 017 0"/><circle cx="8" cy="11.8" r="1.2" fill="currentColor" stroke="none"/></svg>
+                428.6 MB
+              </span>
+              <span class="mac-clock" id="mac-clock">周三 18:24</span>
+            </div>
+          </div>
+
+          <!-- Threshold Alert Toast -->
+          <div class="alert-toast" role="status" aria-live="polite">
+            <div class="alert-toast-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 2.2l6.2 11H1.8L8 2.2z"/><path d="M8 6.5v3"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div>
+              <strong data-i18n="alertTitle">已达用量提醒 · 500 MB</strong>
+              <span data-i18n="alertBody">主要来源：node (wrangler deploy)</span>
+            </div>
+          </div>
+
+          <div class="stage-grid">
+            <div class="stage-left">
+              <div class="stage-metric-val">428.6<span>MB</span></div>
+              <div class="stage-status">
+                <span class="pulse-dot"></span>
+                <span id="stage-status-txt">桑苹果 · 记录中</span>
+              </div>
+              <div class="stage-mini-stats">
+                <div>
+                  <strong>5.91 MB/s</strong>
+                  <span data-i18n="statRate">当前速率</span>
+                </div>
+                <div>
+                  <strong>node</strong>
+                  <span data-i18n="statTop">当前排行第 1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-shot-wrap">
+              <img id="app-shot" src="./assets/screenshot.png" width="768" height="1228" alt="热点账本应用界面（示例数据）" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="switcher-wrap">
+        <div class="segmented" role="tablist" aria-label="Theme and preview modes">
+          <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-mode="light" data-i18n="swLight">浅色主题</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-mode="dark" data-i18n="swDark">深色主题</button>
+          <button type="button" role="tab" aria-selected="false" class="seg-btn" data-mode="alert" data-i18n="swAlert">用量提醒</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 1: 3 Core Capabilities -->
+    <section class="states-section container">
+      <div class="section-head">
+        <h2 data-i18n="featTitle">连上热点，自动算清。</h2>
+      </div>
+      <div class="states-grid">
+        <div class="state-item">
+          <div class="mini-visual">
+            <div class="rank-line">
+              <span class="rank-name">node</span>
+              <span class="rank-track"><span class="rank-fill" style="display:block;width:85%"></span></span>
+              <span class="rank-val">366.1M</span>
+            </div>
+            <div class="rank-line">
+              <span class="rank-name">Safari</span>
+              <span class="rank-track"><span class="rank-fill muted" style="display:block;width:16%"></span></span>
+              <span class="rank-val">32.4M</span>
+            </div>
+            <div class="rank-line">
+              <span class="rank-name">Telegram</span>
+              <span class="rank-track"><span class="rank-fill muted" style="display:block;width:9%"></span></span>
+              <span class="rank-val">14.2M</span>
+            </div>
+          </div>
+          <div class="state-label">
+            <strong data-i18n="f1Title">应用排行</strong>
+            <span data-i18n="f1Sub">识别真实图标与任务</span>
+          </div>
+        </div>
+
+        <div class="state-item">
+          <div class="mini-visual dark">
+            <div class="spark-bars" aria-hidden="true">
+              <i class="dim" style="height:14%"></i><i class="dim" style="height:10%"></i><i class="dim" style="height:18%"></i>
+              <i class="dim" style="height:16%"></i><i class="dim" style="height:22%"></i><i class="dim" style="height:12%"></i>
+              <i class="dim" style="height:24%"></i><i class="dim" style="height:18%"></i><i class="dim" style="height:20%"></i>
+              <i style="height:48%"></i><i style="height:78%"></i><i style="height:94%"></i>
+              <i style="height:82%"></i><i style="height:72%"></i><i style="height:90%"></i>
+              <i style="height:64%"></i><i style="height:86%"></i><i style="height:76%"></i>
+            </div>
+          </div>
+          <div class="state-label">
+            <strong data-i18n="f2Title">速度曲线</strong>
+            <span data-i18n="f2Sub">1m / 5m / 15m 切换</span>
+          </div>
+        </div>
+
+        <div class="state-item">
+          <div class="mini-visual">
+            <div class="threshold-pill">
+              <span data-i18n="th1">累计提醒</span>
+              <strong>500 MB</strong>
+            </div>
+            <div class="threshold-pill">
+              <span data-i18n="th2">可选自动关闭 Wi-Fi</span>
+              <span class="toggle-dot" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="state-label">
+            <strong data-i18n="f3Title">提醒与断连</strong>
+            <span data-i18n="f3Sub">默认仅提醒不强断</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: Bento -->
+    <section class="bento-section container">
+      <div class="bento">
+        <div class="panel">
+          <div>
+            <h3 data-i18n="b1Title">代理转发，单独标清。</h3>
+            <p class="panel-sub" data-i18n="b1Sub">不把转发流量混算成重复占比，来源更真实。</p>
+          </div>
+          <div class="mini-seg" role="tablist">
+            <button type="button" class="active" data-view="proc" data-i18n="viewProc">应用活动</button>
+            <button type="button" data-view="exit" data-i18n="viewExit">Wi-Fi 出口</button>
+          </div>
+          <div class="proxy-rows" id="proxy-rows"></div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <h3 data-i18n="b2Title">重启后，接着记。</h3>
+            <p class="panel-sub" data-i18n="b2Sub">同名热点重连自动续接会话与历史。</p>
+          </div>
+          <div class="resume-flow">
+            <div class="resume-step">
+              <span data-i18n="rs1">18:10 · 连接桑苹果</span>
+              <strong>125.2 MB</strong>
+            </div>
+            <div class="resume-step">
+              <span data-i18n="rs2">18:18 · 退出应用</span>
+              <span data-i18n="rsPause">保存本地</span>
+            </div>
+            <div class="resume-step active">
+              <span data-i18n="rs3">18:24 · 重新打开</span>
+              <strong data-i18n="rsResume">续接 428.6 MB</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Specs -->
+    <section class="specs-section container" aria-label="Specifications">
+      <div class="specs-row">
+        <div class="spec">
+          <div class="spec-num">v0.4.0</div>
+          <div class="spec-lbl" data-i18n="sp1">纯 Swift 原生</div>
+        </div>
+        <div class="spec">
+          <div class="spec-num" data-i18n="sp2Num">100% 本地</div>
+          <div class="spec-lbl" data-i18n="sp2">零上传 · 不采内容</div>
+        </div>
+        <div class="spec">
+          <div class="spec-num">macOS 14+</div>
+          <div class="spec-lbl">Apple Silicon</div>
+        </div>
+        <div class="spec">
+          <div class="spec-num" data-i18n="sp4Num">中 / EN</div>
+          <div class="spec-lbl" data-i18n="sp4">双语 · 浅深主题</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finale -->
+    <section class="container">
+      <div class="finale">
+        <img class="finale-icon" src="./assets/icon-256.png" alt="热点账本" width="72" height="72" />
+        <h2 data-i18n="finaleTitle">连上热点就能记。</h2>
+        <p class="finale-sub" data-i18n="finaleSub">开源免费 · 仅存本机 · 菜单栏常驻</p>
+        <div class="finale-cta-stack">
+          <a class="btn-download-light" href="https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip" data-umami-event="download-finale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5"/>
+              <path d="M5 19h14"/>
+            </svg>
+            <span data-i18n="finaleBtn">下载热点账本 v0.4.0</span>
+          </a>
+          <div class="finale-links">
+            <a href="https://github.com/holynova/hotspot-ledger" target="_blank" rel="noopener" data-i18n="linkSource">查看源码</a>
+            <span>·</span>
+            <a href="https://github.com/holynova/hotspot-ledger/releases" target="_blank" rel="noopener">Releases</a>
+          </div>
+        </div>
+
+        <details class="install-details">
+          <summary><span class="chev">▸</span> <span data-i18n="installToggle">安装说明、口径与源码构建</span></summary>
+          <div class="install-box">
+            <p data-i18n="installTip"><strong>首次打开：</strong>解压后拖入「应用程序」。本版为本地 ad-hoc 签名、未公证；核对 Release SHA-256 后，可在系统设置「隐私与安全性」中选择「仍要打开」。Intel Mac 暂不提供预编译包。</p>
+            <div class="code-row">
+              <pre><code>git clone https://github.com/holynova/hotspot-ledger.git && cd hotspot-ledger && bash scripts/build.sh</code></pre>
+              <button type="button" class="copy-btn" data-copy="git clone https://github.com/holynova/hotspot-ledger.git && cd hotspot-ledger && bash scripts/build.sh" data-i18n="copy">复制</button>
+            </div>
+            <p data-i18n="accuracyNote"><strong>统计与隐私：</strong>总量来自网卡计数，包含局域网与协议开销；进程约每 2 秒采样，用于定位来源而非运营商账单。记录保存在本机 <code>ledger.json</code>（权限 0600），不上传网络内容。关闭 Wi-Fi 会影响所有无线应用，自动断连默认关闭。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span data-i18n="footerMeta">热点账本 v0.4.0 · 示例数据预览</span>
+    <div class="footer-links">
+      <a href="https://github.com/holynova/hotspot-ledger" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/holynova/hotspot-ledger/issues" target="_blank" rel="noopener" data-i18n="issues">反馈</a>
+      <a href="https://xiaosang.cc/" target="_blank" rel="noopener" data-i18n="portfolio">作品集</a>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      zh: {
+        title: '热点账本 · 看清每一份热点流量',
+        brandName: '热点账本',
+        langBtn: 'EN',
+        navDownload: '下载',
+        heroTitle: '流量花在哪里，<br />一眼看清。',
+        heroSub: '极简原生 macOS 热点流量记录工具。',
+        ctaDownload: '下载热点账本',
+        menuFile: '文件',
+        menuEdit: '编辑',
+        clock: '周三 18:24',
+        statusTxt: '桑苹果 · 记录中',
+        statRate: '当前速率',
+        statTop: '当前排行第 1',
+        alertTitle: '已达用量提醒 · 500 MB',
+        alertBody: '主要来源：node (wrangler deploy)',
+        swLight: '浅色主题',
+        swDark: '深色主题',
+        swAlert: '用量提醒',
+        featTitle: '连上热点，自动算清。',
+        f1Title: '应用排行',
+        f1Sub: '识别真实图标与任务',
+        f2Title: '速度曲线',
+        f2Sub: '1m / 5m / 15m 切换',
+        th1: '累计提醒',
+        th2: '可选自动关闭 Wi-Fi',
+        f3Title: '提醒与断连',
+        f3Sub: '默认仅提醒不强断',
+        b1Title: '代理转发，单独标清。',
+        b1Sub: '不把转发流量混算成重复占比，来源更真实。',
+        viewProc: '应用活动',
+        viewExit: 'Wi-Fi 出口',
+        b2Title: '重启后，接着记。',
+        b2Sub: '同名热点重连自动续接会话与历史。',
+        rs1: '18:10 · 连接桑苹果',
+        rs2: '18:18 · 退出应用',
+        rsPause: '保存本地',
+        rs3: '18:24 · 重新打开',
+        rsResume: '续接 428.6 MB',
+        sp1: '纯 Swift 原生',
+        sp2Num: '100% 本地',
+        sp2: '零上传 · 不采内容',
+        sp4Num: '中 / EN',
+        sp4: '双语 · 浅深主题',
+        finaleTitle: '连上热点就能记。',
+        finaleSub: '开源免费 · 仅存本机 · 菜单栏常驻',
+        finaleBtn: '下载热点账本 v0.4.0',
+        linkSource: '查看源码',
+        installToggle: '安装说明、口径与源码构建',
+        copy: '复制',
+        copied: '已复制',
+        footerMeta: '热点账本 v0.4.0 · 示例数据预览',
+        issues: '反馈',
+        portfolio: '作品集',
+        proxyData: {
+          proc: [
+            { name: 'node', note: 'wrangler deploy', val: '366.1 MB' },
+            { name: 'Safari', note: '', val: '32.4 MB' },
+            { name: 'Clash', note: '代理转发', val: '382.0 MB', tag: true }
+          ],
+          exit: [
+            { name: 'Clash / TUN', note: '代理出口', val: '398.4 MB', tag: true },
+            { name: 'App Store', note: '直连', val: '18.2 MB' },
+            { name: '其他系统活动', note: '', val: '12.0 MB' }
+          ]
+        }
+      },
+      en: {
+        title: 'Hotspot Ledger · Track Every Megabyte on macOS',
+        brandName: 'Hotspot Ledger',
+        langBtn: '中文',
+        navDownload: 'Download',
+        heroTitle: 'Every megabyte,<br />accounted for.',
+        heroSub: 'A tiny local hotspot traffic ledger for macOS.',
+        ctaDownload: 'Download Hotspot Ledger',
+        menuFile: 'File',
+        menuEdit: 'Edit',
+        clock: 'Wed 18:24',
+        statusTxt: 'iPhone Hotspot · Recording',
+        statRate: 'Live speed',
+        statTop: 'Top consumer',
+        alertTitle: 'Usage alert · 500 MB reached',
+        alertBody: 'Top source: node (wrangler deploy)',
+        swLight: 'Light',
+        swDark: 'Dark',
+        swAlert: 'Alert',
+        featTitle: 'Connect once. See it all.',
+        f1Title: 'App ranking',
+        f1Sub: 'Real icons & task details',
+        f2Title: 'Speed curve',
+        f2Sub: '1m / 5m / 15m windows',
+        th1: 'Session alert',
+        th2: 'Optional auto Wi-Fi off',
+        f3Title: 'Alert & disconnect',
+        f3Sub: 'Warns first by default',
+        b1Title: 'Proxy traffic, clearly separated.',
+        b1Sub: 'Forwarded bytes never get double-counted into misleading percentages.',
+        viewProc: 'App activity',
+        viewExit: 'Wi-Fi exit',
+        b2Title: 'Resume across restarts.',
+        b2Sub: 'Reconnect to the same hotspot and pick up where you left off.',
+        rs1: '18:10 · Connected',
+        rs2: '18:18 · Quit app',
+        rsPause: 'Saved locally',
+        rs3: '18:24 · Reopened',
+        rsResume: 'Resumed 428.6 MB',
+        sp1: 'Pure Swift app',
+        sp2Num: '100% Local',
+        sp2: 'No uploads · No payload',
+        sp4Num: 'EN / 中',
+        sp4: 'Bilingual · Light & Dark',
+        finaleTitle: 'Ready on your next hotspot.',
+        finaleSub: 'Open source · Local-only · Menu bar ready',
+        finaleBtn: 'Download v0.4.0',
+        linkSource: 'View Source',
+        installToggle: 'Install note, accuracy & source build',
+        copy: 'Copy',
+        copied: 'Copied',
+        footerMeta: 'Hotspot Ledger v0.4.0 · Sample preview data',
+        issues: 'Issues',
+        portfolio: 'Portfolio',
+        proxyData: {
+          proc: [
+            { name: 'node', note: 'wrangler deploy', val: '366.1 MB' },
+            { name: 'Safari', note: '', val: '32.4 MB' },
+            { name: 'Clash', note: 'Forwarded', val: '382.0 MB', tag: true }
+          ],
+          exit: [
+            { name: 'Clash / TUN', note: 'Proxy exit', val: '398.4 MB', tag: true },
+            { name: 'App Store', note: 'Direct', val: '18.2 MB' },
+            { name: 'System traffic', note: '', val: '12.0 MB' }
+          ]
+        }
+      }
+    };
+
+    let lang = localStorage.getItem('hl-lang') || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+    let proxyView = 'proc';
+
+    function renderProxyRows() {
+      const rows = COPY[lang].proxyData[proxyView];
+      document.getElementById('proxy-rows').innerHTML = rows.map((r) => `
+        <div class="proxy-row">
+          <span>${r.name}${r.note ? (r.tag ? `<span class="proxy-tag">${r.note}</span>` : ` <span style="color:var(--ink-tertiary);font-size:12px">${r.note}</span>`) : ''}</span>
+          <strong>${r.val}</strong>
+        </div>
+      `).join('');
+    }
+
+    function applyLanguage() {
+      const c = COPY[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = c.title;
+      document.getElementById('lang-toggle').textContent = c.langBtn;
+      document.getElementById('hero-title').innerHTML = c.heroTitle;
+      document.getElementById('mac-clock').textContent = c.clock;
+      document.getElementById('stage-status-txt').textContent = c.statusTxt;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (c[key] !== undefined) el.textContent = c[key];
+      });
+      renderProxyRows();
+    }
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      localStorage.setItem('hl-lang', lang);
+      applyLanguage();
+    });
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.getElementById('display-screen').dataset.mode = mode;
+        document.getElementById('app-shot').src = mode === 'dark' ? './assets/screenshot-dark.png' : './assets/screenshot.png';
+      });
+    });
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        proxyView = btn.dataset.view;
+        document.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderProxyRows();
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          const orig = COPY[lang].copy;
+          btn.textContent = COPY[lang].copied;
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch (_) {}
+      });
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
