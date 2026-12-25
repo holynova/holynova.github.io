@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25",
+  "lastUpdated": "2026-12-26",
   "totalRepos": 200,
   "categories": [
     {
@@ -1359,14 +1359,14 @@
             "en": "Cutpoint · Video Glossary"
           },
           "desc": {
-            "zh": "用七节课剪一支咖啡店短片。调换分镜、检查连戏、试听落杯声，把自己的镜头清单交给 AI。",
-            "en": "Edit a café short in seven lessons. Reorder shots, check continuity, preview sound cues and copy a shot list for your AI video tool."
+            "zh": "查 112 个视频术语，跟着七组练习解决镜头接不上的问题。把镜头排成短片，复制分镜提示词。",
+            "en": "Explore 112 video terms and seven guided exercises. Fix continuity mistakes, arrange shots into a short film and copy a storyboard prompt."
           },
           "url": "https://github.com/holynova/cut-terms",
           "homepage": "https://cut-terms.xiaosang.cc/",
           "screenshot": "screenshots/cut-terms.png",
-          "pushed_at": "2026-12-25",
-          "commit_time": "2026-12-25T17:58:55+08:00",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T00:55:56+08:00",
           "hidden": false,
           "motionWebp": "screenshots/cut-terms.motion.webp"
         },
@@ -3447,14 +3447,14 @@
             "en": "Game Feel Field Guide"
           },
           "desc": {
-            "zh": "用七节课调好小猫的第一跳。亲手试玩，改完参数重放同一组按键，再把观察到的差别告诉 AI。",
-            "en": "Tune a kitten’s jump in seven lessons. Play the level, change one setting and replay the same inputs. Copy the results into your coding assistant."
+            "zh": "查 112 个游戏术语，跟着七组练习调手感。把命中停顿、击退和震动组合成一招，复制带参数的提示词。",
+            "en": "Explore 112 game design terms and seven guided exercises. Combine hitstop, knockback and camera shake, then copy a prompt with your settings."
           },
           "url": "https://github.com/holynova/game-terms",
           "homepage": "https://game-terms.xiaosang.cc/",
           "screenshot": "screenshots/game-terms.png",
-          "pushed_at": "2026-12-25",
-          "commit_time": "2026-12-25T17:58:55+08:00",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T00:55:57+08:00",
           "hidden": false,
           "action": "web",
           "motionWebp": "screenshots/game-terms.motion.webp"
