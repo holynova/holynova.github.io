@@ -3048,14 +3048,14 @@
           "name": "mafa-survivor",
           "lang": "TypeScript",
           "desc": {
-            "zh": "玛法幸存者 v1.0.1，战法道三职业、十张地图、三档难度。自动保存当前冒险，刷新后可续玩。",
-            "en": "Mafa Survivor v1.0.1 offers three classes, ten maps and three difficulty levels. Your current run saves automatically and can resume after a refresh."
+            "zh": "玛法幸存者 v1.2.5，战法道三职业、十张地图。十分钟一局，可手动换装、进化技能，道士最多带八只骷髅和四只神兽。",
+            "en": "Mafa Survivor v1.2.5 features ten-minute runs across ten maps. Swap gear, evolve skills and choose from three classes. Taoists can summon up to eight skeletons and four divine beasts."
           },
           "url": "https://github.com/holynova/mafa-survivor",
           "homepage": "https://xiaosang.cc/mafa-survivor/?survivor",
           "screenshot": "screenshots/mafa-survivor.png",
           "pushed_at": "2026-12-25",
-          "commit_time": "2026-12-25T17:56:33+08:00",
+          "commit_time": "2026-12-25T23:47:57+08:00",
           "hidden": false,
           "action": "game",
           "viewport": "mobile"
