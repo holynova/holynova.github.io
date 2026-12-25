@@ -136,13 +136,13 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "收录刘瑜的随笔、小说、书序、论文、讲座与访谈，共 59 篇。可按类别和来源检索，52 篇可直接阅读。",
-            "en": "Browse 59 essays, stories, prefaces, papers, lectures and interviews by Liu Yu. Filter by genre or source and read 52 full texts on the site."
+            "zh": "按年份浏览刘瑜的 59 篇作品，52 篇可直接阅读。支持左右翻页、连续滚动和断点续读。",
+            "en": "Explore 59 works by Liu Yu by year, with 52 full texts. Turn pages or scroll, and pick up where you left off."
           },
           "homepage": "https://liuyu.xiaosang.cc/",
           "screenshot": "screenshots/liuyu-archive.png",
           "pushed_at": "2026-12-25",
-          "commit_time": "2026-12-25T14:49:46+08:00",
+          "commit_time": "2026-12-25T17:00:12+08:00",
           "hidden": false
         },
         {
