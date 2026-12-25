@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-25",
-  "totalRepos": 199,
+  "totalRepos": 200,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1324,6 +1324,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "frosted-christmas",
+          "lang": "TypeScript",
+          "title": {
+            "zh": "Frosted Noël · 毛玻璃圣诞贺卡",
+            "en": "Frosted Noël · 3D Christmas Cards"
+          },
+          "desc": {
+            "zh": "拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。",
+            "en": "Rotate 11 frosted glass scenes, tune the glow, try four stars on Velvet Pine and save a high-resolution card with or without a QR code."
+          },
+          "url": "https://github.com/holynova/frosted-christmas",
+          "homepage": "https://tools.xiaosang.cc/frosted-christmas/",
+          "screenshot": "screenshots/frosted-christmas.png",
+          "pushed_at": "2026-12-25",
+          "commit_time": "2026-12-25T16:09:42+08:00",
+          "hidden": false
+        },
         {
           "name": "cut-terms",
           "lang": "JavaScript",

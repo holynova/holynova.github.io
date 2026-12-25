@@ -162,6 +162,8 @@
 
 ## 创意视觉
 
+- [Frosted Noël · 毛玻璃圣诞贺卡](https://tools.xiaosang.cc/frosted-christmas/): 拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。
+  EN: Rotate 11 frosted glass scenes, tune the glow, try four stars on Velvet Pine and save a high-resolution card with or without a QR code.
 - [切点 · 视频术语图鉴](https://cut-terms.xiaosang.cc/): 用 4 秒 24 fps 无声动画直观讲解 100 条拍摄与剪辑术语，支持中英对照、逐帧拖动、离线运行与二维码分享卡。
   EN: 100 filming and editing terms illustrated with 4-second 24 fps silent demos, bilingual UI, frame scrubbing, offline support, and QR share cards.
 - [落字 · 真实物理文字实验室](https://tools.xiaosang.cc/falling-text-physics/): 基于 Matter.js 的暖纸墨色真实刚体落字实验室：18 种模式（7 物理 + 11 朱赢椿《设计诗》景深呼吸/焦面扫掠/纵深散落/焚字成灰/溶解/拆字）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板
