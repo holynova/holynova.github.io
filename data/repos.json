@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-25",
-  "totalRepos": 197,
+  "totalRepos": 198,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -128,6 +128,23 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "liuyu-archive",
+          "title": {
+            "zh": "刘瑜文集",
+            "en": "Liu Yu Archive"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "收录刘瑜的随笔、小说、书序、论文、讲座与访谈，共 59 篇。可按类别和来源检索，52 篇可直接阅读。",
+            "en": "Browse 59 essays, stories, prefaces, papers, lectures and interviews by Liu Yu. Filter by genre or source and read 52 full texts on the site."
+          },
+          "homepage": "https://liuyu.xiaosang.cc/",
+          "screenshot": "screenshots/liuyu-archive.png",
+          "pushed_at": "2026-12-25",
+          "commit_time": "2026-12-25T14:49:46+08:00",
+          "hidden": false
+        },
         {
           "name": "essay-cliches-2006",
           "lang": "TypeScript",

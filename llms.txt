@@ -25,6 +25,8 @@
 
 ## 纯内容网站
 
+- [刘瑜文集](https://liuyu.xiaosang.cc/): 收录刘瑜的随笔、小说、书序、论文、讲座与访谈，共 59 篇。可按类别和来源检索，52 篇可直接阅读。
+  EN: Browse 59 essays, stories, prefaces, papers, lectures and interviews by Liu Yu. Filter by genre or source and read 52 full texts on the site.
 - [essay-cliches-2006](https://tools.xiaosang.cc/essay-cliches-2006/): 中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘
   EN: Satirical empirical field guide to 48 overused 2006 Chinese student essay clichés, backed by 2,317 real essays, hand-drawn Xiaohei illustrations, and charts
 - [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，五辑 210 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。
