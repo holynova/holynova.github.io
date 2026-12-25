@@ -353,8 +353,8 @@
   EN: Dodge with one finger through eight boss chapters. Version 1.1 adds two boss trials and keeps classic saves separate.
 - [woool-survivor-game](https://xiaosang.cc/woool-survivor-game/): 传奇世界幸存者：战法道三职业、原版技能与怪物素材、六大城市要塞地图与四档锯齿难度曲线。
   EN: Legend of World (Woool) survivor roguelite with Warrior/Mage/Taoist builds, authentic sprites, six isometric city maps and four sawtooth difficulty curves.
-- [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 手机优先的玛法幸存者：三职业、33种技能八级成长、十地图与最终首领，原版模式保留。
-  EN: Mobile-first Mafa Survivor: three classes, 33 eight-rank skills, ten maps and final bosses. Original mode retained.
+- [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 玛法幸存者 v1.0.0，战法道三职业、十张地图、三档难度。可同时保留两局冒险，支持旧档续玩。
+  EN: Mafa Survivor v1.0.0 brings three classes, ten maps, three difficulty levels and two save slots. Continue an existing run or start a new one.
 - [24点纸牌求解器](https://tools.xiaosang.cc/24-solver/): 单文件网页版 24 点纸牌求解器：自定义选牌或随机发牌，穷举算式与结合律去重，配流光牌面与音效
   EN: Single-file 24-point poker solver: custom or random deal with algebraic deduplication and card animations
 - [fallwell](https://fallwell.xiaosang.cc/): 向井底不断下落，靠射击减速、踩怪连击与落地补弹构筑自己的动作肉鸽。
