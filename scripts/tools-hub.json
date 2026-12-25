@@ -362,6 +362,12 @@
       "title": "Frosted Noël · 毛玻璃圣诞贺卡",
       "commit": "500fe0163fdd78c5594dae192ece2fe3a89def17",
       "artifact": "dist/"
+    },
+    {
+      "slug": "arowana-aquarium",
+      "title": "银龙水境 · Silver River",
+      "commit": "e8c7e693feb17b9d9bc98e1fd635790b2200b3cb",
+      "artifact": "site/"
     }
   ]
 }
