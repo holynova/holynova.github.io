@@ -164,8 +164,8 @@
 
 - [Frosted Noël · 毛玻璃圣诞贺卡](https://tools.xiaosang.cc/frosted-christmas/): 拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。
   EN: Rotate 11 frosted glass scenes, tune the glow, try four stars on Velvet Pine and save a high-resolution card with or without a QR code.
-- [切点 · 视频术语图鉴](https://cut-terms.xiaosang.cc/): 用 4 秒 24 fps 无声动画直观讲解 100 条拍摄与剪辑术语，支持中英对照、逐帧拖动、离线运行与二维码分享卡。
-  EN: 100 filming and editing terms illustrated with 4-second 24 fps silent demos, bilingual UI, frame scrubbing, offline support, and QR share cards.
+- [切点 · 视频术语图鉴](https://cut-terms.xiaosang.cc/): 用七节课剪一支咖啡店短片。调换分镜、检查连戏、试听落杯声，把自己的镜头清单交给 AI。
+  EN: Edit a café short in seven lessons. Reorder shots, check continuity, preview sound cues and copy a shot list for your AI video tool.
 - [落字 · 真实物理文字实验室](https://tools.xiaosang.cc/falling-text-physics/): 基于 Matter.js 的暖纸墨色真实刚体落字实验室：18 种模式（7 物理 + 11 朱赢椿《设计诗》景深呼吸/焦面扫掠/纵深散落/焚字成灰/溶解/拆字）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板
   EN: Matter.js 2D rigid-body typography lab with 18 modes (7 physics + 11 Zhu Yingchun Design Poetry optical depth-of-field blur, burning words, dissolve & fracture effects), 10x GPU atlas engine, EN/ZH UI, and collapsible tuning studio
 - [poker-card-studio](https://poker-card-studio.xiaosang.cc/): 3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影
@@ -390,8 +390,8 @@
 
 ## 游戏实验
 
-- [游戏手感图鉴](https://game-terms.xiaosang.cc/): 面向新手的 100 个游戏手感双语交互演示，支持 A/B 实时调参对比、慢放、参数化 AI Prompt 与二维码分享卡。
-  EN: 100 interactive bilingual game-feel demos with live A/B tuning, slow motion, parameterized AI prompts, offline use, and QR share cards.
+- [游戏手感图鉴](https://game-terms.xiaosang.cc/): 用七节课调好小猫的第一跳。亲手试玩，改完参数重放同一组按键，再把观察到的差别告诉 AI。
+  EN: Tune a kitten’s jump in seven lessons. Play the level, change one setting and replay the same inputs. Copy the results into your coding assistant.
 - [hearthstone-match](https://hearthstone-match.xiaosang.cc/): 可调参数的炉石匹配界面复刻，观察滚筒减速、指针抖动、粒子和合成音效。
   EN: An adjustable React matchmaking recreation with spinner motion, sparks and synthesized audio.
 - [spud-squad](https://tools.xiaosang.cc/spud-squad/): 游戏实验：土豆小队，Three.js 三维幸存者竞技场与多职业战斗
