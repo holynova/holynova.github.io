@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-25",
-  "totalRepos": 196,
+  "totalRepos": 197,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -128,6 +128,20 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "essay-cliches-2006",
+          "lang": "TypeScript",
+          "desc": {
+            "zh": "中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘",
+            "en": "Satirical empirical field guide to 48 overused 2006 Chinese student essay clichés, backed by 2,317 real essays, hand-drawn Xiaohei illustrations, and charts"
+          },
+          "url": "https://github.com/holynova/essay-cliches-2006",
+          "homepage": "https://tools.xiaosang.cc/essay-cliches-2006/",
+          "screenshot": "screenshots/essay-cliches-2006.png",
+          "pushed_at": "2026-12-25",
+          "commit_time": "2026-12-25T12:08:58+08:00",
+          "hidden": false
+        },
         {
           "name": "absurd-design",
           "title": {

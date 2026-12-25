@@ -25,6 +25,8 @@
 
 ## 纯内容网站
 
+- [essay-cliches-2006](https://tools.xiaosang.cc/essay-cliches-2006/): 中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘
+  EN: Satirical empirical field guide to 48 overused 2006 Chinese student essay clichés, backed by 2,317 real essays, hand-drawn Xiaohei illustrations, and charts
 - [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，五辑 210 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。
   EN: Explore 210 AI-generated scenes in five volumes, from saucepan headphones to moon repairs. Search by number, shuffle, save favorites or download a QR card for any picture.
 - [何伟《纽约客》二十七年全集](https://peter-hessler-newyorker-archive.xiaosang.cc/): 收录何伟（Peter Hessler）2000–2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊、23 篇网刊），含期号、双标题对照、译著交叉索引与离线二维码分享卡。
