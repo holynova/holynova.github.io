@@ -55,8 +55,8 @@
 
         // Update title
         document.getElementById('site-title').textContent = isZh
-            ? '小桑前端作品集'
-            : 'Xiaosang Frontend Portfolio';
+            ? 'holynova 前端作品集'
+            : 'holynova Frontend Portfolio';
 
         // Update all elements with data-zh/data-en attributes
         document.querySelectorAll('[data-zh]').forEach(el => {
@@ -371,8 +371,8 @@
 
         // Update page title
         document.title = state.currentLang === 'zh'
-            ? '小桑前端作品集 | Xiaosang Frontend Portfolio'
-            : 'Xiaosang Frontend Portfolio | 小桑前端作品集';
+            ? 'holynova 前端作品集 | holynova Frontend Portfolio'
+            : 'holynova Frontend Portfolio | holynova 前端作品集';
     }
 
     // Start when DOM is ready

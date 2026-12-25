@@ -1,26 +1,53 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
+  <meta name="version" content="2.0.0">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>holynova · Where Craft Lives | 作品集 Detail 视觉版</title>
+  <title>holynova | 作品集</title>
+  <meta name="author" content="holynova">
   <meta name="description" content="holynova 的个人作品集：收录游戏、AI 工具、创意视觉、开发工具与生活效率等上百个工程与设计项目——small ideas, better products。">
   <link rel="canonical" href="https://xiaosang.cc/">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="holynova · Where Craft Lives">
-  <meta property="og:title" content="holynova · Where Craft Lives | 作品集">
+  <meta property="og:site_name" content="holynova · Small ideas, better products.">
+  <meta property="og:title" content="holynova · Small ideas, better products. | 作品集">
   <meta property="og:description" content="holynova 的个人作品集：收录游戏、AI 工具、创意视觉、开发工具与生活效率等上百个工程与设计项目——small ideas, better products。">
   <meta property="og:url" content="https://xiaosang.cc/">
   <meta property="og:image" content="https://xiaosang.cc/screenshot.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="holynova · Where Craft Lives | 作品集">
+  <meta name="twitter:title" content="holynova · Small ideas, better products. | 作品集">
   <meta name="twitter:description" content="holynova 的个人作品集：收录游戏、AI 工具、创意视觉、开发工具与生活效率等上百个工程与设计项目——small ideas, better products。">
   <meta name="twitter:image" content="https://xiaosang.cc/screenshot.png">
   <link rel="icon" type="image/png" href="favicon.png">
 
+  <!-- Early preference hydration to prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('xiaosang_vibe_theme');
+        if (theme === 'dark' || theme === 'light') {
+          root.setAttribute('data-theme', theme);
+          var tc = document.querySelector('meta[name="theme-color"]');
+          if (tc) tc.setAttribute('content', theme === 'dark' ? '#0b0b0b' : '#ffffff');
+        }
+        var lang = localStorage.getItem('detail_portfolio_lang');
+        if (lang === 'en') {
+          root.lang = 'en';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Inter & Geist-like geometric sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
   <!-- Analytics -->
   <script
-    defer
+    async
     src="https://cloud.umami.is/script.js"
     data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"
     data-domains="xiaosang.cc,holynova.github.io"
@@ -28,156 +55,111 @@
     data-exclude-hash="true"
   ></script>
 
-  <!-- Detail Design System & Cards CSS -->
-  <link rel="stylesheet" href="css/detail-theme.css?v=20261112-muted-contrast">
-  <link rel="stylesheet" href="css/detail-cards.css?v=20261122-catalog">
+  <!-- Editorial Gallery Design System -->
+  <link rel="stylesheet" href="css/detail-theme.css?v=20261225-media2">
+  <link rel="stylesheet" href="css/detail-cards.css?v=20261225-search">
+  <link rel="stylesheet" href="css/profile.css?v=2">
+  <link rel="preload" href="data/repos.json" as="fetch" crossorigin fetchpriority="low">
 </head>
 <body>
-  <!-- Ambient Spotlight Glow Background -->
-  <div class="ambient-glow-layer" id="ambient-glow-layer"></div>
+  <div class="shell" id="app-shell">
+    <!-- Main Gallery Stage -->
+    <div class="main" id="main-stage">
+<section class="bio" aria-label="holynova">
+  <div class="personal">
+    <div><h1>Small ideas, <i>better products.</i></h1>
+    <p data-zh="我是 holynova，用代码做中文工具、游戏和视觉实验。" data-en="I’m holynova. I make Chinese language tools, games and visual experiments.">我是 holynova，用代码做中文工具、游戏和视觉实验。</p></div>
+    <canvas id="wave" aria-hidden="true"></canvas>
+  </div>
+  <nav class="profile-links">
+    <a id="about" href="about.html"><span data-zh="关于我" data-en="About me">关于我</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+    <a href="https://github.com/holynova" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub</a>
+  </nav>
+</section>
 
-  <!-- Top Floating Header -->
-  <header class="site-header">
-    <div class="nav-left">
-      <details class="author-contact" id="author-contact">
-        <summary class="brand-pill">
-          <img src="head.png" alt="" class="brand-avatar">
-          <span class="brand-name">holynova · 小桑</span>
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="m3 4.5 3 3 3-3"/></svg>
-        </summary>
-        <div class="contact-links">
-          <a href="./index.html" data-zh="作品集首页" data-en="Portfolio home">作品集首页</a>
-          <a href="https://github.com/holynova" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="mailto:holy_nova@126.com">holy_nova@126.com</a>
-        </div>
-      </details>
-    </div>
+      <header class="top" id="top-bar">
+        <div class="top-bg" aria-hidden="true"></div>
 
-    <div class="nav-right">
-      <!-- Language Toggle -->
-      <button class="nav-action-btn" id="lang-toggle-btn" type="button" title="Toggle Language">
-        <span id="lang-label">EN</span>
-      </button>
-
-      <!-- Theme Toggle -->
-      <button class="nav-action-btn" id="theme-toggle-btn" type="button" title="Toggle Dark/Light Mode">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-icon-svg"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="site-wrapper">
-    <!-- Hero Section (Clean, Confident, Anti-AI-Slop Typography) -->
-    <section class="hero-section">
-      <h1 class="hero-title" data-zh="small ideas, better products" data-en="small ideas, better products">
-        small ideas, better products
-      </h1>
-      <p class="hero-subtitle">小桑的工程与设计作品</p>
-    </section>
-
-    <!-- Sticky Progressive Blur Toolbar -->
-    <div class="sticky-toolbar-wrapper">
-      <div class="progressive-blur-bg"></div>
-      <div class="toolbar-container">
-        <div class="toolbar-top-row">
-          <!-- Search Box -->
-          <div class="search-box">
-            <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <label class="visually-hidden" for="search-input" data-zh="搜索项目" data-en="Search projects">搜索项目</label>
-            <input type="text" class="search-input-field" id="search-input" 
-                   placeholder="搜索作品"
-                   aria-describedby="results-summary"
-                   autocomplete="off" spellcheck="false">
-            <button class="search-clear-btn" id="search-clear-btn" type="button" aria-label="清除搜索" hidden>
-              <span aria-hidden="true">×</span>
-            </button>
-            <span class="search-kbd-hint" id="search-kbd-hint">/</span>
-          </div>
-
-          <button type="button" class="filter-trigger" id="filter-trigger" aria-haspopup="dialog" aria-controls="filter-sheet" aria-expanded="false">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h10m4 0h4M3 17h4m4 0h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
-            <span id="filter-label">筛选</span>
-          </button>
-
-          <!-- Sort Menu (Simplified: Latest, Star, Alpha) -->
-          <div class="toolbar-controls-right">
-            <div class="sort-select-wrapper">
-              <button class="sort-button" id="sort-dropdown-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 16 4 4 4-4"></path><path d="M7 20V4"></path><path d="M11 4h4"></path><path d="M11 8h7"></path><path d="M11 12h10"></path></svg>
-                <span id="sort-current-label">最新</span>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-              </button>
-              <div class="sort-menu-dropdown" id="sort-menu" role="menu" aria-label="排序">
-                <button class="sort-menu-item selected" type="button" role="menuitemradio" aria-checked="true" tabindex="0" data-sort="latest">
-                  <span data-zh="最新" data-en="Latest">最新</span>
-                  <span>↓</span>
-                </button>
-                <button class="sort-menu-item" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-sort="stars">
-                  <span data-zh="星标最多" data-en="Most stars">星标最多</span>
-                  <span>★</span>
-                </button>
-                <button class="sort-menu-item" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-sort="alpha">
-                  <span data-zh="字母顺序" data-en="Name A-Z">字母顺序</span>
-                  <span>A-Z</span>
-                </button>
-              </div>
+        <div class="top-left">
+          <!-- Clean Text Category Tabs -->
+          <nav class="cat-tabs-scroll" aria-label="作品分类">
+            <div class="cat-tabs" id="category-tabs" role="tablist">
+              <!-- Populated by detail-app.js -->
             </div>
-          </div>
+          </nav>
         </div>
 
-        <!-- Category Pills Row -->
-        <div id="desktop-categories"><div class="category-pills-row" id="category-pills">
-          <!-- Populated by detail-app.js -->
-        </div></div>
-      </div>
-    </div>
+        <div class="search-drawer-inner" role="search">
+          <svg class="search-drawer-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="visually-hidden" for="search-input" data-zh="搜索作品" data-en="Search projects">搜索作品</label>
+          <input type="text" autofocus enterkeyhint="search" id="search-input" class="search-input-field" placeholder="搜索作品…" autocomplete="off" spellcheck="false">
+          <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="清除搜索" hidden>×</button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
 
-    <dialog class="filter-sheet" id="filter-sheet" aria-labelledby="filter-heading">
-      <header class="sheet-heading">
-        <h2 id="filter-heading" data-zh="筛选作品" data-en="Filter projects">筛选作品</h2>
-        <form method="dialog"><button class="sheet-close" type="submit"><span aria-hidden="true">×</span><span class="visually-hidden" data-zh="关闭" data-en="Close">关闭</span></button></form>
+        <div class="top-right">
+          <!-- Segmented Well: Sort + Saved -->
+          <div class="seg-well" role="group" aria-label="排序与视图" id="sort-seg-group">
+            <button type="button" class="seg-btn active" data-sort="latest" aria-pressed="true" data-zh="最新" data-en="Latest">最新</button>
+            <button type="button" class="seg-btn" data-sort="stars" aria-pressed="false" data-zh="星标" data-en="Stars">星标</button>
+            <button type="button" class="seg-btn" data-sort="alpha" aria-pressed="false" data-zh="A–Z" data-en="A–Z">A–Z</button>
+            <span class="seg-divider" aria-hidden="true"></span>
+            <button type="button" class="seg-btn seg-fav-btn" id="favorites-tab-btn" data-category="favorites" aria-pressed="false">
+              <svg class="seg-heart-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span data-zh="收藏" data-en="Saved">收藏</span>
+              <span class="seg-count" id="favorites-count" hidden>0</span>
+            </button>
+          </div>
+
+          <!-- Tactile Key-Cap Utility Controls -->
+          <div class="top-actions">
+            <button type="button" class="key-btn text-key" id="lang-toggle-btn" aria-label="切换为英文" title="切换为英文">
+              <span id="lang-label">EN</span>
+            </button>
+
+            <button type="button" class="key-btn icon-key" id="theme-toggle-btn" aria-label="切换到深色模式" title="切换到深色模式">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="theme-icon-svg" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+
+          </div>
+        </div>
       </header>
-      <div class="sheet-options">
-        <h3 data-zh="分类" data-en="Category">分类</h3>
-        <div id="mobile-categories"></div>
-        <fieldset id="mobile-sort">
-          <legend data-zh="排序" data-en="Sort by">排序</legend>
-          <label><input type="radio" name="mobile-sort" value="latest" checked><span data-zh="最新" data-en="Latest">最新</span></label>
-          <label><input type="radio" name="mobile-sort" value="stars"><span data-zh="星标最多" data-en="Most stars">星标最多</span></label>
-          <label><input type="radio" name="mobile-sort" value="alpha"><span data-zh="字母顺序" data-en="Name A–Z">字母顺序</span></label>
-        </fieldset>
-      </div>
-      <form method="dialog" class="sheet-footer"><button type="submit" id="show-results">查看作品</button></form>
-    </dialog>
 
-    <div class="results-summary-row">
-      <p class="results-summary" id="results-summary" role="status" aria-live="polite">正在加载作品…</p>
-      <button class="clear-filters-btn" id="clear-filters-btn" type="button" hidden>清除筛选</button>
+      <!-- Subtle Filter Status Strip (Only shown when filtered/searching or loading) -->
+      <div class="status-strip" id="status-strip" hidden>
+        <p class="results-summary" id="results-summary" role="status" aria-live="polite">正在加载作品…</p>
+        <button type="button" class="clear-filters-btn" id="clear-filters-btn" hidden data-zh="清除筛选" data-en="Clear filters">清除筛选</button>
+      </div>
+
+      <!-- Main Frameless Gallery Grid -->
+      <main class="gallery-main">
+        <div class="gallery-grid" id="masonry-grid" aria-busy="true">
+          <!-- Rendered progressively by detail-app.js -->
+        </div>
+
+        <!-- Progressive Scroll Sentinel & Minimal Status -->
+        <div class="scroll-sentinel" id="scroll-sentinel"></div>
+        <div class="scroll-status-container" id="scroll-status" aria-live="polite"></div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-left">
+          <span>© 2014–2026 holynova</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span class="footer-tagline">small ideas, better products</span>
+        </div>
+        <div class="footer-links">
+          <a href="./classic.html" data-zh="极简经典版" data-en="Classic Archive">极简经典版</a>
+          <a href="mailto:holy_nova@126.com">holy_nova@126.com</a>
+          <a href="https://github.com/holynova" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://ai-coding-report.xiaosang.cc/" target="_blank" rel="noopener noreferrer">AI Coding Wrapped</a>
+        </div>
+      </footer>
     </div>
-
-    <!-- Main Masonry Cards Grid -->
-    <main>
-      <div class="detail-masonry-grid" id="masonry-grid" aria-busy="true">
-        <!-- Rendered dynamically in progressive batches by detail-app.js -->
-      </div>
-      <!-- Progressive Infinite Scroll Sentinel & Status Indicator -->
-      <div class="scroll-sentinel" id="scroll-sentinel"></div>
-      <div class="scroll-status-container" id="scroll-status" aria-live="polite"></div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-      <div>© 2014-2026 holynova. Where craft lives.</div>
-      <div class="footer-links">
-        <a href="./classic.html" data-zh="极简经典版" data-en="Classic Archive">极简经典版</a>
-        <a href="mailto:holy_nova@126.com">holy_nova@126.com</a>
-        <a href="https://github.com/holynova" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a href="https://ai-coding-report.xiaosang.cc/" target="_blank" rel="noopener noreferrer">AI Coding Wrapped</a>
-      </div>
-    </footer>
   </div>
 
-  <!-- Static Data Store & Scripts -->
-  <script src="js/detail-app.js?v=20261225-motion"></script>
-</body>
+  <script src="js/detail-app.js?v=holynova2"></script>
+  <script src="js/particle-wave.js"></script></body>
 </html>

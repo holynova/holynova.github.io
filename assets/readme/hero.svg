@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg"
      width="1200" height="360" viewBox="0 0 1200 360"
      role="img" aria-labelledby="title desc">
-  <title id="title">小桑作品集 — xiaosang.cc 的源码仓库</title>
-  <desc id="desc">深色底作品集横幅：小桑作品集，副标题 small ideas, better products；右侧是三列错落的迷你项目卡片组成的瀑布流，象征首页的卡片墙；底部是 161 个在展项目、9 大分类、搜索加筛选三个标签。</desc>
+  <title id="title">holynova 作品集 — xiaosang.cc 的源码仓库</title>
+  <desc id="desc">深色底作品集横幅：holynova 作品集，副标题 small ideas, better products；右侧是三列错落的迷你项目卡片组成的瀑布流，象征首页的卡片墙；底部是 184 个在展项目、9 大分类、搜索加筛选三个标签。</desc>
 
   <rect width="1200" height="360" rx="26" fill="#101014"/>
 
   <g id="title-block" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
     <text x="56" y="62" font-size="18" letter-spacing="3" fill="#8fb4d9">HOLYNOVA.GITHUB.IO · 作品集源码</text>
-    <text x="56" y="134" font-size="62" font-weight="700" fill="#f2f2f5">小桑作品集</text>
+    <text x="56" y="134" font-size="62" font-weight="700" fill="#f2f2f5">holynova 作品集</text>
     <text x="56" y="172" font-size="22" fill="#c9c9d1">XIAOSANG PORTFOLIO — xiaosang.cc</text>
     <text x="56" y="210" font-size="19" fill="#a1a1aa">small ideas, better products</text>
     <text x="56" y="240" font-size="18" fill="#8a8a94">项目列表由 data/repos.json 驱动，改一个 JSON 更新全站。</text>
     <g id="chips" font-size="18" fill="#e8e8ec" text-anchor="middle">
-      <g><rect x="56" y="266" width="150" height="36" rx="18" fill="#1c1c22" stroke="#33333d" stroke-width="1.5"/><text x="131" y="290">161 个在展项目</text></g>
+      <g><rect x="56" y="266" width="150" height="36" rx="18" fill="#1c1c22" stroke="#33333d" stroke-width="1.5"/><text x="131" y="290">184 个在展项目</text></g>
       <g><rect x="218" y="266" width="110" height="36" rx="18" fill="#1c1c22" stroke="#33333d" stroke-width="1.5"/><text x="273" y="290">9 大分类</text></g>
       <g><rect x="340" y="266" width="150" height="36" rx="18" fill="#1c1c22" stroke="#33333d" stroke-width="1.5"/><text x="415" y="290">搜索 + 筛选</text></g>
     </g>

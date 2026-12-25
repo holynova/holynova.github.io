@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 holynova</title>
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="css/detail-theme.css"><link rel="stylesheet" href="css/profile.css?v=1">
+<style>
+main{width:min(840px,90%);margin:0 auto;padding:36px 0 64px}
+nav,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+nav a,footer a{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+a:hover{color:var(--intro-blue)}
+header{display:flex;align-items:center;gap:18px;margin:64px 0 22px}
+h1{font-size:32px;letter-spacing:-.03em;line-height:1.25;margin:0}
+p{max-width:42em;font-size:17px;line-height:1.9;margin:0 0 16px;color:var(--intro-gray);text-wrap:pretty}
+header p{font:italic 22px/1.3 Baskerville,Georgia,serif;color:var(--intro-blue);margin:6px 0 0}
+h2{font-size:20px;margin:42px 0 18px}
+section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+section img{width:100%;aspect-ratio:1.6;display:block;object-fit:cover;border-radius:12px;margin-bottom:11px}
+section a{font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:22px;margin-top:46px}
+@media(max-width:600px){main{padding-top:24px}header{margin-top:40px;gap:12px}h1{font-size:24px}p{font-size:16px}header p{font-size:17px}section{grid-template-columns:1fr;gap:24px}}
+</style>
+<script>
+let en=false;
+try {
+  en=localStorage.getItem('detail_portfolio_lang')==='en';
+
+document.documentElement.dataset.theme=localStorage.getItem('xiaosang_vibe_theme')==='dark'?'dark':'light';
+} catch {}
+document.documentElement.lang=en?'en':'zh-CN';
+</script>
+</head>
+<body><main>
+<nav><a href="./" id="back"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 2 1 8l6 6M1 8h14"/></svg><span data-en="Back to projects">返回作品集</span></a><a href="https://github.com/holynova">GitHub @holynova</a></nav>
+<header><img src="head.png" class="portrait" alt="" width="66" height="66"><div><h1 data-en="Hi, I’m holynova.">你好，我是 holynova。</h1><p>Small ideas, better products.</p></div></header>
+<p data-en="I’m an independent developer. My projects often start with a small question. Can a line of poetry suggest a name? Can the person in a photo step outside the frame? How does a familiar melody sound when it shifts from major to minor?">我是独立开发者 holynova。很多作品都始于一个小问题。能不能从一句古诗里找到一个好名字？能不能让照片里的人走出相框？把熟悉的旋律从大调切到小调，听起来会有什么不同？</p>
+<p data-en="This is where I keep my answers, from tools you can use every day to games and visual experiments you can play with for a few minutes.">这里收录了我用代码写下的答案。有些是能天天用的工具，有些是适合花几分钟玩一玩的游戏和视觉实验。</p>
+<h2 data-en="Three projects to try">从这三件作品开始</h2>
+<section>
+<a href="https://gushi-namer.xiaosang.cc/"><img src="screenshots/gushi_namer.webp" alt=""><span data-en="Names from poetry">古诗文起名</span></a>
+<a href="https://xiaosang.cc/photo-breakout/"><img src="screenshots/photo-breakout-cover.webp" alt=""><span data-en="Photo Breakout">破框照片</span></a>
+<a href="https://piano-modes.xiaosang.cc/"><img src="screenshots/piano-modes.webp" alt=""><span data-en="Piano Modes">大调转小调</span></a>
+</section>
+<footer><a href="mailto:holy_nova@126.com">holy_nova@126.com</a><a href="https://ai-coding-report.xiaosang.cc/">AI Coding Wrapped ↗</a></footer>
+</main>
+<script>
+if(en){document.title='About holynova';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en)}
+const back=document.querySelector('#back');
+
+if(document.referrer && new URL(document.referrer).origin===location.origin && ['/', '/index.html'].includes(new URL(document.referrer).pathname))back.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}};
+</script></body></html>

@@ -592,7 +592,8 @@
           "pushed_at": "2026-10-25",
           "commit_time": "2026-10-25T17:39:41+08:00",
           "hidden": false,
-          "action": "read"
+          "action": "read",
+          "viewport": "mobile"
         },
         {
           "name": "rock-in-pictures",
@@ -678,7 +679,8 @@
           "pushed_at": "2026-10-07",
           "commit_time": "2026-10-07T18:32:26+08:00",
           "hidden": false,
-          "action": "read"
+          "action": "read",
+          "viewport": "mobile"
         },
         {
           "name": "translucent-toy-guard",
@@ -840,7 +842,8 @@
           "screenshot": "screenshots/game-narrative-archive.png",
           "hidden": false,
           "is_featured": true,
-          "action": "read"
+          "action": "read",
+          "viewport": "mobile"
         },
         {
           "name": "the-creation-variants",
@@ -914,11 +917,12 @@
           "url": "https://github.com/holynova/city-stamp",
           "homepage": "https://xiaosang.cc/city-stamp/",
           "pushed_at": "2026-10-02",
-          "screenshot": "screenshots/city-stamp.jpg",
+          "screenshot": "screenshots/city-stamp.png",
           "commit_time": "2026-10-02T15:04:47+08:00",
           "hidden": false,
           "is_featured": true,
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "citypop-shanghai-exploration",
@@ -948,7 +952,8 @@
           "pushed_at": "2026-10-03",
           "commit_time": "2026-10-03T21:45:29+08:00",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "viewport": "mobile"
         },
         {
           "name": "art-style-showcase",
@@ -1143,9 +1148,11 @@
           "pushed_at": "2026-12-16",
           "commit_time": "2026-12-16T09:20:32+08:00",
           "homepage": "https://tools.xiaosang.cc/ai-interview-notebook/",
-          "screenshot": "screenshots/ai-interview-notebook.jpg",
+          "screenshot": "screenshots/ai-interview-notebook.png",
           "hidden": false,
-          "is_featured": false
+          "is_featured": false,
+          "video": "screenshots/ai-interview-notebook.mp4",
+          "viewport": "mobile"
         },
         {
           "name": "ai-gallery",
@@ -1206,7 +1213,8 @@
           "commit_time": "2026-06-20T20:01:51+08:00",
           "hidden": false,
           "is_featured": true,
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "js-go-compare",
@@ -1297,7 +1305,8 @@
           "hidden": false,
           "is_featured": true,
           "commit_time": "2026-11-15T23:53:07+08:00",
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "game-rating-lookup",
@@ -1377,7 +1386,8 @@
           "screenshot": "screenshots/falling-text-physics.png",
           "pushed_at": "2026-12-24",
           "commit_time": "2026-12-24T00:28:30+08:00",
-          "hidden": false
+          "hidden": false,
+          "video": "screenshots/falling-text-physics.mp4"
         },
         {
           "name": "poker-card-studio",
@@ -1391,7 +1401,8 @@
           "screenshot": "screenshots/poker-card-studio.png",
           "pushed_at": "2026-12-22",
           "commit_time": "2026-12-22T11:55:03+08:00",
-          "hidden": false
+          "hidden": false,
+          "video": "screenshots/poker-card-studio.mp4"
         },
         {
           "name": "paper-flow",
@@ -1410,7 +1421,8 @@
           "pushed_at": "2026-12-20",
           "commit_time": "2026-12-20T13:01:00+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/paper-flow.mp4"
         },
         {
           "name": "odd-stitches",
@@ -1429,7 +1441,8 @@
           "pushed_at": "2026-12-21",
           "commit_time": "2026-12-21T00:00:43+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "piano-modes",
@@ -1452,7 +1465,9 @@
           "pushed_at": "2026-12-21",
           "commit_time": "2026-12-21T00:35:00+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/piano-modes.mp4",
+          "pinned": 3
         },
         {
           "name": "pelagic-weather-station",
@@ -1471,7 +1486,8 @@
           "pushed_at": "2026-12-03",
           "commit_time": "2026-12-03T15:57:49+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/pelagic-weather-station.mp4"
         },
         {
           "name": "fangge-avatar",
@@ -1528,7 +1544,8 @@
           "screenshot": "screenshots/band-name-radio.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:06+08:00",
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "ucas-particles",
@@ -1561,14 +1578,15 @@
           },
           "url": "https://github.com/holynova/beyond-the-print",
           "homepage": "https://beyond-the-print.xiaosang.cc/",
-          "screenshot": "screenshots/beyond-the-print.webp",
+          "screenshot": "screenshots/beyond-the-print.png",
           "commit_time": "2026-11-22T14:29:28+08:00",
           "pushed_at": "2026-11-22",
           "hidden": false,
           "summary": {
             "zh": "滑动翻看 50 幅破框摄影，点开细看纸面内外的细节。",
             "en": "Swipe through 50 photographs and open a print to see what breaks its frame."
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "win95-desktop-atlas",
@@ -1614,7 +1632,8 @@
             "zh": "倾斜手机，体验 18 套重力物理材质、CC0 实录拟音与碎裂交互。",
             "en": "Tilt your phone to tumble 18 PBR physics materials with CC0 audio & shatter."
           },
-          "cover": "screenshots/gravity-watch-face-cover.webp"
+          "video": "screenshots/gravity-watch-face.mp4",
+          "viewport": "mobile"
         },
         {
           "name": "piano-fireworks",
@@ -1637,7 +1656,8 @@
           "summary": {
             "zh": "任选 55 首曲目，看烟花随节奏绽开，照亮夜空，在湖面留下倒影。",
             "en": "Choose from 55 recordings and watch fireworks bloom in time with the music and shimmer across the lake."
-          }
+          },
+          "video": "screenshots/piano-fireworks.mp4"
         },
         {
           "name": "pingye",
@@ -1665,7 +1685,9 @@
           "screenshot": "screenshots/photo-breakout.webp",
           "pushed_at": "2026-11-16",
           "commit_time": "2026-11-16T00:07:11+08:00",
-          "hidden": false
+          "hidden": false,
+          "pinned": 2,
+          "cover": "screenshots/photo-breakout-cover.webp"
         },
         {
           "name": "origami-studio",
@@ -1684,7 +1706,8 @@
           "pushed_at": "2026-10-23",
           "commit_time": "2026-10-23T20:24:19+08:00",
           "hidden": false,
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/origami-studio.mp4"
         },
         {
           "name": "fourier-atlas",
@@ -1702,7 +1725,8 @@
           "screenshot": "screenshots/fourier-atlas.png",
           "pushed_at": "2026-10-23",
           "commit_time": "2026-10-23T20:19:55+08:00",
-          "hidden": false
+          "hidden": false,
+          "video": "screenshots/fourier-atlas.mp4"
         },
         {
           "name": "jade-cards-lab",
@@ -1756,7 +1780,8 @@
           "commit_time": "2026-10-09T10:37:15+08:00",
           "hidden": false,
           "stars": 0,
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/time-slider-clock.mp4"
         },
         {
           "name": "photo_align",
@@ -1802,7 +1827,8 @@
           "screenshot": "screenshots/win98-screen-saver.png",
           "commit_time": "2026-08-13T09:36:03+08:00",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "video": "screenshots/win98-screen-saver.mp4"
         },
         {
           "name": "kaleidoscope-studio",
@@ -1866,7 +1892,8 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/hand_fireworks.png",
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "raytracing-demo",
@@ -1995,7 +2022,8 @@
           "screenshot": "screenshots/ai-slop-fieldguide.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:06+08:00",
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "preference-atlas",
@@ -2035,7 +2063,8 @@
           "screenshot": "screenshots/token-theater.webp",
           "pushed_at": "2026-11-16",
           "commit_time": "2026-11-16T19:10:08+08:00",
-          "hidden": false
+          "hidden": false,
+          "video": "screenshots/token-theater.mp4"
         },
         {
           "name": "hospital-ocr",
@@ -2171,7 +2200,8 @@
           "homepage": "https://xiaosang.cc/flash-card/",
           "screenshot": "screenshots/flash-card.png",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "viewport": "mobile"
         },
         {
           "name": "head_tail_poem_generator",
@@ -2187,7 +2217,8 @@
           "commit_time": "2020-03-07T20:45:33+08:00",
           "hidden": false,
           "is_featured": true,
-          "screenshot": "screenshots/head_tail_poem_generator.png"
+          "screenshot": "screenshots/head_tail_poem_generator.png",
+          "viewport": "mobile"
         },
         {
           "name": "haiku-flow",
@@ -2202,7 +2233,8 @@
           "screenshot": "screenshots/haiku-flow.png",
           "commit_time": "2025-11-29T22:35:58+08:00",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "viewport": "mobile"
         },
         {
           "name": "head_tail_poem",
@@ -2233,7 +2265,8 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/poetry-flow.png",
-          "commit_time": "2026-08-08T00:40:01Z"
+          "commit_time": "2026-08-08T00:40:01Z",
+          "viewport": "mobile"
         },
         {
           "name": "flash-words",
@@ -2263,7 +2296,8 @@
           "commit_time": "2026-08-01T23:09:50+08:00",
           "hidden": false,
           "is_featured": true,
-          "screenshot": "screenshots/xieyin.png"
+          "screenshot": "screenshots/xieyin.png",
+          "viewport": "mobile"
         },
         {
           "name": "gushi_namer",
@@ -2279,7 +2313,8 @@
           "commit_time": "2026-08-07T13:45:51Z",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://gushi-namer.xiaosang.cc/"
+          "homepage": "https://gushi-namer.xiaosang.cc/",
+          "pinned": 1
         }
       ]
     },
@@ -2364,7 +2399,8 @@
           "title": {
             "zh": "齐行 · 等宽海报工坊",
             "en": "Typepress · Equal-width Posters"
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "one-punch",
@@ -2535,7 +2571,8 @@
           "summary": {
             "zh": "OLED 暗房 3D 年鉴相册整理（Android APK + 桌面版），大视频诊断、焦点大图清理流与离线 260+ 城市解析。",
             "en": "OLED darkroom photo & video organizer with 3D yearbooks, large-video diagnostics, and offline city geocoding."
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "quliu-clone",
@@ -2558,7 +2595,8 @@
           "summary": {
             "zh": "随机照片盲盒 + 刷自己的短视频 + 回到那天，支持 Web 在线体验与原生 Android APK 离线清理。",
             "en": "Turn photo decluttering into a randomized blind-box review with a vertical video feed on Web and native Android."
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "hk-food-guide",
@@ -2581,7 +2619,8 @@
           "summary": {
             "zh": "全港 29 家米其林一星、知名名店与本地私藏一图总览，红磡出发随时导航。",
             "en": "29 vetted Hong Kong eateries mapped across Kowloon and Hong Kong Island with one-tap navigation."
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "vpn-ledger",
@@ -2658,7 +2697,8 @@
           "homepage": "https://psy-talks.xiaosang.cc/",
           "screenshot": "screenshots/psy-talks.png",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "viewport": "mobile"
         },
         {
           "name": "xiaoyuzhou-transcript-downloader",
@@ -2769,7 +2809,8 @@
           "is_featured": true,
           "screenshot": "screenshots/hotpot-timer.png",
           "commit_time": "2026-08-31T00:00:00+08:00",
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/hotpot-timer.mp4"
         },
         {
           "name": "pdf2wechat",
@@ -2874,7 +2915,8 @@
           "pushed_at": "2026-12-02",
           "commit_time": "2026-12-02T00:56:44+08:00",
           "hidden": false,
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "warcraft-iii-survivors",
@@ -2893,7 +2935,8 @@
           "pushed_at": "2026-12-03",
           "commit_time": "2026-12-03T10:53:19+08:00",
           "hidden": false,
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "bramble-brawl",
@@ -2912,7 +2955,8 @@
           "screenshot": "screenshots/bramble-brawl.webp",
           "pushed_at": "2026-11-22",
           "commit_time": "2026-11-22T21:32:31+08:00",
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "game-shelf",
@@ -2958,7 +3002,8 @@
           "summary": {
             "zh": "在营地选好植物，再到三张地图里迎战尸潮。",
             "en": "Choose plants in camp, then take on zombie waves across three maps."
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "woool-survivor-mobile",
@@ -2981,7 +3026,8 @@
           "summary": {
             "zh": "单指走位，用战士、法师或道士挑战八章首领。1.1 版有两场独立试招，经典版也可继续。",
             "en": "Dodge with one finger through eight boss chapters. Version 1.1 adds two boss trials and keeps classic saves separate."
-          }
+          },
+          "viewport": "mobile"
         },
         {
           "name": "woool-survivor-game",
@@ -3011,7 +3057,8 @@
           "pushed_at": "2026-12-25",
           "commit_time": "2026-12-25T17:56:33+08:00",
           "hidden": false,
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "24-solver",
@@ -3075,7 +3122,8 @@
           "hidden": false,
           "stars": 0,
           "is_featured": false,
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "rift-survivors",
@@ -3260,7 +3308,8 @@
           "commit_time": "2026-05-23T11:31:01+08:00",
           "hidden": false,
           "is_featured": true,
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "tank-tactics-game",
@@ -3294,7 +3343,8 @@
             "en": "Iron Flank"
           },
           "screenshot": "screenshots/iron-flank.png",
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "rogue-bastion",
@@ -3312,7 +3362,8 @@
             "en": "Rogue Bastion"
           },
           "screenshot": "screenshots/rogue-bastion.png",
-          "action": "game"
+          "action": "game",
+          "viewport": "mobile"
         },
         {
           "name": "mobile-sensor-playground",
@@ -3328,7 +3379,8 @@
           "is_featured": true,
           "screenshot": "screenshots/mobile-sensor-playground.png",
           "commit_time": "2026-08-08T00:59:47Z",
-          "action": "web"
+          "action": "web",
+          "viewport": "mobile"
         },
         {
           "name": "mercator-country-compare",
@@ -3421,7 +3473,8 @@
           "commit_time": "2026-10-04T23:21:03+08:00",
           "hidden": false,
           "stars": 0,
-          "action": "web"
+          "action": "web",
+          "video": "screenshots/hearthstone-match.mp4"
         },
         {
           "name": "spud-squad",

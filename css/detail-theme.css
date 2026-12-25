@@ -1,112 +1,115 @@
 /**
- * Detail.design Authentic Minimalist Design System
- * Clean, Monochromatic, High-Craft Editorial Tokens
- * For holynova Portfolio v2
+ * Editorial Gallery Design Tokens (Vibe Design Tips-inspired)
+ * Pure white paper light default, refined dark mode parity, tactile key-cap controls
+ * For holynova Portfolio (xiaosang.cc)
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap');
-
 :root {
-  /* Dark Mode (Default) - Pure, Disciplined, Architectural */
-  --bg-page: #09090b;
-  --bg-page-rgb: 9, 9, 11;
-  --surface-primary: #121214;
-  --surface-secondary: #18181b;
-  --surface-tertiary: #27272a;
-  --surface-hover: #212124;
-  
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-medium: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(255, 255, 255, 0.22);
-  --border-focus: rgba(255, 255, 255, 0.4);
+  /* Light Mode (Default) - Pure Crisp Paper Canvas */
+  --bg: #ffffff;
+  --bg-rgb: 255, 255, 255;
+  --surface: #f5f5f5;
+  --surface-hover: #efefef;
+  --mobile-stage: #f1f1f3;
+  --mobile-bezel: #18181b;
+  --mobile-bezel-ring: rgba(255, 255, 255, 0.14);
+  --ink: #0b0b0b;
+  --ink-soft: rgba(0, 0, 0, 0.56);
+  --ink-faint: rgba(0, 0, 0, 0.42);
+  --line: rgba(0, 0, 0, 0.075);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --well: #f5f5f5;
+  --well-inset: inset 0 1px 2px rgba(0, 0, 0, 0.045), inset 0 0 0 1px rgba(0, 0, 0, 0.035);
+  --seg-active-bg: #ffffff;
+  --seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --spine-stroke: rgba(0, 0, 0, 0.26);
+  --accent-heart: #e5484d;
+  --accent-star: #c28708;
 
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --text-muted: #92929a;
-  --text-inverse: #09090b;
+  /* Tactile Key-Cap Tokens */
+  --key-bg: #f3f3f4;
+  --key-bg-hover: #f8f8f9;
+  --key-bg-down: #ededee;
+  --key-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  --key-rim: rgba(0, 0, 0, 0.10);
+  --key-lift: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(0, 0, 0, 0.025), 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 5px -2px rgba(0, 0, 0, 0.12);
+  --key-lift-hover: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.07), 0 3px 7px -2px rgba(0, 0, 0, 0.15);
+  --key-down: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  /* Restrained Functional Accents - No AI Slop Rainbows */
-  --accent-action: #ffffff;
-  --accent-star: #eab308;
-  --accent-pill-bg: rgba(255, 255, 255, 0.06);
-  --accent-pill-border: rgba(255, 255, 255, 0.1);
-  --accent-pill-text: #e4e4e7;
+  /* Ink Key (Primary High-Contrast Tactile CTA) */
+  --ink-key-bg: #19191b;
+  --ink-key-bg-hover: #252528;
+  --ink-key-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.05));
+  --ink-key-rim: #08080a;
+  --ink-key-text: #ffffff;
+  --ink-key-lift: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -2px 2px -1px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.2), 0 3px 8px -2px rgba(0, 0, 0, 0.28);
+  --ink-key-lift-hover: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 2px -1px rgba(255, 255, 255, 0.24), 0 1px 2px rgba(0, 0, 0, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.34);
 
-  /* Media stage: keep screenshots expressive while giving the grid one visual rhythm. */
-  --media-stage: #18181b;
-  --media-tint-strength: 16%;
-  --media-halo-opacity: 0.66;
-  --media-halo-brightness: 0.7;
-  --media-halo-saturation: 0.76;
-  --media-overlay: rgba(9, 9, 11, 0.1);
-  --media-overlay-hover: rgba(9, 9, 11, 0.18);
-  --card-hover-ring: rgba(255, 255, 255, 0.16);
-  --action-primary-bg: #ffffff;
-  --action-primary-fg: #09090b;
-  --action-primary-hover: #e4e4e7;
+  --quiet-hover: rgba(0, 0, 0, 0.055);
+  --quiet-down: rgba(0, 0, 0, 0.085);
 
-  --card-radius: 20px;
-  --media-radius: 14px;
-  --pill-radius: 9999px;
-  
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.6);
-  --shadow-scroll-nav: 0 14px 36px -6px rgba(0, 0, 0, 0.6), 0 4px 14px -2px rgba(0, 0, 0, 0.38);
-  --shadow-card-rest: 0 2px 8px -2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
-  --shadow-card-hover: 0 24px 50px -12px rgba(0, 0, 0, 0.75), 0 12px 24px -8px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  /* Layout Metrics */
+  --side: 224px;
+  --pad: 20px;
+  --top-h: 60px;
+  --media-radius: 10px;
+  --control-radius: 9px;
 
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.45, 0, 0.2, 1);
 
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
-  --font-sans-zh: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  /* Typography */
+  --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-sans: "Inter", var(--font-system);
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  --font-spine: "Antonio", "Arial Narrow", Impact, sans-serif;
+
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  --bg-page: #fafafa;
-  --bg-page-rgb: 250, 250, 250;
-  --surface-primary: #ffffff;
-  --surface-secondary: #f4f4f5;
-  --surface-tertiary: #e4e4e7;
-  --surface-hover: #ebebee;
-  
-  --border-subtle: rgba(0, 0, 0, 0.06);
-  --border-medium: rgba(0, 0, 0, 0.11);
-  --border-hover: rgba(0, 0, 0, 0.2);
-  --border-focus: rgba(0, 0, 0, 0.4);
+:root[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --bg-rgb: 11, 11, 11;
+  --surface: #161616;
+  --surface-hover: #1e1e1e;
+  --mobile-stage: #141416;
+  --mobile-bezel: #242428;
+  --mobile-bezel-ring: rgba(255, 255, 255, 0.12);
+  --ink: #f2f2f2;
+  --ink-soft: rgba(255, 255, 255, 0.62);
+  --ink-faint: rgba(255, 255, 255, 0.44);
+  --line: rgba(255, 255, 255, 0.095);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --well: #171717;
+  --well-inset: inset 0 1px 2px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.045);
+  --seg-active-bg: #262628;
+  --seg-active-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --spine-stroke: rgba(255, 255, 255, 0.24);
+  --accent-heart: #f2555a;
+  --accent-star: #eab308;
 
-  --text-primary: #09090b;
-  --text-secondary: #52525b;
-  --text-muted: #62626b;
-  --text-inverse: #ffffff;
+  --key-bg: #232325;
+  --key-bg-hover: #2c2c2e;
+  --key-bg-down: #1e1e20;
+  --key-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0));
+  --key-rim: rgba(0, 0, 0, 0.65);
+  --key-lift: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 5px -2px rgba(0, 0, 0, 0.55);
+  --key-lift-hover: inset 0 1px 0 rgba(255, 255, 255, 0.11), inset 0 -1px 0 rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.45), 0 3px 7px -2px rgba(0, 0, 0, 0.6);
+  --key-down: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.05);
 
-  --accent-action: #09090b;
-  --accent-star: #ca8a04;
-  --accent-pill-bg: rgba(0, 0, 0, 0.04);
-  --accent-pill-border: rgba(0, 0, 0, 0.08);
-  --accent-pill-text: #27272a;
+  --ink-key-bg: #dededf;
+  --ink-key-bg-hover: #eaeaea;
+  --ink-key-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.3));
+  --ink-key-rim: rgba(0, 0, 0, 0.75);
+  --ink-key-text: #0b0b0b;
+  --ink-key-lift: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 2px -1px rgba(255, 255, 255, 0.75), 0 1px 2px rgba(0, 0, 0, 0.5), 0 3px 8px -2px rgba(0, 0, 0, 0.55);
+  --ink-key-lift-hover: inset 0 1px 0 #ffffff, inset 0 -2px 2px -1px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 10px -2px rgba(0, 0, 0, 0.6);
 
-  --media-stage: #f0f0f2;
-  --media-tint-strength: 14%;
-  --media-halo-opacity: 0.58;
-  --media-halo-brightness: 1.02;
-  --media-halo-saturation: 0.78;
-  --media-overlay: rgba(9, 9, 11, 0.035);
-  --media-overlay-hover: rgba(9, 9, 11, 0.11);
-  --card-hover-ring: rgba(0, 0, 0, 0.13);
-  --action-primary-bg: #09090b;
-  --action-primary-fg: #ffffff;
-  --action-primary-hover: #27272a;
+  --quiet-hover: rgba(255, 255, 255, 0.08);
+  --quiet-down: rgba(255, 255, 255, 0.12);
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.09);
-  --shadow-scroll-nav: 0 12px 32px -4px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
-  --shadow-card-rest: 0 2px 6px -1px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --shadow-card-hover: 0 22px 42px -10px rgba(0, 0, 0, 0.13), 0 8px 20px -6px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -119,29 +122,22 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg);
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
+  background-color: var(--bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   min-height: 100vh;
   line-height: 1.5;
-  transition: background-color 0.25s var(--ease-spring), color 0.25s var(--ease-spring);
-  overflow-x: hidden;
-  position: relative;
-}
-
-html[lang="zh-CN"] body {
-  /* Keep the English page's Latin face; CJK glyphs fall back to the Chinese stack. */
-  font-family: var(--font-sans);
-  line-height: 1.68;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--text-primary);
-  color: var(--bg-page);
+  background: var(--ink);
+  color: var(--bg);
 }
 
 a {
@@ -153,9 +149,27 @@ button {
   font-family: inherit;
   border: none;
   background: none;
+  color: inherit;
   cursor: pointer;
 }
 
 input {
   font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

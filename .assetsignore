@@ -22,3 +22,5 @@ README.en.md
 **/.DS_Store
 
 classic-literature-covers/.wrangler/
+plant-survivors-ui/qa/
+data/user-likes.json
