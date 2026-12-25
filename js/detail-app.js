@@ -832,14 +832,15 @@
     const title = escapeHtml(repoTitle || repoName);
     const external = 'target="_blank" rel="noopener noreferrer"';
     const screenshot = repo.cover || repo.screenshot || '';
-    const webp = /\.(png|jpe?g)$/i.test(screenshot) ? screenshot.replace(/\.(png|jpe?g)$/i, '.webp') : '';
+    const webp = repo.motionWebp || (/\.(png|jpe?g)$/i.test(screenshot) ? screenshot.replace(/\.(png|jpe?g)$/i, '.webp') : '');
     const poster = webp || screenshot;
+    const motionMedia = repo.motionWebp ? ' media="(prefers-reduced-motion: no-preference)"' : '';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const loading = index < 2 ? 'loading="eager"' : 'loading="lazy" decoding="async"';
     const mediaHtml = repo.video && imageTarget && !reducedMotion
       ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><video class="card-demo-image" autoplay loop muted playsinline preload="metadata" src="${escapeHtml(repo.video)}" ${poster ? `poster="${escapeHtml(poster)}"` : ''} width="400" height="250"></video></a>`
       : screenshot && imageTarget
-        ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><picture class="card-picture">${webp ? `<source srcset="${escapeHtml(webp)}" type="image/webp">` : ''}<img src="${escapeHtml(screenshot)}" alt="" class="card-demo-image" width="400" height="250" ${loading} ${index === 0 ? 'fetchpriority="high"' : ''}></picture></a>`
+        ? `<a href="${target}" ${external} class="card-image-link" aria-label="${action} · ${title}"><picture class="card-picture">${webp ? `<source${motionMedia} srcset="${escapeHtml(webp)}" type="image/webp">` : ''}<img src="${escapeHtml(screenshot)}" alt="" class="card-demo-image" width="400" height="250" ${loading} ${index === 0 ? 'fetchpriority="high"' : ''}></picture></a>`
         : `<div class="card-name-placeholder"><span class="placeholder-repo-name">${title}</span></div>`;
 
     card.innerHTML = `
@@ -884,7 +885,7 @@
         }, { once: true });
       } else if (media) {
         const updateImageEffect = () => {
-          const imageSource = media.currentSrc || media.src;
+          const imageSource = repo.motionWebp ? media.src : media.currentSrc || media.src;
           const cssSafeImageSource = imageSource.replaceAll('\\', '\\\\').replaceAll('"', '\\"');
           imageLink.style.setProperty('--card-image', `url("${cssSafeImageSource}")`);
           applyMediaPalette(imageLink, media);

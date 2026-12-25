@@ -1324,7 +1324,7 @@
           "pushed_at": "2026-12-25",
           "commit_time": "2026-12-25T11:25:00+08:00",
           "hidden": false,
-          "video": "screenshots/cut-terms.mp4"
+          "motionWebp": "screenshots/cut-terms.motion.webp"
         },
         {
           "name": "falling-text-physics",
@@ -3350,7 +3350,7 @@
           "commit_time": "2026-12-25T11:25:00+08:00",
           "hidden": false,
           "action": "web",
-          "video": "screenshots/game-terms.mp4"
+          "motionWebp": "screenshots/game-terms.motion.webp"
         },
         {
           "name": "hearthstone-match",
