@@ -341,7 +341,7 @@
     {
       "slug": "wattbar",
       "title": "WattBar · Mac 充电功率状态栏工具",
-      "commit": "07b5e4634a87dc20dd41867a021b0b420b626e6c",
+      "commit": "7a94dd192ab557670f85331e75306175c8eb3f1b",
       "artifact": "site/"
     },
     {
@@ -354,7 +354,7 @@
       "slug": "broclean",
       "repository": "broclean",
       "title": "BroClean · 后台浏览器清理工具",
-      "commit": "9d697a864f8912d0a8113fd0aea3ae691a268c94",
+      "commit": "29e674e0fb8b62205032944accca0eec447ee394",
       "artifact": "site/"
     }
   ]

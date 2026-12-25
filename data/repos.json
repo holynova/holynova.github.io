@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-25",
-  "totalRepos": 198,
+  "totalRepos": 199,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2447,15 +2447,35 @@
             "en": "WattBar"
           },
           "desc": {
-            "zh": "原生 macOS 菜单栏工具（Swift / IOKit）：定制应用图标、中英双语、原生 About 页面，监听线缆插入并在充电时实时显示功率与屏幕右侧轻提示",
-            "en": "Native macOS menu bar utility (Swift / IOKit) with custom app icon, bilingual UI, native About window, live charging wattage, and top-right PD-debounced HUD toasts"
+            "zh": "在 Mac 菜单栏查看实时充电功率，可切换整机输入、电池净充入和适配器协商上限。",
+            "en": "See live charging power in your Mac menu bar. Switch between system input, net battery charge and the negotiated adapter limit."
           },
           "url": "https://github.com/holynova/wattbar",
           "homepage": "https://tools.xiaosang.cc/wattbar/",
           "screenshot": "screenshots/wattbar.png",
-          "pushed_at": "2026-12-23",
-          "commit_time": "2026-12-23T13:28:26+08:00",
-          "hidden": false
+          "pushed_at": "2026-12-25",
+          "commit_time": "2026-12-25T16:04:37+08:00",
+          "hidden": false,
+          "action": "mac"
+        },
+        {
+          "name": "BroClean",
+          "lang": "Swift",
+          "title": {
+            "zh": "BroClean · 后台浏览器清理工具",
+            "en": "BroClean"
+          },
+          "desc": {
+            "zh": "从 Mac 菜单栏查看 AI 和自动化工具启动的浏览器，保护使用中的实例，确认后按组关闭。",
+            "en": "Inspect browsers started by AI and automation tools, protect active sessions and review groups before closing them from the Mac menu bar."
+          },
+          "url": "https://github.com/holynova/BroClean",
+          "homepage": "https://tools.xiaosang.cc/broclean/",
+          "screenshot": "screenshots/broclean.png",
+          "hidden": false,
+          "action": "mac",
+          "commit_time": "2026-12-25T16:04:37+08:00",
+          "pushed_at": "2026-12-25"
         },
         {
           "name": "weekly-tools-atlas",
@@ -2602,8 +2622,8 @@
           "url": "https://github.com/holynova/hotspot-ledger",
           "homepage": "https://xiaosang.cc/hotspot-ledger/",
           "screenshot": "screenshots/hotspot-ledger.png",
-          "pushed_at": "2026-11-16",
-          "commit_time": "2026-11-16T16:47:11+08:00",
+          "pushed_at": "2026-12-25",
+          "commit_time": "2026-12-25T16:04:37+08:00",
           "hidden": false,
           "action": "mac"
         },
