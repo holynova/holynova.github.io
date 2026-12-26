@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 204,
+  "totalRepos": 205,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -3084,6 +3084,27 @@
         "en": "Games"
       },
       "repos": [
+        {
+          "name": "bronze-autochess",
+          "title": {
+            "zh": "器灵争霸 · 青铜演武场",
+            "en": "Bronze Autochess"
+          },
+          "lang": "TypeScript",
+          "desc": {
+            "zh": "让鼎煮肉回血，用匜浇水灭火，再让盘接水护住全队。招募 18 件青铜器灵，拖拽布阵、合成升星，战后对照馆藏照片识器。",
+            "en": "Choose from 18 Chinese bronzes to build your squad. A cauldron cooks meat to heal allies, a ewer douses flames and a basin catches the water to shield your team. Compare each piece with museum photographs."
+          },
+          "url": "https://github.com/holynova/bronze-autochess",
+          "homepage": "https://bronze-autochess.xiaosang.cc/",
+          "screenshot": "screenshots/bronze-autochess.png",
+          "video": "screenshots/bronze-autochess.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T11:54:26+08:00",
+          "hidden": false,
+          "action": "game",
+          "viewport": "mobile"
+        },
         {
           "name": "bronze-match3",
           "title": {

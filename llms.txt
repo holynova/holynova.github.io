@@ -345,6 +345,8 @@
 
 ## 游戏交互
 
+- [器灵争霸 · 青铜演武场](https://bronze-autochess.xiaosang.cc/): 让鼎煮肉回血，用匜浇水灭火，再让盘接水护住全队。招募 18 件青铜器灵，拖拽布阵、合成升星，战后对照馆藏照片识器。
+  EN: Choose from 18 Chinese bronzes to build your squad. A cauldron cooks meat to heal allies, a ewer douses flames and a basin catches the water to shield your team. Compare each piece with museum photographs.
 - [路普循环 · 青铜三消](https://bronze-match3.xiaosang.cc/): 先消盘，再消匜，水流冲过整列。为编钟蓄力，敲响后让水浪与剑光交汇。图鉴里能查 11 件青铜器的读音和用途。
   EN: Match basins, then pouring vessels to clear a column. Ring the bell to combine waves and sword strikes. Explore the names and uses of 11 bronzes in Chinese.
 - [styx-fare](https://tools.xiaosang.cc/styx-fare/): 冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏
