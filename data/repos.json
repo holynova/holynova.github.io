@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 203,
+  "totalRepos": 204,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2283,6 +2283,24 @@
         "en": "Language"
       },
       "repos": [
+        {
+          "name": "how-to-reply",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "接话小抄",
+            "en": "Reply Deck"
+          },
+          "desc": {
+            "zh": "被同事打趣、被亲戚追问收入，怎么接话？从小红书点赞和收藏都过千的笔记里，挑出能解围或逗笑人的高赞回复。可按场景搜索、收藏和分享。",
+            "en": "A coworker needles you or a relative asks about your pay. Browse tactful and funny replies from popular Xiaohongshu posts, search by situation and share a card."
+          },
+          "url": "https://github.com/holynova/how-to-reply",
+          "homepage": "https://reply.xiaosang.cc/",
+          "screenshot": "screenshots/how-to-reply.png",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T11:57:19+08:00",
+          "hidden": false
+        },
         {
           "name": "office-english",
           "lang": "JavaScript",

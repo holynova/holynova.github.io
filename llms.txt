@@ -260,6 +260,8 @@
 
 ## 语言文化
 
+- [接话小抄](https://reply.xiaosang.cc/): 被同事打趣、被亲戚追问收入，怎么接话？从小红书点赞和收藏都过千的笔记里，挑出能解围或逗笑人的高赞回复。可按场景搜索、收藏和分享。
+  EN: A coworker needles you or a relative asks about your pay. Browse tactful and funny replies from popular Xiaohongshu posts, search by situation and share a card.
 - [外企英语](https://office-english.xiaosang.cc/): 开会没听清、暂时接不了急活、想请同事看 PR，英语怎么说？80 个场景各有三种回应，另附 52 条缩写和插图 PDF。
   EN: Ask a colleague to repeat a point, turn down a rush request or get a PR reviewed. Compare three replies in each of 80 scenarios, with 52 abbreviations and an illustrated PDF.
 - [苔卡](https://xiaosang.cc/software/flash-card/): 移动端优先的间隔重复记忆闪卡 PWA，支持牌组、离线学习与云同步
