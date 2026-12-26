@@ -7,8 +7,9 @@ folder=Path(__file__).resolve().parent
 root=folder.parents[1]
 catalog=json.loads((root/'data/repos.json').read_text())
 names=json.loads((folder/'ids.json').read_text())
+from tours import tours
 from products import products,store
-from presentation import new_covers, gallery, styles, short, mac
+from presentation import new_covers, styles, short, mac
 
 
 class Links(HTMLParser):
@@ -16,7 +17,7 @@ class Links(HTMLParser):
         super().__init__()
         self.destinations=[]
     def handle_starttag(self,tag,attrs):
-        if tag not in ('a','img','script','link'):return
+        if tag not in ('a','img','script','link','video'):return
         a=dict(attrs)
         url=a.get('href') or a.get('src')
         if not url:return
@@ -63,8 +64,14 @@ for i,*_ in products:
     if i in mac|{74}:
         for prefix in ('wall','small'):
             assert (root/f'software/media/{prefix}-{i}.webp').is_file()
-    if i in gallery:
-        assert source.count('data-view=')==source.count('class="zoom"')==len(gallery[i]), name
+    assert len(tours[i])==source.count('class="chapter"')==3, name
+    if i not in {74,93,122,123,124,133}:
+        assert source.count('data-view=')==3, name
+    if i not in {74,122,123,124,133,147,208}:
+        assert '<video muted loop playsinline' in source and '演示进度' in source, name
+        assert not re.search(r'<video[^>]+autoplay',source)
+        for poster in re.findall(r'poster="(/[^"]+)"',source):
+            assert (root/poster[1:]).is_file(),poster
     if i in (93,125,130,144,145,208):
         assert f'data-qr="/software/media/qr-{i}.png"' in source
         assert (root/f'software/media/qr-{i}.png').is_file()

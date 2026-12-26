@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>热点账本 · 看清每一份热点流量</title>
-  <meta name="description" content="极简原生 macOS 热点流量记录工具：按应用查看用量排行、实时速度曲线、超额提醒与可选自动断连。数据仅存本机。" />
+  <title>热点账本 · 看 Mac 连手机热点用了多少流量</title>
+  <meta name="description" content="在 Mac 菜单栏看这次用了多少流量。点开应用排行，就知道刚才那几百 MB 都用在哪儿了。" />
   <link rel="icon" type="image/png" href="./assets/icon-256.png" />
   <link rel="apple-touch-icon" href="./assets/icon-256.png" />
-  <meta property="og:title" content="热点账本 · 流量花在哪里，一眼看清" />
-  <meta property="og:description" content="macOS 本地热点流量记录工具：应用排行、速度曲线、用量提醒与重启续接，零上传。" />
+  <meta property="og:title" content="热点账本 · 看 Mac 连手机热点用了多少流量" />
+  <meta property="og:description" content="在 Mac 菜单栏看这次用了多少流量。点开应用排行，就知道刚才那几百 MB 都用在哪儿了。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xiaosang.cc/hotspot-ledger/" />
   <meta property="og:image" content="https://xiaosang.cc/screenshots/hotspot-ledger.png" />
@@ -185,8 +185,8 @@
     <section class="hero container">
       <div class="intro">
         <img class="hero-icon" src="./assets/icon-256.png" alt="热点账本图标" width="82" height="82" />
-        <h1 id="hero-title">流量花在哪里，<br />一眼看清。</h1>
-        <p class="hero-sub" data-i18n="heroSub">连上手机热点，菜单栏就能看到本次用量。点开查看哪些应用用得最多。</p>
+        <h1 id="hero-title">连手机热点时，<br />谁最费流量？</h1>
+        <p class="hero-sub" data-i18n="heroSub">在 Mac 菜单栏看这次用了多少流量。点开应用排行，就知道刚才那几百 MB 都用在哪儿了。</p>
         <div class="hero-cta-wrap">
           <a class="btn-download" href="https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip" data-umami-event="download-hero">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -222,8 +222,8 @@
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 2.2l6.2 11H1.8L8 2.2z"/><path d="M8 6.5v3"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor" stroke="none"/></svg>
             </div>
             <div>
-              <strong data-i18n="alertTitle">已达用量提醒 · 400 MB</strong>
-              <span data-i18n="alertBody">主要来源：node (wrangler deploy)</span>
+              <strong data-i18n="alertTitle">这次已用超过 400 MB</strong>
+              <span data-i18n="alertBody">用得最多的是 node（wrangler deploy）</span>
             </div>
           </div>
 
@@ -237,11 +237,11 @@
               <div class="stage-mini-stats">
                 <div>
                   <strong>5.91 MB/s</strong>
-                  <span data-i18n="statRate">当前速率</span>
+                  <span data-i18n="statRate">当前网速</span>
                 </div>
                 <div>
                   <strong>node</strong>
-                  <span data-i18n="statTop">当前排行第 1</span>
+                  <span data-i18n="statTop">用量最多的应用</span>
                 </div>
               </div>
             </div>
@@ -253,51 +253,51 @@
         </div>
         <div class="switcher-wrap">
           <div class="segmented" role="group" aria-label="Theme and preview modes">
-            <button type="button" aria-pressed="true" class="seg-btn active" data-mode="light" data-i18n="swLight">浅色主题</button>
-            <button type="button" aria-pressed="false" class="seg-btn" data-mode="dark" data-i18n="swDark">深色主题</button>
-            <button type="button" aria-pressed="false" class="seg-btn" data-mode="alert" data-i18n="swAlert">用量提醒</button>
+            <button type="button" aria-pressed="true" class="seg-btn active" data-mode="light" data-i18n="swLight">浅色</button>
+            <button type="button" aria-pressed="false" class="seg-btn" data-mode="dark" data-i18n="swDark">深色</button>
+            <button type="button" aria-pressed="false" class="seg-btn" data-mode="alert" data-i18n="swAlert">试试流量提醒</button>
           </div>
         </div>
       </div>
     </section>
 
     <div class="container strip">
-      <div><h3 data-i18n="feature0">应用排行</h3><p data-i18n="detail0">按用量或速率排序，找出正在消耗流量的应用。</p></div>
-      <div><h3 data-i18n="feature1">用量提醒</h3><p data-i18n="detail1">自定提醒阈值，也可以选择达到上限后断开 Wi-Fi。</p></div>
-      <div><h3 data-i18n="feature2">本机记录</h3><p data-i18n="detail2">按天回看热点用量，流量记录只保存在这台 Mac 上。</p></div>
+      <div><h3 data-i18n="feature0">按网速排一排</h3><p data-i18n="detail0">网盘还在同步文件？看看哪个应用排在最前面。</p></div>
+      <div><h3 data-i18n="feature1">自己设个提醒</h3><p data-i18n="detail1">比如用到 500 MB 就提醒你。默认不会断网。</p></div>
+      <div><h3 data-i18n="feature2">记录只存在这台 Mac 上</h3><p data-i18n="detail2">打开「历史」，就能查到昨天用了多少流量。</p></div>
     </div>
 
     <section class="bento-section container">
       <div class="bento">
         <div class="panel">
           <div>
-            <h3 data-i18n="b1Title">代理转发，单独标清。</h3>
-            <p class="panel-sub" data-i18n="b1Sub">不把转发流量混算成重复占比，来源更真实。</p>
+            <h3 data-i18n="b1Title">为什么代理也在榜上？</h3>
+            <p class="panel-sub" data-i18n="b1Sub">同一份数据经过代理时，应用和代理都可能记一笔。切换下面两个列表对照看，别把它们加起来。</p>
           </div>
           <div class="mini-seg" role="group">
-            <button type="button" class="active" data-view="proc" data-i18n="viewProc">应用活动</button>
-            <button type="button" data-view="exit" data-i18n="viewExit">Wi-Fi 出口</button>
+            <button type="button" class="active" data-view="proc" data-i18n="viewProc">按应用看</button>
+            <button type="button" data-view="exit" data-i18n="viewExit">Wi-Fi 用量</button>
           </div>
           <div class="proxy-rows" id="proxy-rows"></div>
         </div>
 
         <div class="panel">
           <div>
-            <h3 data-i18n="b2Title">重启后，接着记。</h3>
-            <p class="panel-sub" data-i18n="b2Sub">同名热点重连自动续接会话与历史。</p>
+            <h3 data-i18n="b2Title">重新打开，接着上次的用量算</h3>
+            <p class="panel-sub" data-i18n="b2Sub">如果还用同一张网卡连着同一个热点，记录就能接上。退出期间的流量不算在内。</p>
           </div>
           <div class="resume-flow">
             <div class="resume-step">
-              <span data-i18n="rs1">18:10 · 连接桑苹果</span>
+              <span data-i18n="rs1">18:10 · 连上热点</span>
               <strong>125.2 MB</strong>
             </div>
             <div class="resume-step">
-              <span data-i18n="rs2">18:18 · 退出应用</span>
-              <span data-i18n="rsPause">保存本地</span>
+              <span data-i18n="rs2">18:18 · 退出热点账本</span>
+              <span data-i18n="rsPause">已用 428.6 MB</span>
             </div>
             <div class="resume-step active">
               <span data-i18n="rs3">18:24 · 重新打开</span>
-              <strong data-i18n="rsResume">续接 428.6 MB</strong>
+              <strong data-i18n="rsResume">从 428.6 MB 继续</strong>
             </div>
           </div>
         </div>
@@ -308,19 +308,19 @@
       <div class="specs-row">
         <div class="spec">
           <div class="spec-num">v0.4.0</div>
-          <div class="spec-lbl" data-i18n="sp1">纯 Swift 原生</div>
+          <div class="spec-lbl" data-i18n="sp1">当前版本</div>
         </div>
         <div class="spec">
-          <div class="spec-num" data-i18n="sp2Num">100% 本地</div>
-          <div class="spec-lbl" data-i18n="sp2">零上传 · 不采内容</div>
+          <div class="spec-num" data-i18n="sp2Num">仅限本机</div>
+          <div class="spec-lbl" data-i18n="sp2">用量记录不会上传</div>
         </div>
         <div class="spec">
           <div class="spec-num">macOS 14+</div>
           <div class="spec-lbl">Apple Silicon</div>
         </div>
         <div class="spec">
-          <div class="spec-num" data-i18n="sp4Num">中 / EN</div>
-          <div class="spec-lbl" data-i18n="sp4">双语 · 浅深主题</div>
+          <div class="spec-num" data-i18n="sp4Num">中文 / 英文</div>
+          <div class="spec-lbl" data-i18n="sp4">支持的语言</div>
         </div>
       </div>
     </section>
@@ -328,8 +328,8 @@
     <section class="container">
       <div class="finale">
         <img class="finale-icon" src="./assets/icon-256.png" alt="热点账本" width="72" height="72" />
-        <h2 data-i18n="finaleTitle">连上热点就能记。</h2>
-        <p class="finale-sub" data-i18n="finaleSub">开源免费 · 仅存本机 · 菜单栏常驻</p>
+        <h2 data-i18n="finaleTitle">下次连热点，先设个提醒</h2>
+        <p class="finale-sub" data-i18n="finaleSub">热点账本免费开源。你也可以设一个上限，用到上限就自动断开 Mac 的 Wi-Fi。</p>
         <div class="finale-cta-stack">
           <a class="btn-download-light" href="https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip" data-umami-event="download-finale">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -346,14 +346,14 @@
         </div>
 
         <details class="install-details">
-          <summary><span class="chev">▸</span> <span data-i18n="installToggle">安装说明、口径与源码构建</span></summary>
+          <summary><span class="chev">▸</span> <span data-i18n="installToggle">安装说明与流量统计方法</span></summary>
           <div class="install-box">
-            <p data-i18n="installTip"><strong>首次打开：</strong>解压后拖入「应用程序」。本版为本地 ad-hoc 签名、未公证；核对 Release SHA-256 后，可在系统设置「隐私与安全性」中选择「仍要打开」。Intel Mac 暂不提供预编译包。</p>
+            <p data-i18n="installTip">解压后，把热点账本拖进「应用程序」。安装包仅适用于 Apple 芯片的 Mac。这个版本还没通过 Apple 公证，首次打开前请核对下载页的 SHA-256 校验值。也可以用下面的命令自己编译。</p>
             <div class="code-row">
               <pre><code>git clone https://github.com/holynova/hotspot-ledger.git && cd hotspot-ledger && bash scripts/build.sh</code></pre>
               <button type="button" class="copy-btn" data-copy="git clone https://github.com/holynova/hotspot-ledger.git && cd hotspot-ledger && bash scripts/build.sh" data-i18n="copy">复制</button>
             </div>
-            <p data-i18n="accuracyNote"><strong>统计与隐私：</strong>总量来自网卡计数，包含局域网与协议开销；进程约每 2 秒采样，用于定位来源而非运营商账单。记录保存在本机 <code>ledger.json</code>（权限 0600），不上传网络内容。关闭 Wi-Fi 会影响所有无线应用，自动断连默认关闭。</p>
+            <p data-i18n="accuracyNote">总量包含局域网流量和网络传输开销，可能与运营商账单不同。每个应用的用量约每 2 秒估算一次。自动断网默认关闭，开启后会断开整台 Mac 的 Wi-Fi。</p>
           </div>
         </details>
       </div>
@@ -361,7 +361,7 @@
   </main>
 
   <footer class="container footer">
-    <span data-i18n="footerMeta">热点账本 v0.4.0 · 示例数据预览</span>
+    <span data-i18n="footerMeta">热点账本 v0.4.0 · 页面使用示例数据</span>
     <div class="footer-links">
       <a href="https://github.com/holynova/hotspot-ledger" target="_blank" rel="noopener">GitHub</a>
       <a href="https://github.com/holynova/hotspot-ledger/issues" target="_blank" rel="noopener" data-i18n="issues">反馈</a>
@@ -372,29 +372,29 @@
   <script>
     const COPY = {
       zh: {
-        title: '热点账本 · 看清每一份热点流量',
+        title: "热点账本 · 看 Mac 连手机热点用了多少流量",
         brandName: '热点账本',
         langBtn: 'EN',
         navDownload: '下载',
-        heroTitle: '流量花在哪里，<br />一眼看清。',
-        heroSub: "连上手机热点，菜单栏就能看到本次用量。点开查看哪些应用用得最多。",
-        feature0: "应用排行",
-        detail0: "按用量或速率排序，找出正在消耗流量的应用。",
-        feature1: "用量提醒",
-        detail1: "自定提醒阈值，也可以选择达到上限后断开 Wi-Fi。",
-        feature2: "本机记录",
-        detail2: "按天回看热点用量，流量记录只保存在这台 Mac 上。",
+        heroTitle: "连手机热点时，<br />谁最费流量？",
+        heroSub: "在 Mac 菜单栏看这次用了多少流量。点开应用排行，就知道刚才那几百 MB 都用在哪儿了。",
+        feature0: "按网速排一排",
+        detail0: "网盘还在同步文件？看看哪个应用排在最前面。",
+        feature1: "自己设个提醒",
+        detail1: "比如用到 500 MB 就提醒你。默认不会断网。",
+        feature2: "记录只存在这台 Mac 上",
+        detail2: "打开「历史」，就能查到昨天用了多少流量。",
         menuFile: '文件',
         menuEdit: '编辑',
         clock: '周三 18:24',
         statusTxt: '桑苹果 · 记录中',
-        statRate: '当前速率',
-        statTop: '当前排行第 1',
-        alertTitle: '已达用量提醒 · 400 MB',
-        alertBody: '主要来源：node (wrangler deploy)',
-        swLight: '浅色主题',
-        swDark: '深色主题',
-        swAlert: '用量提醒',
+        statRate: "当前网速",
+        statTop: "用量最多的应用",
+        alertTitle: "这次已用超过 400 MB",
+        alertBody: "用得最多的是 node（wrangler deploy）",
+        swLight: "浅色",
+        swDark: "深色",
+        swAlert: "试试流量提醒",
         featTitle: '连上热点，自动算清。',
         f1Title: '应用排行',
         f1Sub: '识别真实图标与任务',
@@ -404,32 +404,32 @@
         th2: '可选自动关闭 Wi-Fi',
         f3Title: '提醒与断连',
         f3Sub: '默认仅提醒不强断',
-        b1Title: '代理转发，单独标清。',
-        b1Sub: '不把转发流量混算成重复占比，来源更真实。',
-        viewProc: '应用活动',
-        viewExit: 'Wi-Fi 出口',
-        b2Title: '重启后，接着记。',
-        b2Sub: '同名热点重连自动续接会话与历史。',
-        rs1: '18:10 · 连接桑苹果',
-        rs2: '18:18 · 退出应用',
-        rsPause: '保存本地',
-        rs3: '18:24 · 重新打开',
-        rsResume: '续接 428.6 MB',
-        sp1: '纯 Swift 原生',
-        sp2Num: '100% 本地',
-        sp2: '零上传 · 不采内容',
-        sp4Num: '中 / EN',
-        sp4: '双语 · 浅深主题',
-        finaleTitle: '连上热点就能记。',
-        finaleSub: '开源免费 · 仅存本机 · 菜单栏常驻',
+        b1Title: "为什么代理也在榜上？",
+        b1Sub: "同一份数据经过代理时，应用和代理都可能记一笔。切换下面两个列表对照看，别把它们加起来。",
+        viewProc: "按应用看",
+        viewExit: "Wi-Fi 用量",
+        b2Title: "重新打开，接着上次的用量算",
+        b2Sub: "如果还用同一张网卡连着同一个热点，记录就能接上。退出期间的流量不算在内。",
+        rs1: "18:10 · 连上热点",
+        rs2: "18:18 · 退出热点账本",
+        rsPause: "已用 428.6 MB",
+        rs3: "18:24 · 重新打开",
+        rsResume: "从 428.6 MB 继续",
+        sp1: "当前版本",
+        sp2Num: "仅限本机",
+        sp2: "用量记录不会上传",
+        sp4Num: "中文 / 英文",
+        sp4: "支持的语言",
+        finaleTitle: "下次连热点，先设个提醒",
+        finaleSub: "热点账本免费开源。你也可以设一个上限，用到上限就自动断开 Mac 的 Wi-Fi。",
         finaleBtn: '下载热点账本 v0.4.0',
         linkSource: '查看源码',
-        installTip: "首次打开：解压后拖入「应用程序」。本版为本地 ad-hoc 签名、未公证；核对 Release SHA-256 后，可在系统设置「隐私与安全性」中选择「仍要打开」。Intel Mac 暂不提供预编译包。",
-        accuracyNote: "统计与隐私：总量来自网卡计数，包含局域网与协议开销；进程约每 2 秒采样，用于定位来源而非运营商账单。记录保存在本机 ledger.json（权限 0600），不上传网络内容。关闭 Wi-Fi 会影响所有无线应用，自动断连默认关闭。",
-        installToggle: '安装说明、口径与源码构建',
+        installTip: "解压后，把热点账本拖进「应用程序」。安装包仅适用于 Apple 芯片的 Mac。这个版本还没通过 Apple 公证，首次打开前请核对下载页的 SHA-256 校验值。也可以用下面的命令自己编译。",
+        accuracyNote: "总量包含局域网流量和网络传输开销，可能与运营商账单不同。每个应用的用量约每 2 秒估算一次。自动断网默认关闭，开启后会断开整台 Mac 的 Wi-Fi。",
+        installToggle: "安装说明与流量统计方法",
         copy: '复制',
         copied: '已复制',
-        footerMeta: '热点账本 v0.4.0 · 示例数据预览',
+        footerMeta: "热点账本 v0.4.0 · 页面使用示例数据",
         issues: '反馈',
         portfolio: '作品集',
         proxyData: {
@@ -446,24 +446,24 @@
         }
       },
       en: {
-        title: 'Hotspot Ledger · Track Every Megabyte on macOS',
+        title: "Hotspot Ledger · Track your Mac’s hotspot data usage",
         brandName: 'Hotspot Ledger',
         langBtn: '中文',
         navDownload: 'Download',
-        heroTitle: 'Every megabyte,<br />accounted for.',
-        heroSub: "See session usage in your Mac menu bar and find out which apps use the most data.",
-        feature0: "Per-app usage",
-        detail0: "Sort apps by data used or current speed to spot heavy traffic.",
-        feature1: "Usage alerts",
-        detail1: "Set your own threshold and optionally disconnect Wi-Fi at the limit.",
-        feature2: "Local history",
-        detail2: "Review daily totals. Your usage history stays on your Mac.",
+        heroTitle: "Where did your<br />hotspot data go?",
+        heroSub: "Check data use in the menu bar. Click to see which apps used the most.",
+        feature0: "Spot a big download",
+        detail0: "Sort by speed to see which app is using data right now.",
+        feature1: "Set a data alert",
+        detail1: "Choose when to get a warning. Disconnecting Wi-Fi is optional.",
+        feature2: "Look back by day",
+        detail2: "Check yesterday’s totals and see which apps used the most data.",
         menuFile: 'File',
         menuEdit: 'Edit',
         clock: 'Wed 18:24',
         statusTxt: 'iPhone Hotspot · Recording',
         statRate: 'Live speed',
-        statTop: 'Top consumer',
+        statTop: "Most data used",
         alertTitle: 'Usage alert · 400 MB reached',
         alertBody: 'Top source: node (wrangler deploy)',
         swLight: 'Light',
@@ -478,29 +478,29 @@
         th2: 'Optional auto Wi-Fi off',
         f3Title: 'Alert & disconnect',
         f3Sub: 'Warns first by default',
-        b1Title: 'Proxy traffic, clearly separated.',
-        b1Sub: 'Forwarded bytes never get double-counted into misleading percentages.',
-        viewProc: 'App activity',
-        viewExit: 'Wi-Fi exit',
-        b2Title: 'Resume across restarts.',
-        b2Sub: 'Reconnect to the same hotspot and pick up where you left off.',
+        b1Title: "Why does the proxy show up too?",
+        b1Sub: "The same data can appear under both an app and its proxy. Switch views to see what actually went over Wi-Fi.",
+        viewProc: "By app",
+        viewExit: "Over Wi-Fi",
+        b2Title: "Quit and pick up where you left off",
+        b2Sub: "Reopen on the same hotspot and Wi-Fi interface to resume. Usage while the app was closed is left out.",
         rs1: '18:10 · Connected',
         rs2: '18:18 · Quit app',
-        rsPause: 'Saved locally',
+        rsPause: "428.6 MB saved",
         rs3: '18:24 · Reopened',
-        rsResume: 'Resumed 428.6 MB',
-        sp1: 'Pure Swift app',
-        sp2Num: '100% Local',
-        sp2: 'No uploads · No payload',
+        rsResume: "428.6 MB",
+        sp1: "Current version",
+        sp2Num: "On your Mac",
+        sp2: "Where your history stays",
         sp4Num: 'EN / 中',
-        sp4: 'Bilingual · Light & Dark',
-        finaleTitle: 'Ready on your next hotspot.',
-        finaleSub: 'Open source · Local-only · Menu bar ready',
+        sp4: "Languages",
+        finaleTitle: "Before you connect again",
+        finaleSub: "Download Hotspot Ledger for free and set your first alert.",
         finaleBtn: 'Download v0.4.0',
         linkSource: 'View Source',
         installTip: "Unzip and drag the app to Applications. This ad hoc signed build is not notarized. Check the SHA-256 digest in the GitHub release. The prebuilt app requires Apple Silicon.",
-        accuracyNote: "Interface totals include local traffic and protocol overhead. Per-app activity is sampled roughly every two seconds. Records stay on your Mac. Automatic disconnection is off by default and affects all Wi-Fi apps when enabled.",
-        installToggle: 'Install note, accuracy & source build',
+        accuracyNote: "Wi-Fi totals include local traffic and network overhead, so they may differ from your carrier’s bill. App usage is estimated every two seconds. Automatic disconnection is off by default and would affect all apps using Wi-Fi.",
+        installToggle: "Installation and how usage is measured",
         copy: 'Copy',
         copied: 'Copied',
         footerMeta: 'Hotspot Ledger v0.4.0 · Sample preview data',

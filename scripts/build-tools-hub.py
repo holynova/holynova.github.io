@@ -2,6 +2,7 @@
 """Stage one Cloudflare Pages deployment from pinned standalone repositories."""
 
 import argparse
+from software.backlink import stage_tools
 import concurrent.futures
 import fcntl
 import html
@@ -83,6 +84,7 @@ def stage_project(project, work, output, origin):
         updated = self_link.sub(f"{hub_host}/{slug}", source.decode("utf-8")).encode("utf-8")
         if updated != source:
             document.write_bytes(updated)
+    stage_tools(site, slug)
 
 
 def write_index(output, projects):

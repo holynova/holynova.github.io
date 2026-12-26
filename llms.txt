@@ -25,8 +25,8 @@
 
 ## 纯内容网站
 
-- [刘瑜文集](https://liuyu.xiaosang.cc/): 收录刘瑜的 59 篇作品，52 篇可直接阅读。可按年份或分类查找，一键切换滚动阅读与电子书翻页。
-  EN: Browse 59 works by Liu Yu by year or category, including 52 full texts. Switch between scrolling and turning pages with a single tap.
+- [刘瑜文集](https://liuyu.xiaosang.cc/): 收录刘瑜的 111 条作品与资料，其中 52 篇可直接阅读全文。按年份或分类查找，支持滚动阅读和电子书翻页。
+  EN: Explore 111 entries, including 52 full texts, reading guides and courses. Browse by year or category and switch between scrolling and page turns.
 - [essay-cliches-2006](https://tools.xiaosang.cc/essay-cliches-2006/): 中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘
   EN: Satirical empirical field guide to 48 overused 2006 Chinese student essay clichés, backed by 2,317 real essays, hand-drawn Xiaohei illustrations, and charts
 - [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，五辑 210 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。
@@ -37,8 +37,6 @@
   EN: An interactive visual monograph exploring Dong Qichang (1555–1636) through data charts, 17 museum plates, Southern–Northern Schools theory, and a full-bleed handscroll viewer.
 - [八大山人艺术全览图志](https://tools.xiaosang.cc/bada-shanren-art/): 以交互图表与 17 幅博物馆馆藏原作全景梳理朱耷（1626–1705）生平年表、白眼美学、留白构图、花鸟山水与传世《鱼鸭图卷》。
   EN: An interactive visual monograph charting Bada Shanren (1626–1705) with museum plates, biography timeline, compositional void analysis, seal taxonomy, and a handscroll viewer.
-- [Poteto 实践手册](https://tools.xiaosang.cc/poteto-handbook/): 精选 @poteto（Lauren Tan）26 条 AI 工程实战与 33 段可一键复制英文原版 Prompt，含双语对照、场景检索与结果分享卡。
-  EN: A mobile-first bilingual field manual curating 26 engineering practices and 33 copy-ready prompts from @poteto (Lauren Tan), with scenario search and share cards.
 - [色彩整理图集](https://color-arrangement-gallery.xiaosang.cc/): 把散乱的日常物件按色相排列，做成十幅视觉练习。
   EN: Ten visual studies arranging everyday objects from scattered to orderly by color.
 - [错置之境](https://displaced-scenes-gallery.xiaosang.cc/): 把错位物件嵌入细节饱满的日常与自然场景，收录 210 幅竖屏超现实图像，含 10 幅寺院意象。
@@ -53,8 +51,6 @@
   EN: Forty literary covers using limited-color printing and integrated image-and-type compositions.
 - [四大名著叙事插画](https://four-classics-illustrations.xiaosang.cc/): 四大名著经典场景的暗调厚涂叙事插画。
   EN: Ten dark-toned, richly painted narrative illustrations based on the Four Great Classical Novels.
-- [classic-literature-covers](https://classic-literature-covers.xiaosang.cc/): 二十部经典文学原创装帧封面，支持分类浏览与大图预览
-  EN: Twenty original book jackets for classics, with category filters and full-size previews
 - [AI 编程三重视角 · Zara / poteto / Pocock](https://ai-coding-thinkers.xiaosang.cc/): 收录 Zara Zhang、poteto（Lauren Tan）与 Matt Pocock 的一手 AI 编程观点与 16 支核验 YouTube 视频，每人一套 30 分钟差异化 PC 专题原型：16:9 审美翻页画册、Prompt 对照实验台与 6 阶段工程流水线。
   EN: A source-bound PC showcase of Zara Zhang, poteto (Lauren Tan), and Matt Pocock backed by primary repos and 16 verified YouTube talks, with three 30-minute interactive formats: an editorial slide deck, a Prompt Diff workbench, and an engineering pipeline blueprint.
 - [育儿读本](https://parenting-reader.xiaosang.cc/): 《育儿读本》从自己倒水、收拾积木等家庭场景讲解蒙台梭利教育与正面管教。两篇各约一小时，含分龄案例与十幅手绘插图。
@@ -168,8 +164,8 @@
   EN: Three Blender films inspired by M. C. Escher. See how the stairs, shifting gravity and a mirrored sphere work in clay, wireframe and exploded views.
 - [光影集](https://xiaosang.cc/video-gallery/): 六部用 Remotion 和 Motion Canvas 制作的短片，涵盖国庆巡礼、科技讲解和游戏故事。
   EN: Six films on national holidays, technology and game lore, made with Remotion and Motion Canvas.
-- [银龙水境](https://tools.xiaosang.cc/arowana-aquarium/): 一大一小两条银龙在沉木和水草间巡游。听回水和气泡声，切到月光下，看豹纹翼甲鲶沿砂床觅食。
-  EN: Watch two silver arowanas glide between driftwood and aquatic plants. Turn on water sounds and switch to moonlight to follow a sailfin pleco along the sand.
+- [银龙水境](https://tools.xiaosang.cc/arowana-aquarium/): 在三维鱼缸里观察银龙鱼和新加入的四种鱼，切换鱼群，调整光线与水下视角。
+  EN: Watch a silver arowana and four additional fish species in a 3D tank. Switch schools, lighting and underwater views.
 - [Frosted Noël · 毛玻璃圣诞贺卡](https://tools.xiaosang.cc/frosted-christmas/): 拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。
   EN: Rotate 11 frosted glass scenes, tune the glow, try four stars on Velvet Pine and save a high-resolution card with or without a QR code.
 - [切点 · 视频术语图鉴](https://cut-terms.xiaosang.cc/): 查 112 个视频术语，跟着七组练习解决镜头接不上的问题。把镜头排成短片，复制分镜提示词。
@@ -301,8 +297,6 @@
   EN: Infer and generate TypeScript interface definitions from JSON data
 - [多屏视口同步](https://xiaosang.cc/software/multi-screen-view/): 在多个模拟 iPhone 尺寸的 Chrome 窗口间同步多端交互操作
   EN: Synchronize responsive interactions across multiple iPhone-sized Chrome windows
-- [chrome-session-tui](https://xiaosang.cc/chrome-session-tui/): macOS 终端下检查与关闭 Chrome 自动化会话的 TUI 工具
-  EN: macOS terminal TUI for inspecting and closing Chrome automation sessions
 - [照片足迹](https://xiaosang.cc/software/photo-atlas/): 扫描本地照片生成城市足迹和旅行年鉴。用行政区轮廓查看到访、重逢和生活城市。
   EN: Scan photos locally to map visits, reunions, and home bases in a travel yearbook with administrative boundaries.
 
@@ -344,17 +338,17 @@
   EN: Automated tool to find Quark cloud drive links for Douban wishlist movies
 - [life_bar_chart](https://xiaosang.cc/life-bar-chart/): 基于 React 与 Canvas 的人生甘特图时间线可视化
   EN: Life timeline visualization as Gantt charts, built with React and Canvas
-- [pre_tax_salary_calculator](https://xiaosang.cc/pre-tax-salary-calculator/): 根据税后到手收入反向倒推税前薪资与五险一金明细
-  EN: Calculate pre-tax salary from post-tax income for the Chinese tax system
 - [offer_calculator](https://xiaosang.cc/offer-calculator/): 多份 Job Offer 薪酬福利综合对比与决策评估工具
   EN: Compare and evaluate multiple job offers side by side
+- [工资计算器 · 税后工资倒推](https://tools.xiaosang.cc/salary-calculator/): 输入目标到手月薪，估算税前工资，查看个人五险一金、月均个税和工资曲线。
+  EN: Estimate gross monthly pay from a take-home target and explore social insurance, housing fund, income tax and the salary curve.
 
 ## 游戏交互
 
-- [器灵争霸 · 青铜演武场](https://bronze-autochess.xiaosang.cc/): 让鼎煮肉回血，用匜浇水灭火，再让盘接水护住全队。招募 18 件青铜器灵，拖拽布阵、合成升星，战后对照馆藏照片识器。
-  EN: Choose from 18 Chinese bronzes to build your squad. A cauldron cooks meat to heal allies, a ewer douses flames and a basin catches the water to shield your team. Compare each piece with museum photographs.
-- [路普循环 · 青铜三消](https://bronze-match3.xiaosang.cc/): 先消盘，再消匜，水流冲过整列。为编钟蓄力，敲响后让水浪与剑光交汇。图鉴里能查 11 件青铜器的读音和用途。
-  EN: Match basins, then pouring vessels to clear a column. Ring the bell to combine waves and sword strikes. Explore the names and uses of 11 bronzes in Chinese.
+- [器灵争霸 · 青铜演武场](https://bronze-autochess.xiaosang.cc/): 从 15 种入门青铜器开始招募、合成和布阵，搭配羁绊迎战，打开图鉴查看器物原型。
+  EN: Recruit, combine and position 15 introductory bronze artifacts. Build synergies and explore their real-world counterparts in the collection.
+- [青铜三消](https://bronze-match3.xiaosang.cc/): 在十二个展厅里配对 60 件青铜器。按六色底板找出相同器物，听器名读音，收集展品图鉴。
+  EN: Match 60 bronzes across 12 galleries using six colored tiles, hear each name and collect the exhibits.
 - [styx-fare](https://tools.xiaosang.cc/styx-fare/): 冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏
   EN: Styx Fare: a mobile survival game with six weapons, divine builds, six bounties, a scrolling world and a 268-entry codex
 - [魔兽幸存者](https://xiaosang.cc/warcraft-iii-survivors/): 从十二位经典英雄中选一位，在三场高难战役中迎击敌潮、进化专属技能并击败首领。
@@ -367,10 +361,8 @@
   EN: Visit Dave’s camp for the guide, upgrades, plant unlocks and tutorial. Choose your hero and fight endless waves across three maps.
 - [传奇世界幸存者 · 移动版](https://xiaosang.cc/woool-survivor-mobile/next/): 单指走位，用战士、法师或道士挑战八章首领。1.1 版有两场独立试招，经典版也可继续。
   EN: Dodge with one finger through eight boss chapters. Version 1.1 adds two boss trials and keeps classic saves separate.
-- [woool-survivor-game](https://xiaosang.cc/woool-survivor-game/): 传奇世界幸存者：战法道三职业、原版技能与怪物素材、六大城市要塞地图与四档锯齿难度曲线。
-  EN: Legend of World (Woool) survivor roguelite with Warrior/Mage/Taoist builds, authentic sprites, six isometric city maps and four sawtooth difficulty curves.
-- [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 玛法幸存者 v1.2.5，战法道三职业、十张地图。十分钟一局，可手动换装、进化技能，道士最多带八只骷髅和四只神兽。
-  EN: Mafa Survivor v1.2.5 features ten-minute runs across ten maps. Swap gear, evolve skills and choose from three classes. Taoists can summon up to eight skeletons and four divine beasts.
+- [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 在十分钟的战斗里学习招式，搭配护符解锁进化。可对照强化前后的效果、追踪材料并在演武场试招。
+  EN: Survive a ten-minute battle, pair skills with charms and unlock evolutions. Compare attacks, track upgrades and try them in the training arena.
 - [24点纸牌求解器](https://tools.xiaosang.cc/24-solver/): 单文件网页版 24 点纸牌求解器：自定义选牌或随机发牌，穷举算式与结合律去重，配流光牌面与音效
   EN: Single-file 24-point poker solver: custom or random deal with algebraic deduplication and card animations
 - [fallwell](https://fallwell.xiaosang.cc/): 向井底不断下落，靠射击减速、踩怪连击与落地补弹构筑自己的动作肉鸽。
@@ -385,8 +377,6 @@
   EN: Neon Survivors — a Three.js 3D survivor roguelite with procedural models and synthesized audio
 - [web-survivor-game-agy](https://xiaosang.cc/demos/web-survivor-game-agy/): 山海夜市：中式妖怪夜市题材的幸存者游戏，用厨具与口味组合战斗构筑
   EN: Shanhai Night Market — a Chinese-fantasy survivor game with kitchen-tool and flavor-based combat builds
-- [24points](https://24points.xiaosang.cc/): 24 点数学速算求解器，支持 1820 种四牌组合穷举
-  EN: Solutions for the 24 Game with all 1,820 four-card combinations
 - [keyboard_sentence](https://xiaosang.cc/keyboard-sentence/): iOS 键盘响应式模拟器：支持打字动效与视频导出
   EN: iOS keyboard adaptive layout simulator with typing animation and video export
 - [tank-tactics-game](https://tank-tactics-game.xiaosang.cc/): 像素美术陆海战术对战：双阵营、履带与炮火动画，支持双人和人机

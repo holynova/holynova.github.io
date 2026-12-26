@@ -2,8 +2,9 @@
 import json, re
 from pathlib import Path
 from html import escape
-from presentation import (styles, gallery, short, requirements, auxiliary, mac, phones,
-                          commands, featured, breaks, new_covers)
+from presentation import (styles, short, requirements, auxiliary, mac, phones,
+                          commands, featured, new_covers)
+from tours import tours
 from products import products, groups, store, examples
 
 folder=Path(__file__).resolve().parent
@@ -82,23 +83,20 @@ def page(title,description,url,body,image):
 <link rel="canonical" href="https://xiaosang.cc{url}"><meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(description)}"><meta property="og:image" content="https://xiaosang.cc{image}">
 <link rel="icon" href="/favicon.png"><link rel="preload" href="/software/media/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/software/shelf.css?v=3"><script defer src="/software/shelf.js?v=3"></script>
-<noscript><style>.switch,.copy,.controls,.qr,.motion,#catalog nav,.search,.compare input,.hint{{display:none!important}}</style></noscript>
+<link rel="stylesheet" href="/software/shelf.css?v=4"><script defer src="/software/shelf.js?v=4"></script>
+<noscript><style>.switch,.copy,.controls,.qr,.motion,.playbar,.modes,#catalog nav,.search,.compare input,.hint{{display:none!important}}</style></noscript>
 </head><body>{body}
 <footer class="wrap"><a class="brand" href="/"><img src="/head.png" alt="" width="26" height="26">小桑作品集 {svg('out')}</a>
 <a href="https://github.com/holynova">GitHub {svg('out')}</a></footer></body></html>
 '''
 
-def header(i=None):
-    if i:
-        home=f'<a class="brand" href="#top">{mark(i)}{apps[i][2]}</a>'
-        links='<a class="guide" href="#setup">安装与使用</a><a href="/software/">软件目录</a><a href="/">小桑作品集 '+svg('out')+'</a>'
-    else:
-        home='<a class="brand" href="/"><img src="/head.png" alt="" width="32" height="32">小桑作品集</a>'
-        links='<a href="#catalog">全部软件</a><a href="/">返回作品集 '+svg('out')+'</a>'
+def header():
+    home='<a class="brand" href="/"><img src="/head.png" alt="" width="32" height="32">小桑作品集</a>'
+    links='<a href="#catalog">全部软件</a><a href="/">返回作品集 '+svg('out')+'</a>'
     return f'<header id="top" class="wrap">{home}<nav>{links}</nav></header>'
 
 def action(i):
+    if i==133:return '查看已知问题','#setup','right'
     if i in store:return '前往 Chrome 商店','https://chromewebstore.google.com/detail/'+store[i],'out'
     if i in web:return web[i],repos[ids[i]]['homepage'],'out'
     if i not in packages:return '查看运行步骤','#setup','terminal'
@@ -116,6 +114,7 @@ def actions(i):
     repo=repos[ids[i]]
     extra=('#setup','安装指南' if i not in web else '使用指南')
     if i in auxiliary:extra=(repo['homepage'],auxiliary[i])
+    if i==133:extra=(packages[i]['release'],'版本说明')
     if i==93:extra=('/notes/gravity-watch/','开发记录')
     if i==166:extra=(packages[i]['files'][1]['url'],'离线版 · '+size(packages[i]['files'][1]).split(' · ')[-1])
     if i==144:extra=('#desktop','电脑端使用')
@@ -146,30 +145,11 @@ def compare(interactive=True):
 
 def layout(i):
     if i in mac:return 'mac'
-    if i in phones:return 'phone'
-    if i in examples:return 'cli'
-    if i in (2,6):return 'panel'
+    if i in phones-{144}:return 'phone'
+    if i in cli:return 'cli'
+    if i in (2,5,6):return 'panel'
     if i in (141,130):return 'book'
     return 'wide'
-
-def artwork(i):
-    title=apps[i][2]
-    if i in examples:return terminal(examples[i],'终端示例')
-    if i==74:return compare()+'<p class="hint">拖动分隔线，比较标题位置和图片色彩</p>'
-    if i==93:
-        return f'''<div class="device"><video loop muted playsinline poster="{media(i)}" aria-label="重力表盘操作演示" src="/screenshots/gravity-watch-face.mp4"></video>
-<button class="motion" aria-label="播放演示">{svg('play')}</button></div>'''
-    labels=gallery.get(i,[title])
-    buttons=''
-    if len(labels)>1:
-        buttons='<div class="switch" aria-label="切换界面">'+''.join(f'<button aria-pressed="{str(not n).lower()}" data-view="{n}">{label}</button>' for n,label in enumerate(labels))+'</div>'
-    frames=''
-    for n,label in enumerate(labels):
-        src=media(i,('screen' if n else 'panel') if i==142 else f'view{n+1}' if n else 'screen')
-        alt=f'{title} · {label}' if len(labels)>1 else title+' 界面'
-        frames+=f'''<a class="zoom" href="{src}" aria-label="放大查看{alt}" {'hidden' if n else ''}>
-<img src="{src}" alt="{alt}" {'loading="lazy"' if n else 'fetchpriority="high"'}><span>{svg("zoom")}</span></a>'''
-    return f'<div class="frames">{frames}</div>{buttons}'
 
 def guide(i):
     _,g,title,platform,lead,one,two,setup=apps[i]
@@ -187,21 +167,26 @@ def guide(i):
         note=f'需要 .NET Framework 4.8 或更高版本。在线安装需联网获取组件，也可选择 <a href="{offline["url"]}">完整离线包 · {size(offline)}</a>。'
     if i==159:note='下方是 macOS / Linux 示例。macOS 也可以直接打开项目里的 start.command。'
     if i==121:note='以下命令在 Windows PowerShell 中运行。'
-    if i==124:note='把示例中的 ./travel_log 换成自己的图片文件夹。保留 --test 参数，只试填。'
-    if i==151:note='页面上方是下载示例。下方命令只查看用法和参数。'
+    if i==124:note='把 ./travel_log 换成自己的图片文件夹。保留 --test 会上传图片并填写表单，跳过最后的发布按钮。'
+    if i==133:
+        intro='公开的 v0.1.0 压缩包缺少 cards.js、carriers.js 和 diagnostics.js，当前无法完成初始化。建议等待修复。'
+        setup=f'<a href="{packages[i]["files"][0]["url"]}">下载原始 ZIP 供排查</a>'
+    if i==151:note='先用 --help 查看参数。第二条命令会执行实际下载。'
     if i==122:note='把 my-pipeline.json 替换成自己的配置文件名。'
     if i==134:note='放好图片后再运行下面的构建命令。'
     links=f'<a href="{repo}#readme">{"政策仓库" if i==74 else "GitHub 文档"} {svg("out")}</a>'
     if packages.get(i,{}).get('release'):links+=f'<a href="{packages[i]["release"]}">版本记录 {svg("out")}</a>'
     cmd=commands.get(i) or {124:['pnpm install','pnpm exec playwright install chromium'],151:['node xiaoyuzhou-podcast-transcripts.mjs --help']}.get(i)
+    if i==133:cmd=None
     code=terminal(cmd,'本地运行') if cmd else ''
+    if i==151:code+=terminal(examples[i],'下载命令示例')
     copy=''.join(f'<p>{text}</p>' for text in [intro,setup,note] if text)
     tips=''
-    for num,item in enumerate((one,two),1):
+    for item in (one,two):
         head,text=item.split('｜')
-        tips+=f'<section><small>0{num}</small><h2>{head}</h2><p>{text}</p></section>'
+        tips+=f'<section><h2>{head}</h2><p>{text}</p></section>'
     return f'''<div class="wrap story"><div class="tips">{tips}</div>
-<section id="setup"><div><h2>{"开始使用" if i in web else "本地运行" if cmd or i in examples else "安装与使用"}</h2><div class="links">{links}</div></div>
+<section id="setup"><div><h2>{"已知问题" if i==133 else "开始使用" if i in web else "本地运行" if cmd or i in examples else "安装与使用"}</h2><div class="links">{links}</div></div>
 <div>{copy}{code}</div></section></div>'''
 
 def related(i):
@@ -210,27 +195,112 @@ def related(i):
     related=sorted(others,key=lambda k:apps[k][1]!=apps[i][1])[:3]
     return '<aside><div class="wrap"><div class="row"><h2>更多软件</h2><a href="/software/">全部软件 '+svg('right')+'</a></div><div class="more">'+''.join(f'<a href="{route(k)}">{mark(k)}{apps[k][2]} {svg("out")}</a>' for k in related)+'</div></div></aside>'
 
+
+cli={122,123,124}
+upright={2,5,6,93,125,145,208}
+movies=set(apps)-cli-{74,133,147,208}
+context={
+    208:"Android 版 · 实际界面",
+    1:'时间线模拟演示',2:'扩展侧栏 · 未提交任务',3:'扩展实录 · 示例仓库与检测结果',5:'扩展侧栏 · 示例文章',
+    6:'扩展实录 · 示例数据',7:'新标签页 · 示例书签',119:'本地界面 · 模拟回答',121:'离线界面 · 未连接模型',
+    125:'手机网页 · 示例牌组',130:'网页版 · 动效预览',133:'历史版本截图',134:'示例画廊',139:'设备配置演示',
+    141:'网页版 · 示例足迹',144:'电脑端 · 示例相册',145:'网页版 · 示例照片',147:'Windows 界面',151:'网页配置器 · 未执行下载',
+    159:'本地工作台 · 示例片单',166:'网页演示 · 示例游戏库',93:'手机端操作演示',4:'扩展实录 · 示例 JSON',
+}
+more_views={
+    1:[('导入设置','view2')], 4:[('模拟数据','screen')],139:[('多窗口同步示意','screen')],
+    141:[('旅行年鉴','view2'),('重访记录','view3')],
+    144:[('手机年鉴','screen'),('清理照片','view2'),('按日回看','view3')],
+}
+def still(i,n):
+    if i==208:return media(i,("screen","view2","view3")[n-1])
+    if i in mac:
+        if n==1:return media(i,'panel' if i==142 else 'screen')
+        if n==2:return media(i,'screen' if i==142 else 'view2')
+    if i in (93,133):return media(i)
+    return f'/software/demos/{i}-{n}.webp'
+
+def lightbox(src,alt):
+    return f'<a class="zoom" href="{src}" aria-label="放大查看{alt}"><img src="{src}" alt="{alt}" loading="lazy">{svg("zoom")}</a>'
+
+cli_samples={
+    122: ('my-pipeline.json',json.dumps(dict(version=1,name='first-run',mode='text',
+          providers=['chatgpt'],prompts=[dict(id='intro',text='给旅拍相册写一句开场白')]),indent=2,ensure_ascii=False).splitlines()),
+    123: ('下载与转图命令',['pnpm run download','pnpm run img']),
+    124: ('travel_log/meta.json',json.dumps(dict(title='傍晚的老街',content='从桥边走到渡口，收集落日的颜色。',
+          tags=['街头摄影','城市漫步']),indent=2,ensure_ascii=False).splitlines()),
+}
+
+def stage(i):
+    title=apps[i][2]
+    if i in cli:
+        command=terminal(examples[i],'终端 · '+('试填示例' if i==124 else '运行示例'))
+        caption,example=cli_samples[i]
+        return command+f'<details><summary>{caption}</summary>'+terminal(example,caption)+'</details>'
+    if i==74:
+        return compare()+'''<div class="modes"><button aria-pressed="true" data-mode="split">左右分屏</button><button aria-pressed="false" data-mode="blend">透明叠加</button></div><p>交互示例 · 拖动滑杆对照标题位置与颜色</p>'''
+    poster=still(i,2 if i in (3,5,121) else 1)
+    video=controls=''
+    if i in movies:
+        src='/screenshots/gravity-watch-face.mp4' if i==93 else f'/software/demos/{i}.mp4'
+        cover=f'/software/demos/{i}-1.webp' if i in mac else poster
+        video=f'<video muted loop playsinline preload="none" poster="{cover}" aria-label="{title} 操作演示" src="{src}" hidden></video>'
+        controls=f'''<button class="motion" aria-label="播放演示">{svg("play")}<span>播放演示</span></button>
+        <input type="range" min="0" max="100" step=".1" value="0" aria-label="演示进度"><time>0:00</time>'''
+    caption='Mac 面板示例' if i in mac else context[i]
+    return f'''<div class="display">
+        <a class="snapshot" href="{poster}" aria-label="查看{title}完整界面">
+        <img src="{poster}" alt="{title} · {caption}" fetchpriority="high"></a>{video}</div>
+        <div class="playbar">{controls}<span class="source">{caption}</span>
+        <button class="expand" aria-label="放大查看">{svg("zoom")}</button></div>'''
+
+def walkthrough(i):
+    buttons=''
+    for n,entry in enumerate(tours[i],1):
+        label,copy=entry.split('｜')
+        text=f'<span><b>{n:02}</b>{label}</span><span class="explain">{copy}</span>'
+        if i in cli|{93,74,133}:
+            buttons+=f'<div class="chapter">{text}</div>'
+        else:
+            link=still(i,n)
+            movie=i in mac and n==3
+            if movie:link=f'/software/demos/{i}.mp4'
+            icon=svg('play' if movie else 'zoom')
+            text=text.replace('</span>',icon+'</span>',1)
+            buttons+=f'<a href="{link}" class="chapter" data-view="{n}" aria-current="{str(n==1 and i in mac|{147}).lower()}">{text}</a>'
+    extras=''
+    if i in more_views:
+        items=''.join(f'<figure>{lightbox(media(i,k),label)}<figcaption>{label}</figcaption></figure>' for label,k in more_views[i])
+        extras=f'<section class="library"><h2>{"Android 版" if i==144 else "更多界面"}</h2><div>{items}</div></section>'
+    kind='native' if i in mac else 'portrait' if i in upright else 'shell' if i in cli else 'split' if i==74 else 'landscape'
+    label='模拟演示' if i in mac else context.get(i,'')
+    return f'''<section id="tour" class="theater {kind} id{i}" aria-label="界面与功能">
+    <div class="screen" data-label="{label}">{stage(i)}</div>
+    <div class="chapters">{buttons}</div></section>{extras}'''
+
 def detail(i):
     _,g,title,platform,lead,*_=apps[i]
-    hero=styles[i][0].replace('|','<br>')
-    if i in breaks:
-        start=breaks[i]
-        assert hero.startswith(start)
-        hero=start+'<br class="narrow">'+hero[len(start):]
-    body=header(i)+f'''<main><section class="hero {layout(i)} id{i}" {theme(i)}>
-<div class="wrap scene"><div class="pitch"><h1>{hero}</h1><p>{lead}</p>{actions(i)}</div>
-<div class="art">{artwork(i)}</div></div></section>{guide(i)}{related(i)}</main>
-<dialog aria-label="查看完整界面"><button aria-label="关闭大图">{svg("close")}</button><img alt=""><p></p></dialog>'''
+    alert='<p class="alert">v0.1.0 缺少三个前端脚本，启动后会停在数据读取页。下图仅供了解界面。</p>' if i==133 else ''
+    body=f'''<header class="wrap bar" id="top"><div><a class="brand" href="/"><img src="/head.png" alt="" width="27" height="27">小桑作品集</a>
+    <a href="/software/">软件目录</a></div><nav><a class="guide" href="#tour">功能介绍</a><a href="#setup">{"使用说明" if i in web else "安装与使用"} {svg('right')}</a></nav></header>
+    <main class="product"><div class="wrap" {theme(i)}><section class="mast">
+    <div><div class="identity">{mark(i)}<h1>{title}</h1></div><p>{lead}</p></div>
+    <div class="get">{actions(i)}</div></section>{alert}{walkthrough(i)}</div>
+    {guide(i)}{related(i)}</main>
+    <dialog aria-label="查看完整界面"><button aria-label="关闭大图">{svg("close")}</button><img alt=""><p></p></dialog>'''
     dest=root/route(i)[1:]
     dest.mkdir(parents=True,exist_ok=True)
-    cover=('/'+repos[ids[i]]['cover']) if i in new_covers else media(i)
+    cover=('/'+repos[ids[i]]['cover']) if i in new_covers else still(i,1)
     (dest/'index.html').write_text(page(title,lead,route(i),body,cover))
 
 for i in apps:detail(i)
 
 def miniature(i,large=False):
     if i==74:return compare(False)
-    if i in examples:return '<div class="snippet"><i></i><code>$ '+escape(examples[i][0])+'</code><code>$ ▍</code></div>'
+    if i in cli:return '<div class="snippet"><i></i><code>$ '+escape(examples[i][0])+'</code><code>$ ▍</code></div>'
+    if i in movies|{147} and i not in mac|{93}:
+        src=still(i,2 if i in (3,5) else 1) if large else f'/software/demos/thumb-{i}.webp'
+        return f'<img src="{src}" alt="" loading="lazy">'
     key='panel' if i==142 else 'screen' if large else 'thumb'
     return f'<img src="{media(i,key)}" alt="" {"fetchpriority=high" if large and i==200 else "loading=lazy"}>'
 

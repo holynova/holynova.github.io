@@ -32,13 +32,6 @@ styles = {
  124: ('图文排好，|先试填再发布。','fff4ef','3d2324','ae343f','e7aca4','grid'),
  151: ('把播客，|整理成文字稿。','151d2c','f1f6ff','a7ceff','8aade2','audio'),
 }
-gallery = {
- 208:['分档旋钮','磁吸推牌','玩具箱'],
- 1:['回看卡片','导入设置'], 4:['模拟数据','格式化','TypeScript'], 5:['提取正文','整理图片'],
- 7:['书签卡片','封面布局'], 139:['同步效果','启动设置'],141:['城市足迹','旅行年鉴','重访记录'],
- 144:['相册年鉴','清理照片','按日回看'],145:['随机抽取','回到那天','整理统计'],
- 149:['浅色外观','深色外观'],200:['浏览器分组','关闭前确认'],142:['充电菜单','全部状态'],
-}
 # Short, product-specific summaries for the gallery and the selected software.
 short = {
  208:'用振动和声音模拟 17 款机械玩具',
@@ -66,12 +59,6 @@ mac = {200,142,149}
 phones = {208,93,125,144,145}
 featured = [200,74,144,141]
 
-# Intentional phrasing for narrow screens. Each value keeps a noun phrase intact.
-breaks = {
- 1:'让旧书签，',3:'从 GitHub 仓库，',4:'从一段 JSON',5:'一篇网页，',7:'新标签页里',
- 74:'设计稿和网页，',139:'滚动一次，',119:'问一遍，',121:'本地生图，',133:'换个部署，',
- 134:'给一组照片，',147:'谁在用你的',159:'想看的电影，',166:'你的游戏，',
-}
 # Portfolio covers follow the new landing pages where the old card pictured a
 # retired download screen, placeholder or policy. Keep original captures intact.
 new_covers={2,3,4,5,7,74,122,123,124,139,141,142,147,149,151,159,200}

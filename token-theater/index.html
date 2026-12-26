@@ -14,4 +14,21 @@
 </main></div>
 <dialog id="guide"><div class="dialog-header"><h2>我们如何模拟速度</h2><button class="icon-button" id="guide-close" aria-label="关闭说明" data-icon="close"></button></div><p>这里是交互演示，不调用模型 API，也不提供模型性能排名。所有内容、思考摘要和工具结果均为预置样例。编辑“示例问题”只修改界面中的问题，不会生成新的回答。语音场景仅展示字幕，不播放音频。</p><h3>token ≠ 字符 ≠ 单词</h3><p>不同模型的 tokenizer 不同。为保证可重复对比，本演示把每个中日韩文字、英文词块（最长 4 个字符）、标点或空白块作为一个模拟 token。数字均以此计算，不等同于真实 API token 用量。</p><h3>等待与输出分开计算</h3><p>首个回答 token 等待 = 首包延迟 + 思考/工具等待。回答输出耗时 = 回答 token 数 ÷ 设定 token/s。分块模式会等凑齐一批；卡顿模式会增加额外等待，因此实际平均速度会降低。暂停期间不计时。</p><h3>“思考”展示什么？</h3><p>示例摘要用于还原界面中的状态变化，不是真实模型内部推理，也不纳入回答 token 速度。四种终端为交互风格复刻，并非对应产品的实时界面或官方产品。</p><h3>继续了解</h3><p>Token Theater v1.0.1</p><p><a href="https://developers.openai.com/api/docs/guides/reasoning" target="_blank" rel="noreferrer">OpenAI · Reasoning models ↗</a><br><a href="https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously" target="_blank" rel="noreferrer">Anthropic · Claude Code 界面与工作方式 ↗</a></p></dialog>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4" data-exclude-hash="true"></script>
-<script type="module" src="./app.js"></script></body></html>
+<script type="module" src="./app.js"></script><!-- xiaosang-author --><style>
+#xs-credit{all:initial;position:fixed;z-index:1000;--edge:max(14px,env(safe-area-inset-bottom));bottom:var(--edge);left:14px;background:#fffefbf2;color:#252525;border:1px solid #7773;border-radius:20px;box-shadow:0 2px 12px #0001;white-space:nowrap;font:500 12px/32px system-ui,sans-serif}
+#xs-credit a,#xs-credit summary{all:unset;cursor:pointer}
+#xs-credit a{display:block;padding:0 34px 0 12px}
+#xs-credit a:hover{text-decoration:underline;text-underline-offset:3px}
+#xs-credit summary{position:absolute;inset:0 0 0 auto;width:30px;text-align:center;color:#585858;font-size:16px;list-style:none}
+#xs-credit summary::-webkit-details-marker{display:none}
+#xs-credit :focus-visible{outline:2px solid #1864cd;border-radius:18px}
+#xs-credit:not([open]),:fullscreen #xs-credit{display:none}
+@media(min-width:701px){#xs-credit[data-wide=br]{left:auto;right:14px}#xs-credit[data-wide=lift]{bottom:calc(var(--edge) + 70px)}}
+@media(max-width:700px){#xs-credit{left:9px;--edge:max(10px,env(safe-area-inset-bottom))}#xs-credit[data-narrow=br]{left:auto;right:9px}#xs-credit[data-narrow=lift]{bottom:calc(var(--edge) + 68px)}}
+@media(prefers-color-scheme:dark){#xs-credit{color:#fafafa;background:#222226ed;border-color:#fff3}#xs-credit summary{color:#ddd}}
+@media(min-width:701px){#xs-credit:is([data-wide=rlift],[data-wide=right],[data-wide=tr]){left:auto;right:14px}#xs-credit[data-wide=rlift]{bottom:calc(var(--edge) + 70px)}#xs-credit:is([data-wide=left],[data-wide=right]){bottom:calc(var(--edge) + 138px)}#xs-credit:is([data-wide=tl],[data-wide=tr]){bottom:auto;top:12px}#xs-credit[data-wide=flow]{position:relative;inset:auto;width:max-content;margin:28px auto;z-index:1}}
+@media(max-width:700px){#xs-credit:is([data-narrow=rlift],[data-narrow=right],[data-narrow=tr]){left:auto;right:9px}#xs-credit[data-narrow=rlift]{bottom:calc(var(--edge) + 70px)}#xs-credit:is([data-narrow=left],[data-narrow=right]){bottom:calc(var(--edge) + 138px)}#xs-credit:is([data-narrow=tl],[data-narrow=tr]){bottom:auto;top:max(12px,env(safe-area-inset-top))}#xs-credit[data-narrow=flow]{position:relative;inset:auto;width:max-content;margin:24px auto 96px;z-index:1}}
+@media print{#xs-credit{display:none}}
+</style><details open id="xs-credit" data-wide="bl" data-narrow="flow"><summary aria-label="隐藏作品集链接">×</summary><a href="https://xiaosang.cc/" target="_blank" rel="noopener noreferrer">小桑作品集 ↗</a></details>
+<!-- /xiaosang-author -->
+</body></html>

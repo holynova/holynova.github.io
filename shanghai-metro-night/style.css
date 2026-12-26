@@ -102,9 +102,6 @@ footer{color:var(--muted);border-top:1px solid var(--glass-edge);padding-top:10p
 
 /* ===== Scheme 1: Bottom Single-Row Whisper Capsule ===== */
 .timeline{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:min(640px,calc(100vw - 260px));z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
-.dock-status{display:inline-flex;align-items:center;gap:8px;padding:3px 12px;border-radius:999px;font-size:11.5px;color:var(--muted);background:var(--glass-soft);border:1px solid var(--glass-edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#show-status{color:var(--accent)}
-
 .dock-capsule{width:100%;height:44px;padding:0 10px 0 6px;border-radius:999px;display:flex;align-items:center;gap:10px}
 .dock-main{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .dock-sub{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -131,9 +128,9 @@ footer{color:var(--muted);border-top:1px solid var(--glass-edge);padding-top:10p
 
 .dock-ghost-btn{min-height:28px;padding:2px 8px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:12px;gap:4px}
 .dock-ghost-btn:hover{color:var(--text);background:var(--glass-hover)}
-.dock-ghost-btn .icon-stop,#cinema[aria-pressed=true] .icon-film{display:none}
-#cinema[aria-pressed=true] .icon-stop{display:block}
-#cinema[aria-pressed=true]{background:var(--pressed);color:var(--pressed-text)}
+#feed-toggle path{display:none}
+#feed-toggle[data-mode=off] .feed-off,#feed-toggle[data-mode=log] .feed-log,#feed-toggle[data-mode=fly] .feed-fly{display:block}
+#feed-toggle:not([data-mode=off]){background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);font-weight:600}
 
 .live-dot{width:6px;height:6px;border-radius:999px;background:var(--accent);display:none}
 #now[aria-pressed=true] .live-dot{display:inline-block}
@@ -154,12 +151,10 @@ footer{color:var(--muted);border-top:1px solid var(--glass-edge);padding-top:10p
 .source-page{max-width:900px;margin:auto;padding:24px;line-height:1.8}.source-page li{color:var(--muted);margin-bottom:10px}.source-page h2{margin-top:28px}
 
 /* ===== Danmaku & Modes ===== */
-#danmaku{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+#danmaku{position:absolute;inset:64px 0 0;overflow:hidden;pointer-events:none;z-index:2}
 .danmaku-item{position:absolute;left:0;width:max-content;max-width:88vw;white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--text);background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--glass-edge);border-radius:999px;padding:5px 12px;box-shadow:0 3px 14px #0002;animation:danmaku-flight 5.5s linear both;will-change:transform}
 .playback-paused .danmaku-item{animation-play-state:paused}@keyframes danmaku-flight{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
 
-.cinema .hud-top-left,.cinema .hud-top-right,.cinema .zoom-pill,.cinema .preset-strip,.cinema .desktop-only-opt,.cinema .mobile-only-opt,.cinema .gesture-hint{display:none}
-.cinema .timeline{width:min(540px,calc(100vw - 24px))}.cinema .map-attribution{opacity:.5}.cinema svg text{opacity:.78}
 body.zen .hud-top-left,body.zen .hud-top-right,body.zen .timeline,body.zen .zoom-pill,body.zen .map-attribution,body.zen .gesture-hint,body.zen #station-details,body.zen #about-panel,body.zen #search-controls,body.zen #extra-tools,body.zen #danmaku{display:none!important}
 
 /* ===== Mobile (<=900px): Whisper Pills + Compact 2-Row Capsule with 早/晚/全 ===== */
@@ -195,8 +190,6 @@ body.zen .hud-top-left,body.zen .hud-top-right,body.zen .timeline,body.zen .zoom
  .popover-time{padding:10px 12px;max-height:46dvh;overflow:auto}
  .ticks{display:none}
  .map-attribution{display:none}
- .cinema .timeline{left:10px;right:10px;width:auto;transform:none}
- .cinema .dock-sub{border-top:0;padding-top:0;justify-content:flex-end}
  .danmaku-item{font-size:12.5px;padding:5px 10px}
 }
 @media(max-width:370px){
@@ -206,25 +199,15 @@ body.zen .hud-top-left,body.zen .hud-top-right,body.zen .timeline,body.zen .zoom
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.danmaku-item{animation:none;left:50%;transform:translateX(-50%)}}
 
-#events{position:absolute;right:16px;top:68px;z-index:4;display:grid;justify-items:end;gap:6px;pointer-events:none}
-#events[hidden],.zen #events,#events:not([data-feed=log]) #event-log,#event-log:empty{display:none}
-.cinema #events{top:14px}
-.event-switch,#event-log{pointer-events:auto;font-size:12px}
-.event-switch{display:flex;border-radius:30px;padding:3px}
-.event-switch button{background:none;border:none;border-radius:24px;padding:4px 9px;min-height:24px;color:var(--muted);font-size:12px}
-.event-switch button[aria-pressed=true]{background:var(--glass-hover);color:var(--text);font-weight:650}
-#events[data-feed=off] button:not([data-feed=log]){display:none}
-#events[data-feed=off] .event-switch{opacity:.55}
-#event-log{border-radius:14px;padding:6px 12px;max-height:min(36vh,292px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#event-log{position:absolute;right:16px;top:68px;z-index:3;font-size:12px;border-radius:14px;padding:6px 12px;max-height:min(36vh,292px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.zen #event-log,#event-log:empty{display:none}
 .event-row{display:flex;align-items:center;gap:8px;line-height:28px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
 .event-row b{display:flex;align-items:center;gap:6px;color:var(--text);font-weight:550;margin-right:auto}
 .event-row b:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--route);box-shadow:inset 0 0 0 1px #0001}
-#danmaku{top:106px;z-index:2}
-.cinema #danmaku{top:54px}
+
 .danmaku-item{display:flex;gap:10px;max-width:none;font-size:12px;padding:0 10px;border:1px solid var(--glass-edge);font-weight:400}
 @media(max-width:700px){
- #events{right:10px;top:54px}
- #event-log{max-height:min(18vh,150px);padding:4px 9px}
+ #event-log{right:10px;top:54px;max-height:min(18vh,150px);padding:4px 9px}
  .event-row{line-height:24px;font-size:11px;gap:5px}
  .danmaku-item{gap:10px}
 }

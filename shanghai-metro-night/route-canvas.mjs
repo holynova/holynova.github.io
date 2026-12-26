@@ -2,7 +2,6 @@ import {offsetRoute,routeMidpoint} from './layout.mjs';
 
 const OPEN_MS=520;
 const CLOSE_MS=560;
-const FAST_MS=180;
 
 function easeInOutQuad(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
 
@@ -119,10 +118,8 @@ export function createRouteRenderer(canvas,scroller,stage){
  function setFilter(nextFilter){filter=nextFilter;}
  function setZoom(nextZoom){zoom=nextZoom;}
 
- function syncStates(states,now,snap=false,fastMode=false){
+ function syncStates(states,now,snap=false){
   const instant=snap||reducedMotion.matches;
-  const openDur=fastMode?FAST_MS:OPEN_MS;
-  const closeDur=fastMode?FAST_MS:CLOSE_MS;
   for(let i=0;i<edges.length;i++){
    const code=states[i];
    const extra=states[edges.length+i];
@@ -134,7 +131,7 @@ export function createRouteRenderer(canvas,scroller,stage){
      extraArr[i]=extra;
     }else if(code===1||prev===1){
      sweepStart[i]=now;
-     sweepDur[i]=code===1?openDur:closeDur;
+     sweepDur[i]=code===1?OPEN_MS:CLOSE_MS;
      if(code===1)extraArr[i]=extra;
     }else{
      sweepStart[i]=-1e9;

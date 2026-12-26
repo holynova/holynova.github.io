@@ -5,3 +5,6 @@
 /wujun-study/* https://wujun-study.xiaosang.cc/:splat 301
 /xiaosang-gallery https://gallery.xiaosang.cc/ 301
 /xiaosang-gallery/* https://gallery.xiaosang.cc/:splat 301
+/pages/namer https://gushi-namer.xiaosang.cc/ 302
+/pages/namer/ https://gushi-namer.xiaosang.cc/ 302
+/pages/namer/index.html https://gushi-namer.xiaosang.cc/ 302

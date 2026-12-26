@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>末班之后｜城市地铁时间地图</title><meta name="description" content="在全屏线路图上查看上海、北京与广州地铁各站双向首末班服务变化，支持早间开线与夜间收车重点放映、全图自适应、站名开关与纯净禅模式。"><script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg" type="image/svg+xml"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>末班之后｜城市地铁时间地图</title><meta name="description" content="在全屏线路图上查看上海、北京与广州地铁各站双向首末班服务变化，支持早晚时段播放、线路日志与弹幕、全图自适应、站名开关与纯净禅模式。"><script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="icon" href="icon.svg" type="image/svg+xml"><script defer src="https://cloud.umami.is/script.js" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script></head>
 <body class="map-app">
 <main aria-label="城市地铁时间地图">
 <canvas id="route-canvas" aria-hidden="true"></canvas>
@@ -32,23 +32,18 @@
 <button id="about-toggle" type="button" role="menuitem" aria-expanded="false" aria-controls="about-panel"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.3M10 6.5h.01"/></svg><span>图例与数据说明</span></button>
 </div>
 
-<aside id="events" hidden>
-<div class="event-switch floating" role="group" aria-label="播放提示">
-<button data-feed="log">日志</button><button data-feed="fly">弹幕</button><button data-feed="off" aria-label="隐藏播放提示">×</button>
-</div>
-<div id="event-log" class="floating" role="log" aria-label="线路动态"></div>
-</aside>
+<div id="event-log" class="floating" role="log" aria-label="线路动态" hidden></div>
 <div id="danmaku" aria-hidden="true"></div>
 
 <aside id="station-details" class="floating" tabindex="-1" aria-label="车站时刻" hidden><div class="panel-heading"><span>车站时刻</span><button id="close-detail" type="button" class="icon-button" aria-label="关闭车站时刻"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div><div class="detail-scroll"><div id="detail"></div></div></aside>
 
 <section id="about-panel" class="floating" aria-label="图例与数据说明" hidden><div class="panel-heading"><strong>怎样看这张图</strong><button id="close-about" type="button" class="icon-button" aria-label="关闭说明"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div>
 <div class="legend"><span><i class="open-key"></i>彩色：该方向仍有后续车</span><span><i class="closed-key"></i>灰色：该方向无车可乘</span><span><i class="extra-key"></i>虚线：仅加班车</span></div>
-<p>全天仅在<strong>早间开线</strong>与<strong>夜间收车</strong>两段发生明显变化，白天全网运营状态固定不变。“放映”会自动跳过白天的平稳时段。播放时可在右上角切换「日志」和「弹幕」，色点与线路颜色一致。</p>
+<p>选择「早间」「夜间」或「全天」，点击播放。时间轴旁的「提示」按钮可依次切换日志、弹幕和关闭。色点与线路颜色一致。</p>
 <p>首班未开始和末班已结束都显示灰色。每条线路从本站到相邻站算一个方向。支持<strong>双指捏合 / Ctrl+滚轮 / 右下角 ±</strong>缩放地图，双击地图也可快速放大。</p>
 <div class="freshness-card"><strong>数据采集核验</strong><ul id="city-freshness-list"></ul><p class="freshness-tip">含官方常规首末班快照，不含临时运营调整。<a href="sources.html">来源与规则说明</a></p></div>
 <div class="prompt-card"><div class="prompt-head"><strong>AI 更新数据提示词</strong><button id="copy-prompt" type="button" class="copy-button">复制提示词</button></div><p class="freshness-tip">觉得数据过期时，复制下方提示词发给 AI 即可拉取最新官网时刻表与路网图。</p><details><summary>展开查看完整提示词</summary><pre id="update-prompt-preview"></pre></details></div>
-<footer>独立工具，非地铁官方产品。<br>v1.3.0 · <a href="https://github.com/holynova/shanghai-metro-night" target="_blank" rel="noopener">GitHub</a></footer></section>
+<footer>独立工具，非地铁官方产品。<br>v1.3.1 · <a href="https://github.com/holynova/shanghai-metro-night" target="_blank" rel="noopener">GitHub</a></footer></section>
 
 <button id="zen-exit" type="button" class="zen-exit floating" hidden aria-label="退出禅模式"><span id="zen-clock"></span><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v3h-3M12.5 4.5v3h3M15.5 12.5h-3v3M4.5 12.5h3v3"/></svg><span>退出禅模式</span></button>
 
@@ -61,8 +56,6 @@
 <div id="gesture-hint" class="gesture-hint" role="status" hidden>双指捏合或 ± 可缩放地图 · 点击车站看时刻</div>
 
 <section class="timeline" aria-label="查看时间">
-<div class="dock-status" id="dock-status" hidden><span id="mode">当前时间</span><span id="viewing-date"></span><span id="show-status" role="status" hidden></span></div>
-
 <div id="time-options" class="floating popover-time" hidden>
 <div class="popover-time-head"><span id="mode-popover">当前时间</span><span id="viewing-date-popover"></span></div>
 <div class="date-row"><label><span id="date-label">查看日期</span><input id="date" type="date" aria-label="查看日期"></label><label>时间<input id="time-input" type="time" aria-label="跳转到指定时间"></label><button id="range" type="button" aria-pressed="false">夜间 21:00–02:00</button></div>
@@ -80,8 +73,12 @@
 <div class="dock-sub">
 <div class="preset-strip" id="preset-strip" role="group" aria-label="变化时间段预设"><button type="button" data-range="morning" aria-pressed="false" aria-label="早间开线" title="早间开线变化段"><span class="p-short">早</span><span class="p-mid">早间</span></button><button type="button" data-range="evening" aria-pressed="false" aria-label="夜间收车" title="夜间收车变化段"><span class="p-short">晚</span><span class="p-mid">夜间</span></button><button type="button" data-range="all" aria-pressed="true" aria-label="全天" title="全天 00:00–23:59"><span class="p-short">全</span><span class="p-mid">全天</span></button></div>
 <div class="dock-actions">
-<button id="cinema" type="button" class="dock-ghost-btn" aria-pressed="false" aria-label="重点放映" title="跳过白天平稳段，放映早晚变化"><svg class="ui-icon icon-film" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2"/><polygon points="8.5,7.5 13,10 8.5,12.5" fill="currentColor" stroke="none"/></svg><svg class="ui-icon icon-stop" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="6" y="6" width="8" height="8" rx="1.4" fill="currentColor" stroke="none"/></svg><span class="btn-label">放映</span></button>
-<button id="restart-show" type="button" class="dock-icon-btn" hidden aria-label="重播放映" title="重播放映"><svg class="ui-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.6-3.9L4.5 7.7"/><path d="M4.5 4.2v3.5H8"/></svg></button>
+<button id="feed-toggle" type="button" class="dock-ghost-btn" aria-controls="event-log danmaku" data-mode="off">
+<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true">
+<path class="feed-off" d="M3 2l14 16M7 3h8a2 2 0 0 1 2 2v7M3 6v6a2 2 0 0 0 2 2h1v3l4-3h2"/>
+<path class="feed-log" d="M3 5h.1M3 10h.1M3 15h.1M7 5h10M7 10h10M7 15h10"/>
+<path class="feed-fly" d="M2 6h2M1 10h3M3 14h1M8 4h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3l-4 3v-3H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+</svg><span class="btn-label">提示</span></button>
 <button id="now" type="button" class="dock-ghost-btn" aria-pressed="true" title="回到当前真实时间"><span class="live-dot" aria-hidden="true"></span><svg class="ui-icon icon-clock" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v3.8l2.5 1.5"/></svg><span class="btn-label">实时</span></button>
 <button id="time-options-desktop" type="button" class="dock-icon-btn desktop-only-opt" aria-label="展开日期与时间选项" title="日期与时间设置" aria-expanded="false" aria-controls="time-options"><svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M15 6h1M4 14h2M10 14h6"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></button>
 </div>
@@ -89,4 +86,21 @@
 </div>
 </section>
 <div class="map-attribution" id="map-attribution">官方示意图 · 首末班时刻表</div>
-</main><script type="module" src="app.mjs"></script></body></html>
+</main><script type="module" src="app.mjs"></script><!-- xiaosang-author --><style>
+#xs-credit{all:initial;position:fixed;z-index:1000;--edge:max(14px,env(safe-area-inset-bottom));bottom:var(--edge);left:14px;background:#fffefbf2;color:#252525;border:1px solid #7773;border-radius:20px;box-shadow:0 2px 12px #0001;white-space:nowrap;font:500 12px/32px system-ui,sans-serif}
+#xs-credit a,#xs-credit summary{all:unset;cursor:pointer}
+#xs-credit a{display:block;padding:0 34px 0 12px}
+#xs-credit a:hover{text-decoration:underline;text-underline-offset:3px}
+#xs-credit summary{position:absolute;inset:0 0 0 auto;width:30px;text-align:center;color:#585858;font-size:16px;list-style:none}
+#xs-credit summary::-webkit-details-marker{display:none}
+#xs-credit :focus-visible{outline:2px solid #1864cd;border-radius:18px}
+#xs-credit:not([open]),:fullscreen #xs-credit{display:none}
+@media(min-width:701px){#xs-credit[data-wide=br]{left:auto;right:14px}#xs-credit[data-wide=lift]{bottom:calc(var(--edge) + 70px)}}
+@media(max-width:700px){#xs-credit{left:9px;--edge:max(10px,env(safe-area-inset-bottom))}#xs-credit[data-narrow=br]{left:auto;right:9px}#xs-credit[data-narrow=lift]{bottom:calc(var(--edge) + 68px)}}
+@media(prefers-color-scheme:dark){#xs-credit{color:#fafafa;background:#222226ed;border-color:#fff3}#xs-credit summary{color:#ddd}}
+@media(min-width:701px){#xs-credit:is([data-wide=rlift],[data-wide=right],[data-wide=tr]){left:auto;right:14px}#xs-credit[data-wide=rlift]{bottom:calc(var(--edge) + 70px)}#xs-credit:is([data-wide=left],[data-wide=right]){bottom:calc(var(--edge) + 138px)}#xs-credit:is([data-wide=tl],[data-wide=tr]){bottom:auto;top:12px}#xs-credit[data-wide=flow]{position:relative;inset:auto;width:max-content;margin:28px auto;z-index:1}}
+@media(max-width:700px){#xs-credit:is([data-narrow=rlift],[data-narrow=right],[data-narrow=tr]){left:auto;right:9px}#xs-credit[data-narrow=rlift]{bottom:calc(var(--edge) + 70px)}#xs-credit:is([data-narrow=left],[data-narrow=right]){bottom:calc(var(--edge) + 138px)}#xs-credit:is([data-narrow=tl],[data-narrow=tr]){bottom:auto;top:max(12px,env(safe-area-inset-top))}#xs-credit[data-narrow=flow]{position:relative;inset:auto;width:max-content;margin:24px auto 96px;z-index:1}}
+@media print{#xs-credit{display:none}}
+</style><details open id="xs-credit" data-wide="left" data-narrow="left"><summary aria-label="隐藏作品集链接">×</summary><a href="https://xiaosang.cc/" target="_blank" rel="noopener noreferrer">小桑作品集 ↗</a></details>
+<!-- /xiaosang-author -->
+</body></html>

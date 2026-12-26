@@ -101,8 +101,7 @@
       "slug": "salary-calculator",
       "title": "工资计算器",
       "commit": "e3aff39e91b91a35cdedf9a65dcd95fa48bf8861",
-      "artifact": "docs/",
-      "hidden": true
+      "artifact": "docs/"
     },
     {
       "slug": "fourier-atlas",
@@ -228,7 +227,8 @@
       "slug": "poteto-handbook",
       "title": "Poteto 实践手册",
       "commit": "6f52a5986eb5573da60bf645bd25d9e142a87a8b",
-      "artifact": "dist/"
+      "artifact": "dist/",
+      "hidden": true
     },
     {
       "slug": "bada-shanren-art",
@@ -341,7 +341,7 @@
     {
       "slug": "wattbar",
       "title": "WattBar · Mac 充电功率状态栏工具",
-      "commit": "7a94dd192ab557670f85331e75306175c8eb3f1b",
+      "commit": "d030df206d6dbc08fc37e9a886cd3d75a0d583c6",
       "artifact": "site/"
     },
     {
@@ -354,7 +354,7 @@
       "slug": "broclean",
       "repository": "broclean",
       "title": "BroClean · 后台浏览器清理工具",
-      "commit": "29e674e0fb8b62205032944accca0eec447ee394",
+      "commit": "7223f4c3d0a625919a65a24abdd0fa5861170ac8",
       "artifact": "site/"
     },
     {
@@ -366,7 +366,7 @@
     {
       "slug": "arowana-aquarium",
       "title": "银龙水境 · Silver River",
-      "commit": "e8c7e693feb17b9d9bc98e1fd635790b2200b3cb",
+      "commit": "40d16449de93e62be99e03b4ed4a3178320a935f",
       "artifact": "site/"
     }
   ]

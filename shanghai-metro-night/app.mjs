@@ -1,7 +1,7 @@
 import {cities,cityOrder,getCity} from './cities.mjs';
 import {timeLabel,shanghaiMinute} from './network.mjs';
 import {todayShanghai,serviceTime} from './schedule.mjs';
-import {computeTransitionPhases,nextShowStep,lineChanges} from './show-plan.mjs';
+import {computeTransitionPhases,lineChanges} from './show-plan.mjs';
 import {effectiveDate,applyRangeMode} from './timeline.mjs';
 import {UPDATE_DATA_PROMPT} from './update-prompt.mjs';
 import {createRouteRenderer} from './route-canvas.mjs';
@@ -14,14 +14,12 @@ const savedLabels=(()=>{try{return localStorage.getItem('metro-labels')!=='0';}c
 let city=getCity(savedCity);
 let minute=shanghaiMinute(),date=todayShanghai(),live=true,playing=false,zoom=.7,autoFit=true,showLabels=savedLabels;
 let uiMode='normal',rangeMode='all',filter='all',selectedStation=city.defaultStation;
-let showPlan=null,showWorker=null,fastForward=false,skippingPlateau=false;
 let edgeStates=new Uint8Array(0),nodes=new Map(),phaseCache={key:'',value:null},lastNetKey='';
-let rafId=null,drawRafId=null,lastFrameAt=0,playHead=minute,fromMinute=minute,beatElapsed=0,beatDuration=140,pendingSnap=true;
+let rafId=null,drawRafId=null,lastFrameAt=0,playHead=minute,pendingSnap=true;
 let hintTimer=null;
 
 function el(tag,attrs,parent=$('map')){const n=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n;}
 function phases(forDate=date){
- if(showPlan&&forDate===date)return showPlan.phases;
  const key=`${city.id}|${forDate}`;
  if(phaseCache.key!==key){phaseCache={key,value:computeTransitionPhases(forDate,city.edges,city.edgeInfo)};}
  return phaseCache.value;
@@ -191,16 +189,13 @@ function updateSliderVisual(val=playing?playHead:minute){
 }
 
 function updateModeStatus(){
- const t=timeLabel(minute),cinema=uiMode==='cinema',endMin=showPlan?showPlan.phases.evening.end:1680;
- const modeText=live?`${city.name}当前时间`:showWorker?'准备放映…':cinema?(minute>=endMin?'放映结束':!playing?'放映已暂停':skippingPlateau?'快进跳过白天平稳时段':fastForward?'平稳时段 · 快进':'重点放映：开线与收车'):playing?'匀速播放':rangeMode==='morning'?'早间开线变化段':rangeMode==='evening'?'夜间收车变化段':rangeMode==='night'?'夜间放大时段':'所选时间';
+ const t=timeLabel(minute);
+ const modeText=live?`${city.name}当前时间`:playing?'匀速播放':rangeMode==='morning'?'早间开线变化段':rangeMode==='evening'?'夜间收车变化段':rangeMode==='night'?'夜间放大时段':'所选时间';
  const eff=selectedDate();
  $('selected-time').textContent=(minute>=1440?'次日 ':'')+t;
- $('mode').textContent=modeText;
  $('mode-popover').textContent=modeText;
- $('viewing-date').textContent=eff;
  $('viewing-date-popover').textContent=eff;
- $('dock-status').hidden=!(cinema||showWorker||!$('show-status').hidden);
- $('zen-clock').textContent=(playing||cinema)?`${minute>=1440?'次日 ':''}${t}`:'';
+ $('zen-clock').textContent=playing?`${minute>=1440?'次日 ':''}${t}`:'';
  $('now').setAttribute('aria-pressed',String(live));
  $('now').querySelector('.btn-label').textContent=live?'实时':'回现在';
 }
@@ -211,10 +206,9 @@ function render(now=performance.now()){
  updateSliderVisual();
  $('slider').setAttribute('aria-valuetext',t);
  $('time-input').value=t;$('date').value=date;
- $('date-label').textContent=uiMode==='cinema'?'放映起始日期':(rangeMode==='night'||rangeMode==='evening')?'夜间起始日期':'查看日期';
+ $('date-label').textContent=(rangeMode==='night'||rangeMode==='evening')?'夜间起始日期':'查看日期';
  $('calendar-note').textContent=city.calendarNote(eff);
 
- if(playing)$('events').hidden=false;
  const netKey=`${city.id}|${eff}|${minute%1440}|${filter}`;
  if(lastNetKey!==netKey){
   lastNetKey=netKey;
@@ -233,7 +227,7 @@ function render(now=performance.now()){
   }
   publishChanges(counts);
   routeCanvas.setFilter(filter);
-  routeCanvas.syncStates(edgeStates,now,pendingSnap,fastForward||skippingPlateau);
+  routeCanvas.syncStates(edgeStates,now,pendingSnap);
   pendingSnap=false;
   for(const [name,n]of nodes){
    const vis=filter==='all'||city.stationLines(name).some(l=>l.id===filter);
@@ -252,28 +246,32 @@ function render(now=performance.now()){
  renderDetail();
 }
 
-function setCinemaControl(text,pressed,ariaLabel){
- const b=$('cinema');
- b.querySelector('.btn-label').textContent=text;
- b.setAttribute('aria-pressed',String(pressed));
- b.setAttribute('aria-label',ariaLabel);
-}
-
-let feed='log',lastCounts=null,lane=0;
+const feedButton=$('feed-toggle');
+const feedModes={
+ off:{label:'提示',next:'log',action:'显示线路日志'},
+ log:{label:'日志',next:'fly',action:'切换为弹幕'},
+ fly:{label:'弹幕',next:'off',action:'关闭线路提示'},
+};
+let feed='off',lastCounts=null,lane=0;
 const closingLines=new Set();
-const feedButtons=document.querySelectorAll('[data-feed]');
 function setFeed(mode){
  feed=mode;
- for(const button of feedButtons)button.setAttribute('aria-pressed',String(button.dataset.feed===mode));
- $('events').dataset.feed=mode;
+ const {label,action}=feedModes[mode];
+ feedButton.dataset.mode=mode;
+ feedButton.querySelector('.btn-label').textContent=label;
+ feedButton.title=action;
+ feedButton.setAttribute('aria-label',`${mode==='off'?'线路提示已关闭':label+'已开启'}，${action}`);
  $('danmaku').replaceChildren();
- if(mode==='log')$('event-log').scrollTop=$('event-log').scrollHeight;
+ const log=$('event-log');
+ log.hidden=mode!=='log';
+ if(!log.hidden)log.scrollTop=log.scrollHeight;
 }
-for(const button of feedButtons)button.onclick=()=>setFeed(button.dataset.feed);
+feedButton.onclick=()=>setFeed(feedModes[feed].next);
 setFeed(feed);
+
 function clearCues(){
  lastNetKey='';lastCounts=null;closingLines.clear();lane=0;
- $('event-log').replaceChildren();$('danmaku').replaceChildren();$('events').hidden=true;
+ $('event-log').replaceChildren();$('danmaku').replaceChildren();
 }
 function publishChanges(counts){
  const cues=lineChanges(lastCounts,counts,minute,closingLines);
@@ -287,7 +285,7 @@ function publishChanges(counts){
   row.className='event-row';
   name.style.setProperty('--route',line.color);
   name.textContent=city.lineLabel(line);
-  const action={open:'开线',closing:'部分收车',closed:'收车'}[cue.kind];
+  const action=cue.text;
   row.append(clock+' ',name,' '+action);
   log.append(row);
   if(!groups.has(action))groups.set(action,[]);
@@ -328,25 +326,24 @@ function publishChanges(counts){
  }
 }
 function stop(){
- playing=false;skippingPlateau=false;fastForward=false;
+ playing=false;
  if(rafId!==null){cancelAnimationFrame(rafId);rafId=null;}
- lastFrameAt=0;beatElapsed=0;playHead=minute;fromMinute=minute;
+ lastFrameAt=0;playHead=minute;
  document.body.classList.remove('is-playing');
  document.body.classList.add('playback-paused');
  setPlayControl(false);
- if(showWorker){showWorker.terminate();showWorker=null;$('play').disabled=false;setCinemaControl('放映',false,'重点放映');$('show-status').hidden=true;}
 }
 function startLoop(){
  document.body.classList.add('is-playing');
  if(rafId!==null)return;
- lastFrameAt=0;fromMinute=minute;playHead=minute;beatElapsed=0;beatDuration=140;
+ lastFrameAt=0;playHead=minute;
  rafId=requestAnimationFrame(frameLoop);
 }
 function setTime(n){
  const jump=Math.abs(n-minute)>3||n<minute;
  stop();clearCues();live=false;
  if(jump)pendingSnap=true;
- minute=n;playHead=n;fromMinute=n;render();
+ minute=n;playHead=n;render();
 }
 
 function syncTimeOptionButtons(open){
@@ -366,7 +363,6 @@ function closeTopPopovers(except=''){
 
 function setUiMode(nextMode){
  uiMode=nextMode;
- document.body.classList.toggle('cinema',nextMode==='cinema');
  document.body.classList.toggle('zen',nextMode==='zen');
  $('zen-toggle').setAttribute('aria-pressed',String(nextMode==='zen'));
  $('zen-exit').hidden=nextMode!=='zen';
@@ -377,48 +373,6 @@ function setUiMode(nextMode){
  }
  if(autoFit)fitAll();
  updateModeStatus();
-}
-
-function exitShow(){
- stop();clearCues();
- if(uiMode==='cinema'){date=selectedDate();minute%=1440;playHead=minute;fromMinute=minute;}
- showPlan=null;
- setUiMode('normal');
- setCinemaControl('放映',false,'重点放映');$('restart-show').hidden=true;$('show-status').hidden=true;
- applyRange('all',false);
-}
-
-function configureShow(){
- filter='all';$('line-select').value='all';
- const start=showPlan.phases.morning.start,end=showPlan.phases.evening.end;
- live=false;playing=true;fastForward=false;skippingPlateau=false;pendingSnap=true;
- document.body.classList.remove('playback-paused');
- minute=start;playHead=start;fromMinute=start;beatElapsed=0;beatDuration=140;rangeMode='all';
- $('slider').min=start;$('slider').max=end;
- $('ticks').innerHTML=[start,showPlan.phases.morning.allOpen,showPlan.phases.evening.firstClose,end].map(m=>`<span>${m>=1440?'次日 ':''}${timeLabel(m)}</span>`).join('');
- setCinemaControl('退出',true,'退出重点放映');
- $('play').disabled=false;setPlayControl(true);
- $('restart-show').hidden=false;$('show-status').hidden=true;
- clearCues();
- closeTopPopovers();
- panelOpen('station-details','show-detail',false);
- $('time-options').hidden=true;syncTimeOptionButtons(false);
- autoFit=true;updateFitButton();
- setUiMode('cinema');
- render();
- startLoop();
-}
-
-function beginShow(){
- stop();date=selectedDate();minute%=1440;playHead=minute;live=false;
- $('show-status').hidden=false;$('show-status').textContent='正在整理早晚变化时段…';
- setCinemaControl('取消',false,'取消放映准备');$('play').disabled=true;
- const worker=showWorker=new Worker(new URL('./show-worker.mjs',import.meta.url),{type:'module'});
- render();
- const fail=()=>{if(showWorker!==worker)return;stop();$('show-status').hidden=false;$('show-status').textContent='放映准备失败，请重试；仍可拖动时间轴查看。';render();};
- worker.onerror=fail;
- worker.onmessage=({data})=>{if(showWorker!==worker)return;if(data.error){fail();return;}worker.terminate();showWorker=null;showPlan=data.plan;configureShow();};
- worker.postMessage({cityId:city.id,date});
 }
 
 function setPresetTicks(mode,min,max){
@@ -436,7 +390,7 @@ function applyRange(mode,moveClock=true){
  clearCues();
  rangeMode=mode;
  const next=applyRangeMode(date,minute,mode,d=>phases(d));
- if(moveClock){date=next.date;minute=next.minute;playHead=minute;fromMinute=minute;pendingSnap=true;}
+ if(moveClock){date=next.date;minute=next.minute;playHead=minute;pendingSnap=true;}
  $('slider').min=next.min;$('slider').max=next.max;
  setPresetTicks(mode,next.min,next.max);
  $('range').textContent=mode==='night'?'切回全天':'夜间 21:00–02:00';
@@ -446,9 +400,8 @@ function applyRange(mode,moveClock=true){
 
 function switchCity(id){
  if(!cities[id]||city.id===id)return;
- if(uiMode==='cinema')exitShow();
  stop();clearCues();
- city=getCity(id);showPlan=null;
+ city=getCity(id);
  try{localStorage.setItem('metro-city',id);}catch{}
  const url=new URL(location.href);url.searchParams.set('city',id);history.replaceState(null,'',url);
  buildCityMap();
@@ -458,26 +411,23 @@ function switchCity(id){
 }
 
 $('labels-toggle').onclick=()=>{showLabels=!showLabels;applyLabelsVisibility();};
-$('cinema').onclick=()=>{if(uiMode==='cinema'||showWorker){exitShow();render();}else beginShow();};
-$('restart-show').onclick=()=>configureShow();
 $('slider').oninput=e=>setTime(Math.round(Number(e.target.value)));
-$('time-input').onchange=e=>{if(!e.target.value)return;const [h,m]=e.target.value.split(':').map(Number);date=selectedDate();if(uiMode==='cinema')exitShow();applyRange('all',false);setTime(h*60+m);};
+$('time-input').onchange=e=>{if(!e.target.value)return;const [h,m]=e.target.value.split(':').map(Number);date=selectedDate();applyRange('all',false);setTime(h*60+m);};
 function searchStation(){const name=$('station').value.trim();if(city.stations.includes(name))select(name,true,true);else{$('station-message').textContent=name?`未找到“${name}”，请从站名列表中选择。`:'请输入车站名称。';$('station').setAttribute('aria-invalid','true');}}
 $('station').onchange=searchStation;$('station').oninput=()=>{if(city.stations.includes($('station').value.trim()))searchStation();};
 $('line-select').onchange=e=>setFilter(e.target.value);
 $('show-detail').onclick=()=>{showDetails();autoFit=false;updateFitButton();centerOn(...city.positions[selectedStation]);$('close-detail').focus();};
-$('date').onchange=()=>{if(!$('date').value){$('date').value=date;return;}const value=$('date').value;if(uiMode==='cinema')exitShow();date=value;live=false;stop();clearCues();if(rangeMode==='morning'||rangeMode==='evening')applyRange(rangeMode,true);render();};
+$('date').onchange=()=>{if(!$('date').value){$('date').value=date;return;}const value=$('date').value;date=value;live=false;stop();clearCues();if(rangeMode==='morning'||rangeMode==='evening')applyRange(rangeMode,true);render();};
 
 $('now').onclick=()=>{
- if(uiMode==='cinema')exitShow();
  stop();clearCues();pendingSnap=true;
- live=true;date=todayShanghai();minute=shanghaiMinute();playHead=minute;fromMinute=minute;
+ live=true;date=todayShanghai();minute=shanghaiMinute();playHead=minute;
  applyRange('all',false);render();
 };
 
 $('play').onclick=()=>{
  playing=!playing;live=false;
- if(playing&&minute>=Number($('slider').max)){minute=Number($('slider').min);playHead=minute;fromMinute=minute;pendingSnap=true;clearCues();}
+ if(playing&&minute>=Number($('slider').max)){minute=Number($('slider').min);playHead=minute;pendingSnap=true;clearCues();}
  document.body.classList.toggle('is-playing',playing);
  document.body.classList.toggle('playback-paused',!playing);
  setPlayControl(playing);
@@ -485,14 +435,13 @@ $('play').onclick=()=>{
  if(playing)startLoop();
 };
 
-$('range').onclick=()=>{if(uiMode==='cinema')exitShow();stop();live=false;applyRange(rangeMode==='night'?'all':'night',true);render();};
+$('range').onclick=()=>{stop();live=false;applyRange(rangeMode==='night'?'all':'night',true);render();};
 document.querySelectorAll('[data-range]').forEach(b=>b.onclick=()=>{
- if(uiMode==='cinema')exitShow();
  stop();live=false;
  applyRange(b.dataset.range,true);
  render();
 });
-document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{if(uiMode==='cinema')exitShow();date=selectedDate();applyRange('all',false);setTime(Number(b.dataset.time));});
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{date=selectedDate();applyRange('all',false);setTime(Number(b.dataset.time));});
 document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>switchCity(b.dataset.city));
 
 $('zen-toggle').onclick=()=>setUiMode(uiMode==='zen'?'normal':'zen');
@@ -519,39 +468,22 @@ function frameLoop(now){
  const dt=Math.min(0.05,Math.max(0,(now-lastFrameAt)/1000));
  lastFrameAt=now;
  const maxMin=Number($('slider').max);
- let renderedThisFrame=false;
- if(uiMode==='cinema'&&showPlan){
-
-  if(minute<maxMin){
-   beatElapsed+=dt*1000;
-   let stepped=false;
-   while(beatElapsed>=beatDuration&&minute<maxMin){
-    beatElapsed-=beatDuration;
-    const previous=minute,next=nextShowStep(showPlan,minute);
-    fromMinute=previous;
-    minute=Math.min(maxMin,next.minute);
-    fastForward=next.fast;skippingPlateau=next.skippingPlateau;
-    beatDuration=next.fast?44:140;
-
-    stepped=true;
-   }
-   const t=minute>=maxMin?1:Math.min(1,beatElapsed/beatDuration);
-   playHead=fromMinute+(minute-fromMinute)*(1-(1-t)*(1-t));
-   if(stepped){render(now);renderedThisFrame=true;}else if(playHead!==minute)updateSliderVisual(playHead);
-  }
-  if(minute>=maxMin){
-   minute=maxMin;playHead=maxMin;updateSliderVisual(maxMin);
-   stop();document.body.classList.remove('playback-paused');render(now);
-   drawCanvasNow(now);return;
-  }
+ playHead=Math.min(maxMin,playHead+dt*6.5);
+ const nextMin=Math.min(maxMin,Math.floor(playHead+1e-6));
+ if(nextMin!==minute){
+  minute=nextMin;
+  render(now);
  }else{
-  playHead=Math.min(maxMin,playHead+dt*6.5);
-  const nextMin=Math.min(maxMin,Math.floor(playHead+1e-6));
-  if(nextMin!==minute){minute=nextMin;render(now);renderedThisFrame=true;}
-  else updateSliderVisual(playHead);
-  if(minute>=maxMin){playHead=maxMin;updateSliderVisual(maxMin);stop();document.body.classList.remove('playback-paused');render(now);drawCanvasNow(now);return;}
+  updateSliderVisual(playHead);
+  routeCanvas.render(now);
  }
- if(!renderedThisFrame)routeCanvas.render(now);
+ if(minute>=maxMin){
+  stop();
+  document.body.classList.remove('playback-paused');
+  render(now);
+  drawCanvasNow(now);
+  return;
+ }
  rafId=requestAnimationFrame(frameLoop);
 }
 
@@ -644,7 +576,7 @@ function updateFitButton(){
 function fitAll(){
  const s=$('map-scroll');
  const padX=uiMode==='zen'?24:innerWidth>900?64:20;
- const topOcc=uiMode==='zen'?16:uiMode==='cinema'?16:innerWidth>900?58:58;
+ const topOcc=uiMode==='zen'?16:58;
  const botOcc=uiMode==='zen'?16:innerWidth>900?84:108;
  const availW=Math.max(120,s.clientWidth-padX);
  const availH=Math.max(120,s.clientHeight-topOcc-botOcc);

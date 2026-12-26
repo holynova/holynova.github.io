@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 209,
+  "totalRepos": 210,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -172,12 +172,12 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "收录刘瑜的 59 篇作品，52 篇可直接阅读。可按年份或分类查找，一键切换滚动阅读与电子书翻页。",
-            "en": "Browse 59 works by Liu Yu by year or category, including 52 full texts. Switch between scrolling and turning pages with a single tap."
+            "zh": "收录刘瑜的 111 条作品与资料，其中 52 篇可直接阅读全文。按年份或分类查找，支持滚动阅读和电子书翻页。",
+            "en": "Explore 111 entries, including 52 full texts, reading guides and courses. Browse by year or category and switch between scrolling and page turns."
           },
           "homepage": "https://liuyu.xiaosang.cc/",
           "screenshot": "screenshots/liuyu-archive.png",
-          "pushed_at": "2026-12-25",
+          "pushed_at": "2026-12-26",
           "commit_time": "2026-12-25T17:51:58+08:00",
           "hidden": false
         },
@@ -296,7 +296,7 @@
           "screenshot": "screenshots/poteto-handbook.png",
           "pushed_at": "2026-12-11",
           "commit_time": "2026-12-11T15:43:18+08:00",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "color-arrangement-gallery",
@@ -436,7 +436,7 @@
           "screenshot": "screenshots/classic-literature-covers.png",
           "pushed_at": "2026-11-26",
           "commit_time": "2026-11-26T09:50:00+08:00",
-          "hidden": false
+          "hidden": true
         },
         {
           "name": "ai-coding-thinkers",
@@ -1443,8 +1443,8 @@
             "en": "Silver River"
           },
           "desc": {
-            "zh": "一大一小两条银龙在沉木和水草间巡游。听回水和气泡声，切到月光下，看豹纹翼甲鲶沿砂床觅食。",
-            "en": "Watch two silver arowanas glide between driftwood and aquatic plants. Turn on water sounds and switch to moonlight to follow a sailfin pleco along the sand."
+            "zh": "在三维鱼缸里观察银龙鱼和新加入的四种鱼，切换鱼群，调整光线与水下视角。",
+            "en": "Watch a silver arowana and four additional fish species in a 3D tank. Switch schools, lighting and underwater views."
           },
           "url": "https://github.com/holynova/arowana-aquarium",
           "homepage": "https://tools.xiaosang.cc/arowana-aquarium/",
@@ -2438,7 +2438,7 @@
             "en": "Acrostic poem card generator and elegant Chinese layout tool"
           },
           "url": "https://github.com/holynova/head_tail_poem",
-          "pushed_at": "2021-12-10",
+          "pushed_at": "2026-12-26",
           "stars": 4,
           "homepage": "https://head-tail-poem.xiaosang.cc/",
           "commit_time": "2021-12-10T17:54:44+08:00",
@@ -2673,7 +2673,7 @@
           "pushed_at": "2026-08-02",
           "homepage": "https://xiaosang.cc/chrome-session-tui/",
           "commit_time": "2026-08-02T00:03:43+08:00",
-          "hidden": false,
+          "hidden": true,
           "is_featured": true,
           "screenshot": "screenshots/chrome-session-tui.png",
           "action": "mac"
@@ -2884,7 +2884,7 @@
           "homepage": "https://xiaosang.cc/shanghai-metro-night/",
           "screenshot": "screenshots/shanghai-metro-night.png",
           "video": "screenshots/shanghai-metro-night.mp4",
-          "pushed_at": "2026-12-25",
+          "pushed_at": "2026-12-26",
           "commit_time": "2026-12-25T15:59:47+08:00",
           "hidden": false,
           "action": "web"
@@ -3109,7 +3109,7 @@
           "url": "https://github.com/holynova/pre_tax_salary_calculator",
           "pushed_at": "2024-12-23",
           "commit_time": "2024-12-23T21:56:36+08:00",
-          "hidden": false,
+          "hidden": true,
           "is_featured": true,
           "screenshot": "screenshots/pre_tax_salary_calculator.png",
           "homepage": "https://xiaosang.cc/pre-tax-salary-calculator/",
@@ -3130,6 +3130,25 @@
           "is_featured": true,
           "screenshot": "screenshots/offer_calculator.png",
           "action": "web"
+        },
+        {
+          "name": "salary-calculator",
+          "title": {
+            "zh": "工资计算器 · 税后工资倒推",
+            "en": "Take-Home Pay Calculator"
+          },
+          "lang": "TypeScript",
+          "desc": {
+            "zh": "输入目标到手月薪，估算税前工资，查看个人五险一金、月均个税和工资曲线。",
+            "en": "Estimate gross monthly pay from a take-home target and explore social insurance, housing fund, income tax and the salary curve."
+          },
+          "url": "https://github.com/holynova/salary-calculator",
+          "homepage": "https://tools.xiaosang.cc/salary-calculator/",
+          "screenshot": "screenshots/salary-calculator.png",
+          "pushed_at": "2026-12-01",
+          "commit_time": "2026-12-01T15:43:02+08:00",
+          "hidden": false,
+          "action": "web"
         }
       ]
     },
@@ -3148,8 +3167,8 @@
           },
           "lang": "TypeScript",
           "desc": {
-            "zh": "让鼎煮肉回血，用匜浇水灭火，再让盘接水护住全队。招募 18 件青铜器灵，拖拽布阵、合成升星，战后对照馆藏照片识器。",
-            "en": "Choose from 18 Chinese bronzes to build your squad. A cauldron cooks meat to heal allies, a ewer douses flames and a basin catches the water to shield your team. Compare each piece with museum photographs."
+            "zh": "从 15 种入门青铜器开始招募、合成和布阵，搭配羁绊迎战，打开图鉴查看器物原型。",
+            "en": "Recruit, combine and position 15 introductory bronze artifacts. Build synergies and explore their real-world counterparts in the collection."
           },
           "url": "https://github.com/holynova/bronze-autochess",
           "homepage": "https://bronze-autochess.xiaosang.cc/",
@@ -3164,13 +3183,13 @@
         {
           "name": "bronze-match3",
           "title": {
-            "zh": "路普循环 · 青铜三消",
+            "zh": "青铜三消",
             "en": "Bronze Match 3"
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "先消盘，再消匜，水流冲过整列。为编钟蓄力，敲响后让水浪与剑光交汇。图鉴里能查 11 件青铜器的读音和用途。",
-            "en": "Match basins, then pouring vessels to clear a column. Ring the bell to combine waves and sword strikes. Explore the names and uses of 11 bronzes in Chinese."
+            "zh": "在十二个展厅里配对 60 件青铜器。按六色底板找出相同器物，听器名读音，收集展品图鉴。",
+            "en": "Match 60 bronzes across 12 galleries using six colored tiles, hear each name and collect the exhibits."
           },
           "url": "https://github.com/holynova/bronze-match3",
           "homepage": "https://bronze-match3.xiaosang.cc/",
@@ -3323,20 +3342,20 @@
           "screenshot": "screenshots/woool-survivor-game.png",
           "pushed_at": "2026-11-10",
           "commit_time": "2026-11-10T16:39:52+08:00",
-          "hidden": false,
+          "hidden": true,
           "action": "game"
         },
         {
           "name": "mafa-survivor",
           "lang": "TypeScript",
           "desc": {
-            "zh": "玛法幸存者 v1.2.5，战法道三职业、十张地图。十分钟一局，可手动换装、进化技能，道士最多带八只骷髅和四只神兽。",
-            "en": "Mafa Survivor v1.2.5 features ten-minute runs across ten maps. Swap gear, evolve skills and choose from three classes. Taoists can summon up to eight skeletons and four divine beasts."
+            "zh": "在十分钟的战斗里学习招式，搭配护符解锁进化。可对照强化前后的效果、追踪材料并在演武场试招。",
+            "en": "Survive a ten-minute battle, pair skills with charms and unlock evolutions. Compare attacks, track upgrades and try them in the training arena."
           },
           "url": "https://github.com/holynova/mafa-survivor",
           "homepage": "https://xiaosang.cc/mafa-survivor/?survivor",
           "screenshot": "screenshots/mafa-survivor.png",
-          "pushed_at": "2026-12-25",
+          "pushed_at": "2026-12-26",
           "commit_time": "2026-12-25T23:47:57+08:00",
           "hidden": false,
           "action": "game",
@@ -3570,7 +3589,7 @@
           "url": "https://github.com/holynova/24points",
           "pushed_at": "2026-08-11",
           "homepage": "https://24points.xiaosang.cc/",
-          "hidden": false,
+          "hidden": true,
           "is_featured": true,
           "screenshot": "screenshots/24points.png",
           "commit_time": "2026-08-11T08:57:16Z",

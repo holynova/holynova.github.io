@@ -24,3 +24,6 @@ README.en.md
 classic-literature-covers/.wrangler/
 plant-survivors-ui/qa/
 data/user-likes.json
+
+.agents/
+.agents/**
