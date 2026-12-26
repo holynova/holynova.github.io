@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 207,
+  "totalRepos": 208,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -3692,6 +3692,33 @@
           "hidden": false,
           "is_featured": true,
           "action": "web"
+        },
+        {
+          "name": "cyber-edc",
+          "title": {
+            "zh": "赛博 EDC",
+            "en": "Cyber EDC"
+          },
+          "lang": "Java",
+          "desc": {
+            "zh": "轻推磁吸滑块、拨动分档旋钮，或压住双簧后松手。Android 版有 17 款随身机械玩具，可单独调节每款的振动脉宽，支持单手和离线把玩。网页可试听、试玩其中 5 款。",
+            "en": "Slide a magnetic tab, turn a dial or release a spring. Try five toys in the browser or download all 17 on Android for offline play, adjustable vibration and one-handed controls."
+          },
+          "url": "https://github.com/holynova/cyber-edc",
+          "homepage": "https://cyber-edc.xiaosang.cc/",
+          "screenshot": "screenshots/cyber-edc.png",
+          "video": "screenshots/cyber-edc.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T21:32:50+08:00",
+          "hidden": false,
+          "action": "download",
+          "viewport": "mobile",
+          "summary": {
+            "zh": "17 款 Android 触感玩具，转旋钮、推滑块、压弹簧。网页可试玩 5 款。",
+            "en": "17 haptic toys for Android, from magnetic sliders to spring presses. Try five online."
+          },
+          "landing": "/software/cyber-edc/",
+          "webDemo": true
         }
       ]
     },

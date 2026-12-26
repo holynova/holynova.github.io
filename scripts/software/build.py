@@ -24,7 +24,7 @@ for i,name in ids.items():
         repos[name]['landing']=route(i)
         if i in new_covers and (not repos[name].get('cover') or repos[name]['cover'].startswith('software/media/cover-')):
             repos[name]['cover']=f'software/media/cover-{i}.webp'
-        if i in (93,125,130,141,145,166):
+        if i in (93,125,130,141,145,166,208):
             repos[name]['webDemo']=True
         title=apps[i][2]
         repos[name].setdefault('title',dict(zh=title,en=english.get(i,title)))
@@ -102,7 +102,7 @@ def action(i):
     if i in store:return '前往 Chrome 商店','https://chromewebstore.google.com/detail/'+store[i],'out'
     if i in web:return web[i],repos[ids[i]]['homepage'],'out'
     if i not in packages:return '查看运行步骤','#setup','terminal'
-    label='下载 Mac 版' if i in mac else '下载 Android 版' if i in (144,145) else '下载 Windows 版' if i in (147,166) else '下载扩展包' if apps[i][1]==0 else '下载项目源码'
+    label='下载 Mac 版' if i in mac else '下载 Android 版' if i in (144,145,208) else '下载 Windows 版' if i in (147,166) else '下载扩展包' if apps[i][1]==0 else '下载项目源码'
     return label,packages[i]['files'][0]['url'],'download'
 
 def size(file):
@@ -129,8 +129,8 @@ def actions(i):
         package=packages[i]
         meta=f'<span>{package["version"]} · {size(package["files"][0])}</span>'
     qr=''
-    if i in (93,125,130,144,145):
-        purpose='下载 APK' if i in (144,145) else '打开网页版'
+    if i in (93,125,130,144,145,208):
+        purpose='下载 APK' if i in (144,145,208) else '打开网页版'
         qr=f'''<button type="button" class="qr" aria-haspopup="dialog" data-qr="/software/media/qr-{i}.png" aria-label="手机扫码{purpose}">{svg('grid')} 手机扫码</button>'''
     return f'''<div class="actions"><a class="primary" href="{url}">{svg(key)}{label}</a><a class="secondary" href="{extra[0]}">{extra[1]} {svg(secondary)}</a></div>
     <div class="spec">{meta}<span>{platform}</span>{qr}</div>'''

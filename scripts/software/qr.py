@@ -10,7 +10,7 @@ catalog = json.loads((root / 'data/repos.json').read_text())
 names = json.loads((folder / 'ids.json').read_text())
 repos = {r['name']: r for cat in catalog['categories'] for r in cat['repos']}
 
-for key in ('93', '125', '130', '144', '145'):
+for key in ('93', '125', '130', '144', '145', '208'):
     url = (packages[key]['files'][0]['url'] if key in packages
            else repos[names[key]]['homepage'])
     assert url.startswith('https://')

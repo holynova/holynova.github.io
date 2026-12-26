@@ -401,6 +401,8 @@
   EN: Offline exact Texas Hold'em final hand probability calculator
 - [emoji_life](https://xiaosang.cc/emoji-life/): 单文件网页应用：用 Emoji 表情符号生成生动的人生时间线
   EN: A single-file web app to generate your life timeline with emojis
+- [赛博 EDC](https://xiaosang.cc/software/cyber-edc/): 轻推磁吸滑块、拨动分档旋钮，或压住双簧后松手。Android 版有 17 款随身机械玩具，可单独调节每款的振动脉宽，支持单手和离线把玩。网页可试听、试玩其中 5 款。
+  EN: Slide a magnetic tab, turn a dial or release a spring. Try five toys in the browser or download all 17 on Android for offline play, adjustable vibration and one-handed controls.
 
 ## 游戏实验
 

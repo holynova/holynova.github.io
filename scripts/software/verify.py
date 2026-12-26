@@ -65,7 +65,7 @@ for i,*_ in products:
             assert (root/f'software/media/{prefix}-{i}.webp').is_file()
     if i in gallery:
         assert source.count('data-view=')==source.count('class="zoom"')==len(gallery[i]), name
-    if i in (93,125,130,144,145):
+    if i in (93,125,130,144,145,208):
         assert f'data-qr="/software/media/qr-{i}.png"' in source
         assert (root/f'software/media/qr-{i}.png').is_file()
     assert 'https://xiaosang.cc'+pages[name] in source

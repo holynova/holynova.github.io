@@ -150,5 +150,15 @@
         "size": 305693
       }
     ]
+  },
+  "208": {
+    "version": "v0.6.3",
+    "release": "https://github.com/holynova/cyber-edc/releases/tag/v0.6.3",
+    "files": [
+      {
+        "url": "https://github.com/holynova/cyber-edc/releases/download/v0.6.3/CyberEDC-0.6.3.apk",
+        "size": 6561967
+      }
+    ]
   }
 }
