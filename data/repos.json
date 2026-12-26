@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 208,
+  "totalRepos": 209,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1379,6 +1379,25 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "shanghai-roads",
+          "lang": "HTML",
+          "title": {
+            "zh": "上海公路长度榜",
+            "en": "Shanghai’s Longest Roads"
+          },
+          "desc": {
+            "zh": "不出上海，一条公路能走多远？跟着地图从第十名倒数到第一名。横竖版可切换，也可以按路名跳着看。",
+            "en": "How far can one road take you within Shanghai? Watch the countdown in landscape or portrait, or pick a road to follow on the map."
+          },
+          "url": "https://github.com/holynova/shanghai-roads",
+          "homepage": "https://roads.xiaosang.cc/",
+          "screenshot": "screenshots/shanghai-roads.png",
+          "video": "screenshots/shanghai-roads.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T21:33:47+08:00",
+          "hidden": false
+        },
         {
           "name": "escher-studies",
           "lang": "HTML",

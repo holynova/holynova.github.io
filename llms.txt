@@ -162,6 +162,8 @@
 
 ## 创意视觉
 
+- [上海公路长度榜](https://roads.xiaosang.cc/): 不出上海，一条公路能走多远？跟着地图从第十名倒数到第一名。横竖版可切换，也可以按路名跳着看。
+  EN: How far can one road take you within Shanghai? Watch the countdown in landscape or portrait, or pick a road to follow on the map.
 - [不可能的空间](https://escher.xiaosang.cc/): 三支受埃舍尔启发的 Blender 短片。看阶梯、重力和镜面如何制造错觉，再切到白模和线框，拆开场景。
   EN: Three Blender films inspired by M. C. Escher. See how the stairs, shifting gravity and a mirrored sphere work in clay, wireframe and exploded views.
 - [光影集](https://xiaosang.cc/video-gallery/): 六部用 Remotion 和 Motion Canvas 制作的短片，涵盖国庆巡礼、科技讲解和游戏故事。
