@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-26",
-  "totalRepos": 212,
+  "lastUpdated": "2026-12-27",
+  "totalRepos": 215,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1379,6 +1379,60 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "pixel-arranger",
+          "lang": "TypeScript",
+          "title": {
+            "zh": "像素编曲台",
+            "en": "Pixel Arranger"
+          },
+          "desc": {
+            "zh": "把 MIDI 改编成 8 位芯片音乐。比较原曲和重编版，调整四条声部，导出 WAV 或 MIDI。",
+            "en": "Turn a MIDI file into chip music. Compare the original and the new arrangement, mix four voices and export WAV or MIDI."
+          },
+          "url": "https://github.com/holynova/pixel-arranger",
+          "homepage": "https://pixel-arranger.xiaosang.cc/",
+          "screenshot": "screenshots/pixel-arranger.png",
+          "pushed_at": "2026-12-27",
+          "commit_time": "2026-12-27T07:00:28+08:00",
+          "hidden": false
+        },
+        {
+          "name": "chimeworks",
+          "lang": "HTML",
+          "title": {
+            "zh": "机械音花园",
+            "en": "Clockgarden"
+          },
+          "desc": {
+            "zh": "弹球落在弦、木琴、铜钹和金属音条上，完成 1,372 次击打。可跳到五处乐段，观看 3 分 28 秒的演奏。",
+            "en": "Watch marbles strike strings, wood, brass and bells 1,372 times in a 3:28 mechanical concert. Jump to five moments in the performance."
+          },
+          "url": "https://github.com/holynova/chimeworks",
+          "homepage": "https://chimeworks.xiaosang.cc/",
+          "screenshot": "screenshots/chimeworks.png",
+          "pushed_at": "2026-12-27",
+          "commit_time": "2026-12-27T07:00:32+08:00",
+          "hidden": false
+        },
+        {
+          "name": "pocket-color-films",
+          "lang": "HTML",
+          "title": {
+            "zh": "Pocket Color Films",
+            "en": "Pocket Color Films"
+          },
+          "desc": {
+            "zh": "四支 18 秒产品概念片，展示透明掌机、两版机械键盘和逐层展开的 Mac mini。",
+            "en": "Four 18-second concept films starring a transparent handheld, two takes on a keyboard, and an exploded view of a Mac mini."
+          },
+          "url": "https://github.com/holynova/pocket-color-films",
+          "homepage": "https://pocket-color-films.xiaosang.cc/",
+          "screenshot": "screenshots/pocket-color-films.png",
+          "pushed_at": "2026-12-27",
+          "commit_time": "2026-12-27T07:00:29+08:00",
+          "hidden": false
+        },
         {
           "name": "shanghai-rides",
           "lang": "Python",

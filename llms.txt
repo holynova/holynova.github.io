@@ -158,6 +158,12 @@
 
 ## 创意视觉
 
+- [像素编曲台](https://pixel-arranger.xiaosang.cc/): 把 MIDI 改编成 8 位芯片音乐。比较原曲和重编版，调整四条声部，导出 WAV 或 MIDI。
+  EN: Turn a MIDI file into chip music. Compare the original and the new arrangement, mix four voices and export WAV or MIDI.
+- [机械音花园](https://chimeworks.xiaosang.cc/): 弹球落在弦、木琴、铜钹和金属音条上，完成 1,372 次击打。可跳到五处乐段，观看 3 分 28 秒的演奏。
+  EN: Watch marbles strike strings, wood, brass and bells 1,372 times in a 3:28 mechanical concert. Jump to five moments in the performance.
+- [Pocket Color Films](https://pocket-color-films.xiaosang.cc/): 四支 18 秒产品概念片，展示透明掌机、两版机械键盘和逐层展开的 Mac mini。
+  EN: Four 18-second concept films starring a transparent handheld, two takes on a keyboard, and an exploded view of a Mac mini.
 - [轨迹放映室](https://shanghai-rides.xiaosang.cc/): 先移开山体和屋顶，看轨道与载具怎样连接，再坐上第一排。四部 Blender 短片带你看上海迪士尼的三座过山车和雷鸣山漂流。
   EN: See the track beneath the scenery, then take the front seat. Four Blender films explore three roller coasters and a river rapids ride at Shanghai Disneyland.
 - [上海公路长度榜](https://roads.xiaosang.cc/): 不出上海，一条公路能走多远？跟着地图从第十名倒数到第一名。横竖版可切换，也可以按路名跳着看。
