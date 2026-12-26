@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 202,
+  "totalRepos": 203,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2283,6 +2283,24 @@
         "en": "Language"
       },
       "repos": [
+        {
+          "name": "office-english",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "外企英语",
+            "en": "Office English"
+          },
+          "desc": {
+            "zh": "开会没听清、暂时接不了急活、想请同事看 PR，英语怎么说？74 个场景各有三种回应，另附 52 条缩写和插图 PDF。",
+            "en": "Ask a colleague to repeat a point, turn down a rush request or get a PR reviewed. Compare three replies in each of 74 scenarios, with 52 abbreviations and an illustrated PDF."
+          },
+          "url": "https://github.com/holynova/office-english",
+          "homepage": "https://office-english.xiaosang.cc/",
+          "screenshot": "screenshots/office-english.png",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T10:46:29+08:00",
+          "hidden": false
+        },
         {
           "name": "flash-card",
           "lang": "TypeScript",

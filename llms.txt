@@ -260,6 +260,8 @@
 
 ## 语言文化
 
+- [外企英语](https://office-english.xiaosang.cc/): 开会没听清、暂时接不了急活、想请同事看 PR，英语怎么说？74 个场景各有三种回应，另附 52 条缩写和插图 PDF。
+  EN: Ask a colleague to repeat a point, turn down a rush request or get a PR reviewed. Compare three replies in each of 74 scenarios, with 52 abbreviations and an illustrated PDF.
 - [苔卡](https://xiaosang.cc/software/flash-card/): 移动端优先的间隔重复记忆闪卡 PWA，支持牌组、离线学习与云同步
   EN: Mobile-first spaced repetition memory flashcards PWA application
 - [head_tail_poem_generator](https://xiaosang.cc/head-tail-poem-generator/): 古风藏头诗与藏尾诗生成排版工具
