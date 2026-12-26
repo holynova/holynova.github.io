@@ -2347,14 +2347,14 @@
             "en": "Reply Deck"
           },
           "desc": {
-            "zh": "被同事打趣、被亲戚追问收入，怎么接话？从小红书点赞和收藏都过千的笔记里，挑出能解围或逗笑人的高赞回复。可按场景搜索、收藏和分享。",
-            "en": "A coworker needles you or a relative asks about your pay. Browse tactful and funny replies from popular Xiaohongshu posts, search by situation and share a card."
+            "zh": "同事打趣、亲戚追问收入，怎么接话？AI 从小红书评论和楼中楼里挑出能解围或逗笑人的回答，按场景整理，可搜索、收藏和分享。",
+            "en": "A coworker teases you or a relative asks about your pay. Compare tactful and funny replies selected by AI from Xiaohongshu comments and threads. Search, save or share your favorites."
           },
           "url": "https://github.com/holynova/how-to-reply",
           "homepage": "https://reply.xiaosang.cc/",
           "screenshot": "screenshots/how-to-reply.png",
           "pushed_at": "2026-12-26",
-          "commit_time": "2026-12-26T12:24:47+08:00",
+          "commit_time": "2026-12-26T22:02:03+08:00",
           "hidden": false
         },
         {
