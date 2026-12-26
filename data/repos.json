@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 206,
+  "totalRepos": 207,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1380,6 +1380,25 @@
       },
       "repos": [
         {
+          "name": "escher-studies",
+          "lang": "HTML",
+          "title": {
+            "zh": "不可能的空间",
+            "en": "Impossible Spaces"
+          },
+          "desc": {
+            "zh": "三支受埃舍尔启发的 Blender 短片。看阶梯、重力和镜面如何制造错觉，再切到白模和线框，拆开场景。",
+            "en": "Three Blender films inspired by M. C. Escher. See how the stairs, shifting gravity and a mirrored sphere work in clay, wireframe and exploded views."
+          },
+          "url": "https://github.com/holynova/escher-studies",
+          "homepage": "https://escher.xiaosang.cc/",
+          "screenshot": "screenshots/escher-studies.png",
+          "video": "screenshots/escher-studies.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T20:56:57+08:00",
+          "hidden": false
+        },
+        {
           "name": "video-gallery",
           "lang": "HTML",
           "title": {
@@ -1387,15 +1406,14 @@
             "en": "Video Gallery"
           },
           "desc": {
-            "zh": "九部代码短片。跟着三支 Blender 动画，从版画走进白模和线框，拆开无尽阶梯、三重引力与镜球回廊。",
-            "en": "Nine short films, including three Blender studies that reveal the meshes behind an endless staircase, three directions of gravity and a mirrored hall."
+            "zh": "六部用 Remotion 和 Motion Canvas 制作的短片，涵盖国庆巡礼、科技讲解和游戏故事。",
+            "en": "Six films on national holidays, technology and game lore, made with Remotion and Motion Canvas."
           },
           "url": "https://github.com/holynova/video-gallery",
           "homepage": "https://xiaosang.cc/video-gallery/",
           "screenshot": "screenshots/video-gallery.png",
-          "video": "screenshots/video-gallery.mp4",
           "pushed_at": "2026-12-26",
-          "commit_time": "2026-12-26T12:37:06+08:00",
+          "commit_time": "2026-12-26T20:57:29+08:00",
           "hidden": false
         },
         {
