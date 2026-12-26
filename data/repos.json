@@ -25,7 +25,8 @@
           "title": {
             "zh": "X 书签回看",
             "en": "X Bookmark Recall"
-          }
+          },
+          "landing": "/software/x-bookmark-recall/"
         },
         {
           "name": "prompt_one_by_one",
@@ -41,7 +42,13 @@
           "commit_time": "2026-08-01T16:19:14+08:00",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://tools.xiaosang.cc/prompt-one-by-one/"
+          "homepage": "https://tools.xiaosang.cc/prompt-one-by-one/",
+          "landing": "/software/prompt-one-by-one/",
+          "cover": "software/media/cover-2.webp",
+          "title": {
+            "zh": "逐条生图",
+            "en": "Prompt One by One"
+          }
         },
         {
           "name": "github-pages-detector-extension",
@@ -56,7 +63,13 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/github-pages-detector-extension.png",
-          "commit_time": "2026-08-11T08:55:59Z"
+          "commit_time": "2026-08-11T08:55:59Z",
+          "landing": "/software/github-pages-detector-extension/",
+          "cover": "software/media/cover-3.webp",
+          "title": {
+            "zh": "GitHub Pages Detector",
+            "en": "GitHub Pages Detector"
+          }
         },
         {
           "name": "json-workbench-extension",
@@ -71,7 +84,13 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/json-workbench-extension.png",
-          "commit_time": "2026-08-08T00:46:38Z"
+          "commit_time": "2026-08-08T00:46:38Z",
+          "landing": "/software/json-workbench-extension/",
+          "cover": "software/media/cover-4.webp",
+          "title": {
+            "zh": "JSON Workbench",
+            "en": "JSON Workbench"
+          }
         },
         {
           "name": "scrape-to-markdown.chrome",
@@ -86,7 +105,13 @@
           "commit_time": "2026-07-26T13:10:57+08:00",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://tools.xiaosang.cc/scrape-to-markdown-chrome/"
+          "homepage": "https://tools.xiaosang.cc/scrape-to-markdown-chrome/",
+          "landing": "/software/scrape-to-markdown-chrome/",
+          "cover": "software/media/cover-5.webp",
+          "title": {
+            "zh": "网页转 Markdown",
+            "en": "Scrape to Markdown"
+          }
         },
         {
           "name": "youtube-channel-scraper-chrome",
@@ -102,7 +127,12 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/youtube-channel-scraper-chrome.png",
-          "homepage": "https://youtube-channel-scraper-chrome.xiaosang.cc/"
+          "homepage": "https://youtube-channel-scraper-chrome.xiaosang.cc/",
+          "landing": "/software/youtube-channel-scraper-chrome/",
+          "title": {
+            "zh": "YouTube 频道清单",
+            "en": "YouTube Channel Scraper"
+          }
         },
         {
           "name": "collection_miner",
@@ -117,7 +147,13 @@
           "screenshot": "screenshots/collection_miner.png",
           "commit_time": "2026-06-20T20:04:49+08:00",
           "hidden": false,
-          "is_featured": true
+          "is_featured": true,
+          "landing": "/software/collection-miner/",
+          "cover": "software/media/cover-7.webp",
+          "title": {
+            "zh": "收藏夹淘金",
+            "en": "Collection Miner"
+          }
         }
       ]
     },
@@ -1245,7 +1281,17 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/ui-compare-privacy-policy.png",
-          "action": "read"
+          "action": "read",
+          "landing": "/software/ui-compare/",
+          "cover": "software/media/cover-74.webp",
+          "title": {
+            "zh": "UI Compare",
+            "en": "UI Compare"
+          },
+          "summary": {
+            "zh": "在网页上叠加设计稿，用分屏、闪烁和差异热图核对细节。",
+            "en": "Compare designs with live pages using overlays, split views and pixel differences."
+          }
         },
         {
           "name": "industry-book-recommender",
@@ -1637,8 +1683,8 @@
             "en": "Gravity Watch Face"
           },
           "desc": {
-            "zh": "手机全屏 3D 物理重力互动空间：18 套 PBR 物理场景，在球场、金库、灯泡、气球、骰子、玻璃弹珠、冰块与瓷球之外，新增高弹力弹力球、揉皱纸球、原木圆球、天然石球与「纸木石混合」；内置 Kenney / Meta CC0 实录碰撞拟音、分级触觉震动、彩色矢量图标导航与上一套/下一套快捷切换。",
-            "en": "Mobile-first 3D physics interactive playground with 18 PBR scenes—adding Super Bouncy Balls, Crumpled Paper, Wood, Stone, and a weight-contrasting Paper·Wood·Stone mix alongside courts, bulbs, dice, glass, ice, and porcelain—complete with CC0 recorded foley audio, material-tuned haptics, vector icons, and prev/next steppers."
+            "zh": "在网球场、钻石库、玻璃弹珠等 12 套场景中，倾斜手机或拖动桌面摇杆来改变重力方向，感受不同材质的碰撞声和触觉反馈。",
+            "en": "Control gravity by tilting your phone or dragging the desktop joystick. Explore 12 scenes, from a tennis court to glass marbles, with material-specific sounds and haptic feedback."
           },
           "url": "https://github.com/holynova/gravity-watch-face",
           "homepage": "https://gravity-watch-face.xiaosang.cc/",
@@ -1648,11 +1694,14 @@
           "hidden": false,
           "action": "web",
           "summary": {
-            "zh": "倾斜手机，体验 18 套重力物理材质、CC0 实录拟音与碎裂交互。",
-            "en": "Tilt your phone to tumble 18 PBR physics materials with CC0 audio & shatter."
+            "zh": "倾斜手机，在 12 套 3D 场景里体验不同材质的碰撞声和触觉反馈。",
+            "en": "Tilt your phone to explore 12 interactive 3D scenes with impact sounds and haptic feedback."
           },
           "video": "screenshots/gravity-watch-face.mp4",
-          "viewport": "mobile"
+          "viewport": "mobile",
+          "devNote": "/notes/gravity-watch/",
+          "landing": "/software/gravity-watch-face/",
+          "webDemo": true
         },
         {
           "name": "piano-fireworks",
@@ -2116,7 +2165,12 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/ask_all_ai.png",
-          "commit_time": "2026-08-11T08:55:44Z"
+          "commit_time": "2026-08-11T08:55:44Z",
+          "landing": "/software/ask-all-ai/",
+          "title": {
+            "zh": "Ask All AI",
+            "en": "Ask All AI"
+          }
         },
         {
           "name": "video_prompt_generator",
@@ -2147,7 +2201,12 @@
           "is_featured": true,
           "screenshot": "screenshots/image_local_llm.png",
           "commit_time": "2026-08-08T00:43:16Z",
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/image-local-llm/",
+          "title": {
+            "zh": "本地生图工作台",
+            "en": "Local Image Studio"
+          }
         },
         {
           "name": "opencli-pipeline",
@@ -2163,7 +2222,13 @@
           "is_featured": true,
           "commit_time": "2026-07-18T08:14:31Z",
           "screenshot": "screenshots/opencli-pipeline.png",
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/opencli-pipeline/",
+          "cover": "software/media/cover-122.webp",
+          "title": {
+            "zh": "OpenCLI Pipeline",
+            "en": "OpenCLI Pipeline"
+          }
         },
         {
           "name": "notebooklm_one_by_one",
@@ -2179,7 +2244,13 @@
           "hidden": false,
           "is_featured": true,
           "homepage": "https://xiaosang.cc/notebooklm-one-by-one/",
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/notebooklm-one-by-one/",
+          "cover": "software/media/cover-123.webp",
+          "title": {
+            "zh": "NotebookLM 批量制稿",
+            "en": "NotebookLM One by One"
+          }
         },
         {
           "name": "auto-xiao-hong-shu",
@@ -2195,7 +2266,13 @@
           "is_featured": true,
           "homepage": "https://xiaosang.cc/auto-xiao-hong-shu/",
           "screenshot": "screenshots/auto-xiao-hong-shu.png",
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/auto-xiao-hong-shu/",
+          "cover": "software/media/cover-124.webp",
+          "title": {
+            "zh": "小红书创作者助手",
+            "en": "XHS Publisher"
+          }
         }
       ]
     },
@@ -2220,7 +2297,13 @@
           "screenshot": "screenshots/flash-card.png",
           "hidden": false,
           "is_featured": true,
-          "viewport": "mobile"
+          "viewport": "mobile",
+          "landing": "/software/flash-card/",
+          "webDemo": true,
+          "title": {
+            "zh": "苔卡",
+            "en": "Moss Card"
+          }
         },
         {
           "name": "head_tail_poem_generator",
@@ -2300,7 +2383,13 @@
           "hidden": false,
           "is_featured": true,
           "screenshot": "screenshots/flash-words.png",
-          "commit_time": "2026-08-07T13:51:53Z"
+          "commit_time": "2026-08-07T13:51:53Z",
+          "landing": "/software/flash-words/",
+          "webDemo": true,
+          "title": {
+            "zh": "Flash Words",
+            "en": "Flash Words"
+          }
         },
         {
           "name": "xieyin",
@@ -2365,7 +2454,8 @@
           "summary": {
             "zh": "输入网址，对比中国大陆各地的访问状态和耗时。",
             "en": "Enter a URL to compare response times and availability across mainland China."
-          }
+          },
+          "landing": "/software/domestic-site-check/"
         },
         {
           "name": "image-gallery-template",
@@ -2381,7 +2471,12 @@
           "commit_time": "2026-09-22T20:08:00+08:00",
           "hidden": false,
           "is_featured": true,
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/image-gallery-template/",
+          "title": {
+            "zh": "图片画廊模板",
+            "en": "Image Gallery Template"
+          }
         },
         {
           "name": "tiny-icons",
@@ -2467,7 +2562,13 @@
           "commit_time": "2026-08-01T00:26:05+08:00",
           "hidden": false,
           "is_featured": true,
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/multi-screen-view/",
+          "cover": "software/media/cover-139.webp",
+          "title": {
+            "zh": "多屏视口同步",
+            "en": "Viewport Relay"
+          }
         },
         {
           "name": "chrome-session-tui",
@@ -2501,7 +2602,10 @@
           "screenshot": "screenshots/photo-atlas.png",
           "pushed_at": "2026-11-15",
           "commit_time": "2026-11-15T23:51:35+08:00",
-          "hidden": false
+          "hidden": false,
+          "landing": "/software/photo-atlas/",
+          "cover": "software/media/cover-141.webp",
+          "webDemo": true
         }
       ]
     },
@@ -2529,7 +2633,9 @@
           "pushed_at": "2026-12-25",
           "commit_time": "2026-12-25T16:04:37+08:00",
           "hidden": false,
-          "action": "mac"
+          "action": "mac",
+          "landing": "/software/wattbar/",
+          "cover": "software/media/cover-142.webp"
         },
         {
           "name": "BroClean",
@@ -2548,7 +2654,9 @@
           "hidden": false,
           "action": "mac",
           "commit_time": "2026-12-25T16:04:37+08:00",
-          "pushed_at": "2026-12-25"
+          "pushed_at": "2026-12-25",
+          "landing": "/software/broclean/",
+          "cover": "software/media/cover-200.webp"
         },
         {
           "name": "weekly-tools-atlas",
@@ -2591,7 +2699,8 @@
             "zh": "OLED 暗房 3D 年鉴相册整理（Android APK + 桌面版），大视频诊断、焦点大图清理流与离线 260+ 城市解析。",
             "en": "OLED darkroom photo & video organizer with 3D yearbooks, large-video diagnostics, and offline city geocoding."
           },
-          "viewport": "mobile"
+          "viewport": "mobile",
+          "landing": "/software/photoclean/"
         },
         {
           "name": "quliu-clone",
@@ -2615,7 +2724,9 @@
             "zh": "随机照片盲盒 + 刷自己的短视频 + 回到那天，支持 Web 在线体验与原生 Android APK 离线清理。",
             "en": "Turn photo decluttering into a randomized blind-box review with a vertical video feed on Web and native Android."
           },
-          "viewport": "mobile"
+          "viewport": "mobile",
+          "landing": "/software/quliu-clone/",
+          "webDemo": true
         },
         {
           "name": "hk-food-guide",
@@ -2662,7 +2773,9 @@
           "summary": {
             "zh": "在 Windows 上按应用查看用量，找出谁在消耗 VPN 流量。",
             "en": "See which Windows apps are using your VPN traffic."
-          }
+          },
+          "landing": "/software/vpn-ledger/",
+          "cover": "software/media/cover-147.webp"
         },
         {
           "name": "shanghai-metro-night",
@@ -2701,7 +2814,9 @@
           "pushed_at": "2026-12-25",
           "commit_time": "2026-12-25T16:04:37+08:00",
           "hidden": false,
-          "action": "mac"
+          "action": "mac",
+          "landing": "/software/hotspot-ledger/",
+          "cover": "software/media/cover-149.webp"
         },
         {
           "name": "psy-talks",
@@ -2733,7 +2848,13 @@
           "is_featured": true,
           "screenshot": "screenshots/xiaoyuzhou-transcript-downloader.png",
           "commit_time": "2026-08-11T08:55:04Z",
-          "action": "guide"
+          "action": "guide",
+          "landing": "/software/xiaoyuzhou-transcript-downloader/",
+          "cover": "software/media/cover-151.webp",
+          "title": {
+            "zh": "小宇宙文字稿",
+            "en": "Xiaoyuzhou Transcript Downloader"
+          }
         },
         {
           "name": "bookshelf_manager",
@@ -2862,7 +2983,13 @@
           "commit_time": "2025-11-21T23:23:55+08:00",
           "hidden": false,
           "is_featured": true,
-          "homepage": "https://douban-quark-clawer.xiaosang.cc/"
+          "homepage": "https://douban-quark-clawer.xiaosang.cc/",
+          "landing": "/software/douban-quark-clawer/",
+          "cover": "software/media/cover-159.webp",
+          "title": {
+            "zh": "想看片单",
+            "en": "Douban Watchlist"
+          }
         },
         {
           "name": "life_bar_chart",
@@ -3019,7 +3146,9 @@
           "summary": {
             "zh": "在 Windows 上从封面启动游戏，查看评分和磁盘占用。",
             "en": "Launch Windows games from their covers and check ratings and disk usage."
-          }
+          },
+          "landing": "/software/game-shelf/",
+          "webDemo": true
         },
         {
           "name": "plant-survivors-ui",

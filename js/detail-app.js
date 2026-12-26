@@ -60,6 +60,9 @@
       unfavorite: '取消收藏 {name}',
       github: '查看 {name} 的 GitHub 源码',
       open: '打开作品',
+      overview: '软件介绍',
+      development: '开发记录',
+      tryWeb: '直接体验',
       mobileTag: '移动端',
       pinnedTag: '置顶',
       loadingCatalog: '正在加载作品…',
@@ -91,6 +94,9 @@
       unfavorite: 'Remove {name} from saved',
       github: 'View {name} on GitHub',
       open: 'Open project',
+      overview: 'Overview',
+      development: 'Dev notes',
+      tryWeb: 'Try it',
       mobileTag: 'Mobile',
       pinnedTag: 'Pinned',
       loadingCatalog: 'Loading projects…',
@@ -765,7 +771,7 @@
     const starsLabel = formatStars(repo.stars);
     const isLiked = state.likedRepos.has(repo.name);
 
-    const primaryUrl = repo.homepage || repo.url || '';
+    const primaryUrl = repo.landing || repo.homepage || repo.url || '';
     const githubUrl = repo.url || '';
     const escapedPrimary = escapeHtml(primaryUrl);
     const escapedTitle = escapeHtml(repoTitle || repoName);
@@ -805,7 +811,7 @@
 
     const mediaClass = `card-media-link${isMobileForm ? ' is-mobile' : ''}`;
     const mediaWrapperHtml = primaryUrl
-      ? `<a href="${escapedPrimary}" ${external} class="${mediaClass}" aria-label="${escapeHtml(t('open'))} · ${escapedTitle}">${stageInnerHtml}</a>`
+      ? `<a href="${escapedPrimary}" ${external} class="${mediaClass}" aria-label="${escapeHtml(t(repo.landing ? 'overview' : 'open'))} · ${escapedTitle}">${stageInnerHtml}</a>`
       : `<div class="${mediaClass}">${stageInnerHtml}</div>`;
 
     const githubBtnHtml = githubUrl
@@ -823,6 +829,16 @@
     const mobileMetaHtml = `<span class="card-meta-item card-meta-mobile"><svg width="10.5" height="10.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg><span>${escapeHtml(t('mobileTag'))}</span></span>`;
     const metaParts = [];
     if (catName) metaParts.push(`<span class="card-meta-item">${escapeHtml(catName)}</span>`);
+    if (repo.landing) {
+      metaParts.push(`<a class="card-meta-item project-link" href="${escapedPrimary}" ${external}>${t('overview')} ↗</a>`);
+      if (repo.webDemo && repo.homepage) {
+        metaParts.push(`<a class="card-meta-item project-link" href="${escapeHtml(repo.homepage)}" ${external}>${t('tryWeb')} ↗</a>`);
+      }
+    }
+    if (repo.devNote) {
+      const notes = repo.devNote + (state.currentLang === 'en' ? '?lang=en' : '');
+      metaParts.push(`<a class="card-meta-item project-link card-development-btn" href="${escapeHtml(notes)}" ${external}>${t('development')} ↗</a>`);
+    }
     if (isMobileForm) metaParts.push(mobileMetaHtml);
     if (dateLabel) metaParts.push(`<span class="card-meta-item">${escapeHtml(dateLabel)}</span>`);
     if (starsLabel) {

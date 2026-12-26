@@ -1,0 +1,154 @@
+{
+  "1": {
+    "version": "v0.3.0",
+    "release": "https://github.com/holynova/x-bookmark-recall/releases/tag/v0.3.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/x-bookmark-recall/releases/download/v0.3.0/x-bookmark-recall-v0.3.0.zip",
+        "size": 27801
+      }
+    ]
+  },
+  "121": {
+    "version": "v1.5.0",
+    "release": "https://github.com/holynova/image_local_llm/releases/tag/v1.5.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/image_local_llm/archive/refs/tags/v1.5.0.zip"
+      }
+    ]
+  },
+  "133": {
+    "version": "v0.1.0",
+    "release": "https://github.com/holynova/domestic-site-check/releases/tag/v0.1.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/domestic-site-check/releases/download/v0.1.0/domestic-site-check-0.1.0.zip",
+        "size": 171847
+      }
+    ]
+  },
+  "142": {
+    "version": "v1.1.0",
+    "release": "https://github.com/holynova/wattbar/releases/tag/v1.1.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/wattbar/releases/download/v1.1.0/WattBar-1.1.0-macos-universal.zip",
+        "size": 1288645
+      }
+    ]
+  },
+  "144": {
+    "version": "v1.2.0",
+    "release": "https://github.com/holynova/photoclean/releases/tag/v1.2.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/photoclean/releases/download/v1.2.0/PhotoClean-v1.2.0-release.apk",
+        "size": 2862583
+      }
+    ]
+  },
+  "145": {
+    "version": "v1.1.2",
+    "release": "https://github.com/holynova/quliu-clone/releases/tag/v1.1.2",
+    "files": [
+      {
+        "url": "https://github.com/holynova/quliu-clone/releases/download/v1.1.2/Quliu-v1.1.2-release.apk",
+        "size": 5061104
+      }
+    ]
+  },
+  "147": {
+    "version": "v1.1.0",
+    "release": "https://github.com/holynova/vpn-ledger/releases/tag/v1.1.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/vpn-ledger/releases/download/v1.1.0/VpnLedger.exe",
+        "size": 78022057
+      }
+    ]
+  },
+  "149": {
+    "version": "v0.4.0",
+    "release": "https://github.com/holynova/hotspot-ledger/releases/tag/v0.4.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/hotspot-ledger/releases/download/v0.4.0/Hotspot-Ledger-0.4.0-arm64.zip",
+        "size": 1617872
+      }
+    ]
+  },
+  "159": {
+    "version": "v0.2.0",
+    "release": "https://github.com/holynova/douban-quark-clawer/releases/tag/v0.2.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/douban-quark-clawer/releases/download/v0.2.0/douban-quark-workbench-0.2.0.zip",
+        "size": 406452
+      }
+    ]
+  },
+  "166": {
+    "version": "v1.0.3",
+    "release": "https://github.com/holynova/game-shelf/releases/tag/v1.0.3",
+    "files": [
+      {
+        "url": "https://github.com/holynova/game-shelf/releases/download/v1.0.3/Gamefolio-1.0.3-Windows-x64-Online-Setup.exe",
+        "size": 17464990
+      },
+      {
+        "url": "https://github.com/holynova/game-shelf/releases/download/v1.0.3/Gamefolio-1.0.3-Windows-x64-Setup.exe",
+        "size": 313715608
+      }
+    ]
+  },
+  "2": {
+    "version": "v2.3.0",
+    "release": "https://github.com/holynova/prompt_one_by_one/releases/tag/v2.3.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/prompt_one_by_one/releases/download/v2.3.0/prompt_one_by_one_v2.3.0.zip",
+        "size": 64375
+      }
+    ]
+  },
+  "200": {
+    "version": "v0.3.0",
+    "release": "https://github.com/holynova/BroClean/releases/tag/v0.3.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/BroClean/releases/download/v0.3.0/BroClean-0.3.0-macOS-arm64.zip",
+        "size": 1795471
+      }
+    ]
+  },
+  "5": {
+    "version": "v1.1.7",
+    "release": "https://github.com/holynova/scrape-to-markdown.chrome/releases/tag/v1.1.7",
+    "files": [
+      {
+        "url": "https://github.com/holynova/scrape-to-markdown.chrome/releases/download/v1.1.7/scrape-to-markdown-v1.1.7.zip",
+        "size": 177556
+      }
+    ]
+  },
+  "6": {
+    "version": "v1.2.0",
+    "release": "https://github.com/holynova/youtube-channel-scraper-chrome/releases/tag/v1.2.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/youtube-channel-scraper-chrome/releases/download/v1.2.0/youtube-scraper-v1.2.0.zip",
+        "size": 12326
+      }
+    ]
+  },
+  "4": {
+    "version": "v0.1.0",
+    "files": [
+      {
+        "url": "https://github.com/holynova/json-workbench-extension/raw/HEAD/release/json-workbench-extension-0.1.0.zip",
+        "size": 305693
+      }
+    ]
+  }
+}

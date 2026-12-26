@@ -93,3 +93,10 @@
   .cat-tab-btn {padding-inline:8px}
 }
 .card-demo-image[data-src] { visibility:hidden }
+
+.card-meta-row .project-link { color: var(--intro-blue); font-weight: 550; }
+.project-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .bio .profile-links { gap: clamp(10px, 3vw, 16px); }
+  .bio #wave { width: min(40%, calc(100% - 240px)); }
+}

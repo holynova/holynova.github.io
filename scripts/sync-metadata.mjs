@@ -38,9 +38,11 @@ function buildSitemap(catalog) {
     },
   ];
 
+  entries.push({loc: 'https://xiaosang.cc/software/', lastmod: catalog.lastUpdated});
   for (const category of catalog.categories) {
     for (const repo of category.repos) {
       if (repo.hidden || !repo.homepage) continue;
+      if (repo.landing) entries.push({loc: 'https://xiaosang.cc' + repo.landing, lastmod: catalog.lastUpdated});
       if (!isXiaosangHost(repo.homepage)) continue;
       if (seen.has(repo.homepage)) continue;
       seen.add(repo.homepage);
@@ -92,7 +94,7 @@ function buildLlmsTxt(catalog) {
       const title = cleanLine(repo.title?.zh || repo.name);
       const zh = cleanLine(repo.desc?.zh || repo.summary?.zh || '');
       const en = cleanLine(repo.desc?.en || repo.summary?.en || '');
-      lines.push(`- [${title}](${repo.homepage}): ${zh}`);
+      lines.push(`- [${title}](${repo.landing ? 'https://xiaosang.cc' + repo.landing : repo.homepage}): ${zh}`);
       if (en) lines.push(`  EN: ${en}`);
     }
   }

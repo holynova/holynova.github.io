@@ -8,19 +8,19 @@
 
 ## Chrome 插件
 
-- [X 书签回看](https://xiaosang.cc/x-bookmark-recall/): 自动导入 X 书签，在推荐和正在关注的时间线里重读旧收藏
+- [X 书签回看](https://xiaosang.cc/software/x-bookmark-recall/): 自动导入 X 书签，在推荐和正在关注的时间线里重读旧收藏
   EN: Automatically imports X bookmarks and resurfaces them in For You and Following
-- [prompt_one_by_one](https://tools.xiaosang.cc/prompt-one-by-one/): Chrome 扩展：在 Gemini / AI 平台逐条批量执行提示词生成
+- [逐条生图](https://xiaosang.cc/software/prompt-one-by-one/): Chrome 扩展：在 Gemini / AI 平台逐条批量执行提示词生成
   EN: Chrome extension for sequential batch prompt generation on Gemini and AI platforms
-- [github-pages-detector-extension](https://tools.xiaosang.cc/github-pages-detector-extension/): Chrome 扩展：自动检测当前 GitHub 仓库是否存在 Pages 在线预览
+- [GitHub Pages Detector](https://xiaosang.cc/software/github-pages-detector-extension/): Chrome 扩展：自动检测当前 GitHub 仓库是否存在 Pages 在线预览
   EN: Chrome extension detecting active GitHub Pages for repositories automatically
-- [json-workbench-extension](https://tools.xiaosang.cc/json-workbench-extension/): 结构化 JSON 可视化编辑、语法校验与转换 Chrome 扩展
+- [JSON Workbench](https://xiaosang.cc/software/json-workbench-extension/): 结构化 JSON 可视化编辑、语法校验与转换 Chrome 扩展
   EN: Chrome extension for structured JSON visual editing, validation, and conversion
-- [scrape-to-markdown.chrome](https://tools.xiaosang.cc/scrape-to-markdown-chrome/): Chrome 侧边栏扩展：一键提取网页为 Markdown、导出社交数据与媒体
+- [网页转 Markdown](https://xiaosang.cc/software/scrape-to-markdown-chrome/): Chrome 侧边栏扩展：一键提取网页为 Markdown、导出社交数据与媒体
   EN: Chrome side-panel extension to save web content as Markdown and export media
-- [youtube-channel-scraper-chrome](https://youtube-channel-scraper-chrome.xiaosang.cc/): Chrome 扩展：自动滚动抓取 YouTube 频道视频信息并导出 JSON
+- [YouTube 频道清单](https://xiaosang.cc/software/youtube-channel-scraper-chrome/): Chrome 扩展：自动滚动抓取 YouTube 频道视频信息并导出 JSON
   EN: Chrome extension to scrape YouTube channel video info with auto-scroll and JSON export
-- [collection_miner](https://tools.xiaosang.cc/collection-miner/): Chrome 新标签页智能唤醒与重温历史书签扩展
+- [收藏夹淘金](https://xiaosang.cc/software/collection-miner/): Chrome 新标签页智能唤醒与重温历史书签扩展
   EN: Chrome extension that resurfaces forgotten bookmarks on each new tab
 
 ## 纯内容网站
@@ -151,7 +151,7 @@
   EN: Etymology, pronunciation evolution, and cultural background of global brands
 - [char_finder](https://char-finder.xiaosang.cc/): 移动端中文韵脚检索与拼音、声调分析工具
   EN: Mobile Chinese rhyme lookup tool with pinyin and tone analysis
-- [ui-compare-privacy-policy](https://xiaosang.cc/ui-compare-privacy-policy/): UI Compare 浏览器扩展双语隐私政策页面
+- [UI Compare](https://xiaosang.cc/software/ui-compare/): UI Compare 浏览器扩展双语隐私政策页面
   EN: Bilingual privacy policy page for UI Compare Chrome extension
 - [wenwu-checkin](https://xiaosang.cc/wenwu-checkin/): 195 件禁止出境展览的中国国家级文物数字化图鉴
   EN: Mobile catalog of 195 Chinese cultural relics prohibited from overseas exhibition
@@ -192,8 +192,8 @@
   EN: Fifty original AI out-of-frame photographs in a browsable exhibition with subject filters and full-resolution prints.
 - [Windows 95 版式图鉴](https://win95-desktop-atlas.xiaosang.cc/): 同一套 Windows 95 窗口下的十种网页版式，含真实缩略图、特性对照表，以及同素材的海报、杂志、卡片和时间线对照。
   EN: Ten Windows 95 layout studies with real previews, a comparison guide, and side-by-side examples using the same material.
-- [重力物理互动表盘](https://gravity-watch-face.xiaosang.cc/): 手机全屏 3D 物理重力互动空间：18 套 PBR 物理场景，在球场、金库、灯泡、气球、骰子、玻璃弹珠、冰块与瓷球之外，新增高弹力弹力球、揉皱纸球、原木圆球、天然石球与「纸木石混合」；内置 Kenney / Meta CC0 实录碰撞拟音、分级触觉震动、彩色矢量图标导航与上一套/下一套快捷切换。
-  EN: Mobile-first 3D physics interactive playground with 18 PBR scenes—adding Super Bouncy Balls, Crumpled Paper, Wood, Stone, and a weight-contrasting Paper·Wood·Stone mix alongside courts, bulbs, dice, glass, ice, and porcelain—complete with CC0 recorded foley audio, material-tuned haptics, vector icons, and prev/next steppers.
+- [重力物理互动表盘](https://xiaosang.cc/software/gravity-watch-face/): 在网球场、钻石库、玻璃弹珠等 12 套场景中，倾斜手机或拖动桌面摇杆来改变重力方向，感受不同材质的碰撞声和触觉反馈。
+  EN: Control gravity by tilting your phone or dragging the desktop joystick. Explore 12 scenes, from a tennis court to glass marbles, with material-specific sounds and haptic feedback.
 - [花火琴房](https://piano-fireworks.xiaosang.cc/): 任选 55 首曲目，看烟花随节奏绽开，照亮夜空，在湖面留下倒影。
   EN: Choose from 55 recordings and watch fireworks bloom in time with the music and shimmer across the lake.
 - [pingye](https://xiaosang.cc/pingye/): 把人物、产品与项目素材批量拼成海报。支持单卡纹理、从图片取色、浏览器内抠图和 PNG 导出。
@@ -245,22 +245,22 @@
   EN: Compare LLM streaming speed, first-token delay, and delivery cadence across mobile, terminal, web, and desktop interfaces.
 - [医疗单据 OCR 工作台](https://hospital-ocr.xiaosang.cc/): 在浏览器本地识别医疗发票与病历，核对日期、金额和姓名，批量重命名并导出汇总表格
   EN: Browser-based medical receipt OCR: inspect dates, amounts, and names locally, batch rename files, and export summaries.
-- [ask_all_ai](https://tools.xiaosang.cc/ask-all-ai/): 多模型同屏对比：同时向 ChatGPT、Gemini、Grok 与 DeepSeek 提问
+- [Ask All AI](https://xiaosang.cc/software/ask-all-ai/): 多模型同屏对比：同时向 ChatGPT、Gemini、Grok 与 DeepSeek 提问
   EN: Side-by-side streaming comparison of ChatGPT, Gemini, Grok, and DeepSeek responses
 - [video_prompt_generator](https://video-prompt-generator.xiaosang.cc/): 基于参数模板的中英双语 AI 视频生成提示词构建工具
   EN: Bilingual AI video generation prompt builder using structured templates
-- [image_local_llm](https://xiaosang.cc/image-local-llm/): 本地 AI 图像生成工作台：支持批量排队、历史管理与图库展示
+- [本地生图工作台](https://xiaosang.cc/software/image-local-llm/): 本地 AI 图像生成工作台：支持批量排队、历史管理与图库展示
   EN: Local AI image generation workbench with batch queue, history, and gallery
-- [opencli-pipeline](https://tools.xiaosang.cc/opencli-pipeline/): 基于 OpenCLI 调度的本地串行 AI 内容生成与处理管道
+- [OpenCLI Pipeline](https://xiaosang.cc/software/opencli-pipeline/): 基于 OpenCLI 调度的本地串行 AI 内容生成与处理管道
   EN: Local serial AI content generation and processing pipelines via OpenCLI
-- [notebooklm_one_by_one](https://xiaosang.cc/notebooklm-one-by-one/): 基于 NotebookLM 的自动化幻灯片与小红书图文内容生成工具
+- [NotebookLM 批量制稿](https://xiaosang.cc/software/notebooklm-one-by-one/): 基于 NotebookLM 的自动化幻灯片与小红书图文内容生成工具
   EN: Automated NotebookLM slide deck and social media post generator
-- [auto-xiao-hong-shu](https://xiaosang.cc/auto-xiao-hong-shu/): 小红书图文发布自动化工具：支持批量排程、拼图封面与防检测
+- [小红书创作者助手](https://xiaosang.cc/software/auto-xiao-hong-shu/): 小红书图文发布自动化工具：支持批量排程、拼图封面与防检测
   EN: Automated Xiaohongshu post publisher with bulk scheduling and collage covers
 
 ## 语言文化
 
-- [flash-card](https://xiaosang.cc/flash-card/): 移动端优先的间隔重复记忆闪卡 PWA，支持牌组、离线学习与云同步
+- [苔卡](https://xiaosang.cc/software/flash-card/): 移动端优先的间隔重复记忆闪卡 PWA，支持牌组、离线学习与云同步
   EN: Mobile-first spaced repetition memory flashcards PWA application
 - [head_tail_poem_generator](https://xiaosang.cc/head-tail-poem-generator/): 古风藏头诗与藏尾诗生成排版工具
   EN: Classical Chinese acrostic and end-rhyme poem generator and layout tool
@@ -270,7 +270,7 @@
   EN: Acrostic poem card generator and elegant Chinese layout tool
 - [poetry-flow](https://poetry-flow.xiaosang.cc/): 古诗词词句流动与意象连线的交互式可视化展示
   EN: Interactive visualization of poetic flow and imagery connections
-- [flash-words](https://flash-words.xiaosang.cc/): 浏览器端动态文字排版与视频、GIF 导出工具
+- [Flash Words](https://xiaosang.cc/software/flash-words/): 浏览器端动态文字排版与视频、GIF 导出工具
   EN: Browser-based kinetic typography arranging and video/GIF exporter
 - [xieyin](https://tools.xiaosang.cc/xieyin/): 中文同音字词与谐音组合检索生成工具
   EN: Chinese homophone words and pun generator lookup tool
@@ -279,9 +279,9 @@
 
 ## 开发工具
 
-- [线路对照](https://xiaosang.cc/domestic-site-check/): 从中国大陆多地对比网站与关键资源的 HTTP 可达性，查看状态码和分段耗时。
+- [线路对照](https://xiaosang.cc/software/domestic-site-check/): 从中国大陆多地对比网站与关键资源的 HTTP 可达性，查看状态码和分段耗时。
   EN: Compare HTTP availability and timings for websites and individual assets from mainland China.
-- [image-gallery-template](https://gallery-template-demo.xiaosang.cc/): 图片优先的 AI 原生画廊模板：用主题与图片生成可发布网站，内置 Sharp 压缩、内容校验、Umami 统计与静态部署
+- [图片画廊模板](https://xiaosang.cc/software/image-gallery-template/): 图片优先的 AI 原生画廊模板：用主题与图片生成可发布网站，内置 Sharp 压缩、内容校验、Umami 统计与静态部署
   EN: AI-native image gallery template that turns a theme and a folder of images into a shippable static site with Sharp processing, validation, Umami analytics, and deployment guidance
 - [tiny-icons](https://tiny-icons.xiaosang.cc/): Chrome 扩展及网站 Favicon 图标在线生成与导出工具
   EN: Online icon generator and exporter for Chrome extensions and Favicons
@@ -289,36 +289,36 @@
   EN: Fit each line of text to the same width. Choose a font and layout, then copy the typeset text or save a high-resolution poster.
 - [json_to_ts](https://json-to-ts.xiaosang.cc/): 根据 JSON 数据自动推断并生成 TypeScript 类型定义接口
   EN: Infer and generate TypeScript interface definitions from JSON data
-- [multi-screen-view](https://xiaosang.cc/multi-screen-view/): 在多个模拟 iPhone 尺寸的 Chrome 窗口间同步多端交互操作
+- [多屏视口同步](https://xiaosang.cc/software/multi-screen-view/): 在多个模拟 iPhone 尺寸的 Chrome 窗口间同步多端交互操作
   EN: Synchronize responsive interactions across multiple iPhone-sized Chrome windows
 - [chrome-session-tui](https://xiaosang.cc/chrome-session-tui/): macOS 终端下检查与关闭 Chrome 自动化会话的 TUI 工具
   EN: macOS terminal TUI for inspecting and closing Chrome automation sessions
-- [照片足迹](https://xiaosang.cc/photo-atlas/): 扫描本地照片生成城市足迹和旅行年鉴。用行政区轮廓查看到访、重逢和生活城市。
+- [照片足迹](https://xiaosang.cc/software/photo-atlas/): 扫描本地照片生成城市足迹和旅行年鉴。用行政区轮廓查看到访、重逢和生活城市。
   EN: Scan photos locally to map visits, reunions, and home bases in a travel yearbook with administrative boundaries.
 
 ## 生活效率
 
-- [WattBar · Mac 充电功率状态栏工具](https://tools.xiaosang.cc/wattbar/): 在 Mac 菜单栏查看实时充电功率，可切换整机输入、电池净充入和适配器协商上限。
+- [WattBar · Mac 充电功率状态栏工具](https://xiaosang.cc/software/wattbar/): 在 Mac 菜单栏查看实时充电功率，可切换整机输入、电池净充入和适配器协商上限。
   EN: See live charging power in your Mac menu bar. Switch between system input, net battery charge and the negotiated adapter limit.
-- [BroClean · 后台浏览器清理工具](https://tools.xiaosang.cc/broclean/): 从 Mac 菜单栏查看 AI 和自动化工具启动的浏览器，保护使用中的实例，确认后按组关闭。
+- [BroClean · 后台浏览器清理工具](https://xiaosang.cc/software/broclean/): 从 Mac 菜单栏查看 AI 和自动化工具启动的浏览器，保护使用中的实例，确认后按组关闭。
   EN: Inspect browsers started by AI and automation tools, protect active sessions and review groups before closing them from the Mac menu bar.
 - [潮流周刊资源索引](https://tools.xiaosang.cc/weekly-tools-atlas/): 可搜索、筛选潮流周刊第 226 至 275 期推荐的 263 个工具、网站和文章。
   EN: Search and filter 263 tools, sites, and articles from issues 226–275 of Trend Weekly.
-- [PhotoClean · 极简暗房相册整理](https://photoclean.xiaosang.cc/): OLED 极简暗房本地相册整理工具（Android 原生 APK + macOS/Windows）：3D 年鉴翻页书、大视频与相似连拍诊断、焦点大图清理流、离线上百城拍摄地解析，零网络权限。
+- [PhotoClean · 极简暗房相册整理](https://xiaosang.cc/software/photoclean/): OLED 极简暗房本地相册整理工具（Android 原生 APK + macOS/Windows）：3D 年鉴翻页书、大视频与相似连拍诊断、焦点大图清理流、离线上百城拍摄地解析，零网络权限。
   EN: Local-first OLED darkroom photo & video organizer (Android APK + macOS/Windows): 3D yearbook flipbooks, large-video & burst diagnostics, focus-first swipe cleanup, and offline 260+ city geocoding with zero network permission.
-- [去留 · 照片整理与随机回顾](https://quliu.xiaosang.cc/): 去留（Linger）Web 与原生 Android 客户端复刻版：随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，纯本地离线运行，零网络权限。
+- [去留 · 照片整理与随机回顾](https://xiaosang.cc/software/quliu-clone/): 去留（Linger）Web 与原生 Android 客户端复刻版：随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，纯本地离线运行，零网络权限。
   EN: Local-first Web/PWA and native Android recreation of Quliu (Linger): randomized photo blind-box review, upward motion-blur swipe-to-trash, vertical short-video feed, 4-box EXIF & offline map details, and Back-to-That-Day burst cleanup.
 - [香港美食地图与真口碑食单](https://hk-food-guide.xiaosang.cc/): 面向手机的香港美食地图与攻略：全港 29 家核验食店（5 家平价米其林一星、8 家知名名店、16 家本地私藏），含红磡出发路线、避雷平替与一键导航。
   EN: Mobile-first Hong Kong food map and dining guide with 29 vetted spots: 5 affordable 1-Michelin-star eateries, 8 iconic classics, and 16 local favorites, with itineraries and one-tap navigation.
-- [VPN 流量账本](https://vpn-ledger.xiaosang.cc/): 按应用查看 Windows 的 VPN 与全局网络用量，查看未知连接线索和本机历史记录。
+- [VPN 流量账本](https://xiaosang.cc/software/vpn-ledger/): 按应用查看 Windows 的 VPN 与全局网络用量，查看未知连接线索和本机历史记录。
   EN: Track per-app VPN or system-wide traffic on Windows, inspect unidentified connections, and browse local history.
 - [末班之后](https://xiaosang.cc/shanghai-metro-night/): 看上海、北京、广州的地铁线路随首班车逐段亮起，再随末班车熄灭。播放时可切换日志和弹幕，按线路颜色查看开线与收车时间。
   EN: Watch metro lines light up at dawn and fade after the last train in Shanghai, Beijing and Guangzhou. Follow opening and closing times in a live log or scrolling captions, colour-coded by line.
-- [热点账本](https://xiaosang.cc/hotspot-ledger/): 热点账本：Mac 网卡用量与进程活动排行，支持异常提醒、可选断连和重启续接。
+- [热点账本](https://xiaosang.cc/software/hotspot-ledger/): 热点账本：Mac 网卡用量与进程活动排行，支持异常提醒、可选断连和重启续接。
   EN: Local macOS hotspot monitoring with interface usage, process activity, alerts, optional disconnection and session resumption.
 - [psy-talks](https://psy-talks.xiaosang.cc/): 心理咨询常见对话微技能的移动端练习地图，含 v1 练习与 v2 阅读版
   EN: Mobile practice roadmap for counseling microskills, with v1 drills and v2 reader
-- [xiaoyuzhou-transcript-downloader](https://xiaosang.cc/xiaoyuzhou-transcript-downloader/): 小宇宙播客单集音频信息与文字稿批量下载 CLI 工具
+- [小宇宙文字稿](https://xiaosang.cc/software/xiaoyuzhou-transcript-downloader/): 小宇宙播客单集音频信息与文字稿批量下载 CLI 工具
   EN: CLI tool to batch download Xiaoyuzhou FM podcast episode lists and transcripts
 - [bookshelf_manager](https://xiaosang.cc/bookshelf-manager/): 拍照扫描物理图书并在 3D 虚拟书架中检索管理的 Web 应用
   EN: AI-powered app to catalog physical books via photo and browse on a 3D virtual shelf
@@ -330,7 +330,7 @@
   EN: Cinematic Three.js countdown with one-letter-at-a-time A–Z transformations
 - [pdf2wechat](https://tools.xiaosang.cc/pdf2wechat/): 纯前端 PDF 文件转微信长图拼接与分享工具
   EN: Pure frontend PDF to long image stitcher for mobile sharing
-- [douban-quark-clawer](https://douban-quark-clawer.xiaosang.cc/): 豆瓣电影想看清单自动检索夸克网盘资源工具
+- [想看片单](https://xiaosang.cc/software/douban-quark-clawer/): 豆瓣电影想看清单自动检索夸克网盘资源工具
   EN: Automated tool to find Quark cloud drive links for Douban wishlist movies
 - [life_bar_chart](https://xiaosang.cc/life-bar-chart/): 基于 React 与 Canvas 的人生甘特图时间线可视化
   EN: Life timeline visualization as Gantt charts, built with React and Canvas
@@ -349,7 +349,7 @@
   EN: Choose from 12 classic heroes, evolve their signature abilities, and defeat the bosses of three challenging campaigns.
 - [沙棘乱斗](https://bramble-brawl.xiaosang.cc/): 拖动仙人掌英雄躲过怪潮，进化武器和被动技能，在矿区迎战晶核巨像。
   EN: Dodge the horde with a cactus hero, evolve weapons and passives, and take on the mine boss.
-- [游匣 Gamefolio](https://game-shelf.xiaosang.cc/): Windows 本地游戏库，支持封面启动、小黑盒评分、磁盘占用分析和未安装游戏包定位。
+- [游匣 Gamefolio](https://xiaosang.cc/software/game-shelf/): Windows 本地游戏库，支持封面启动、小黑盒评分、磁盘占用分析和未安装游戏包定位。
   EN: A Windows game library with cover-based launching, ratings, a disk usage map and archived game discovery.
 - [植物幸存者](https://xiaosang.cc/plant-survivors-ui/): 在戴夫的营地查图鉴、解锁植物或学习玩法，再选人出发。植物自动攻击，在三张地图上无尽生存。
   EN: Visit Dave’s camp for the guide, upgrades, plant unlocks and tutorial. Choose your hero and fight endless waves across three maps.
