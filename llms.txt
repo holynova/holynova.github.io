@@ -158,6 +158,8 @@
 
 ## 创意视觉
 
+- [轨迹放映室](https://shanghai-rides.xiaosang.cc/): 先移开山体和屋顶，看轨道与载具怎样连接，再坐上第一排。四部 Blender 短片带你看上海迪士尼的三座过山车和雷鸣山漂流。
+  EN: See the track beneath the scenery, then take the front seat. Four Blender films explore three roller coasters and a river rapids ride at Shanghai Disneyland.
 - [上海公路长度榜](https://roads.xiaosang.cc/): 不出上海，一条公路能走多远？跟着地图从第十名倒数到第一名。横竖版可切换，也可以按路名跳着看。
   EN: How far can one road take you within Shanghai? Watch the countdown in landscape or portrait, or pick a road to follow on the map.
 - [不可能的空间](https://escher.xiaosang.cc/): 三支受埃舍尔启发的 Blender 短片。看阶梯、重力和镜面如何制造错觉，再切到白模和线框，拆开场景。

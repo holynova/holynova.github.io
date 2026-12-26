@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 211,
+  "totalRepos": 212,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1379,6 +1379,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "shanghai-rides",
+          "lang": "Python",
+          "title": {
+            "zh": "轨迹放映室",
+            "en": "Shanghai Rides"
+          },
+          "desc": {
+            "zh": "先移开山体和屋顶，看轨道与载具怎样连接，再坐上第一排。四部 Blender 短片带你看上海迪士尼的三座过山车和雷鸣山漂流。",
+            "en": "See the track beneath the scenery, then take the front seat. Four Blender films explore three roller coasters and a river rapids ride at Shanghai Disneyland."
+          },
+          "url": "https://github.com/holynova/shanghai-rides",
+          "homepage": "https://shanghai-rides.xiaosang.cc/",
+          "screenshot": "screenshots/shanghai-rides.png",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T23:28:48+08:00",
+          "hidden": false
+        },
         {
           "name": "shanghai-roads",
           "lang": "HTML",
