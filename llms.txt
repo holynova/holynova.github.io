@@ -345,6 +345,8 @@
 
 ## 游戏交互
 
+- [破空防线](https://skybreak-survivors.xiaosang.cc/): 在悬空港迎击四波无人机。三名英雄各有三种技能，拾取晶体升级，迎战赤铠将军。Windows 单人生存射击。
+  EN: Defend a floating airport against four drone waves and a boss. Pick one of three heroes and collect crystals to upgrade your weapons. A single-player survival shooter for Windows.
 - [器灵争霸 · 青铜演武场](https://bronze-autochess.xiaosang.cc/): 从 15 种入门青铜器开始招募、合成和布阵，搭配羁绊迎战，打开图鉴查看器物原型。
   EN: Recruit, combine and position 15 introductory bronze artifacts. Build synergies and explore their real-world counterparts in the collection.
 - [青铜三消](https://bronze-match3.xiaosang.cc/): 在十二个展厅里配对 60 件青铜器。按六色底板找出相同器物，听器名读音，收集展品图鉴。

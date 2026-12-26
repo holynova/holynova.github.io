@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 210,
+  "totalRepos": 211,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -3159,6 +3159,25 @@
         "en": "Games"
       },
       "repos": [
+        {
+          "name": "skybreak-survivors",
+          "title": {
+            "zh": "破空防线",
+            "en": "Skybreak Survivors"
+          },
+          "lang": "GDScript",
+          "desc": {
+            "zh": "在悬空港迎击四波无人机。三名英雄各有三种技能，拾取晶体升级，迎战赤铠将军。Windows 单人生存射击。",
+            "en": "Defend a floating airport against four drone waves and a boss. Pick one of three heroes and collect crystals to upgrade your weapons. A single-player survival shooter for Windows."
+          },
+          "url": "https://github.com/holynova/skybreak-survivors",
+          "homepage": "https://skybreak-survivors.xiaosang.cc/",
+          "screenshot": "screenshots/skybreak-survivors.png",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T22:59:04+08:00",
+          "hidden": false,
+          "action": "windows"
+        },
         {
           "name": "bronze-autochess",
           "title": {
