@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-26",
-  "totalRepos": 205,
+  "totalRepos": 206,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1379,6 +1379,25 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "video-gallery",
+          "lang": "HTML",
+          "title": {
+            "zh": "光影集",
+            "en": "Video Gallery"
+          },
+          "desc": {
+            "zh": "九部代码短片。跟着三支 Blender 动画，从版画走进白模和线框，拆开无尽阶梯、三重引力与镜球回廊。",
+            "en": "Nine short films, including three Blender studies that reveal the meshes behind an endless staircase, three directions of gravity and a mirrored hall."
+          },
+          "url": "https://github.com/holynova/video-gallery",
+          "homepage": "https://xiaosang.cc/video-gallery/",
+          "screenshot": "screenshots/video-gallery.png",
+          "video": "screenshots/video-gallery.mp4",
+          "pushed_at": "2026-12-26",
+          "commit_time": "2026-12-26T12:37:06+08:00",
+          "hidden": false
+        },
         {
           "name": "arowana-aquarium",
           "lang": "JavaScript",

@@ -162,6 +162,8 @@
 
 ## 创意视觉
 
+- [光影集](https://xiaosang.cc/video-gallery/): 九部代码短片。跟着三支 Blender 动画，从版画走进白模和线框，拆开无尽阶梯、三重引力与镜球回廊。
+  EN: Nine short films, including three Blender studies that reveal the meshes behind an endless staircase, three directions of gravity and a mirrored hall.
 - [银龙水境](https://tools.xiaosang.cc/arowana-aquarium/): 一大一小两条银龙在沉木和水草间巡游。听回水和气泡声，切到月光下，看豹纹翼甲鲶沿砂床觅食。
   EN: Watch two silver arowanas glide between driftwood and aquatic plants. Turn on water sounds and switch to moonlight to follow a sailfin pleco along the sand.
 - [Frosted Noël · 毛玻璃圣诞贺卡](https://tools.xiaosang.cc/frosted-christmas/): 拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。
