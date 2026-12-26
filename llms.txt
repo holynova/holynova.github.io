@@ -359,8 +359,8 @@
   EN: Dodge the horde with a cactus hero, evolve weapons and passives, and take on the mine boss.
 - [游匣 Gamefolio](https://xiaosang.cc/software/game-shelf/): Windows 本地游戏库，支持封面启动、小黑盒评分、磁盘占用分析和未安装游戏包定位。
   EN: A Windows game library with cover-based launching, ratings, a disk usage map and archived game discovery.
-- [植物幸存者](https://xiaosang.cc/plant-survivors-ui/): 在戴夫的营地查图鉴、解锁植物或学习玩法，再选人出发。植物自动攻击，在三张地图上无尽生存。
-  EN: Visit Dave’s camp for the guide, upgrades, plant unlocks and tutorial. Choose your hero and fight endless waves across three maps.
+- [植物幸存者](https://xiaosang.cc/plant-survivors-ui/): 在营地选择首发植物和升级备选，拖动走位，植物自动攻击。击败精英刷新冷却，击败首领强化队伍，在三张地图中挑战无尽生存。
+  EN: Pick a starter and upgrade pool, then dodge while your plants attack. Defeat elites to refresh cooldowns and bosses to boost your team across three endless maps.
 - [传奇世界幸存者 · 移动版](https://xiaosang.cc/woool-survivor-mobile/next/): 单指走位，用战士、法师或道士挑战八章首领。1.1 版有两场独立试招，经典版也可继续。
   EN: Dodge with one finger through eight boss chapters. Version 1.1 adds two boss trials and keeps classic saves separate.
 - [mafa-survivor](https://xiaosang.cc/mafa-survivor/?survivor): 在十分钟的战斗里学习招式，搭配护符解锁进化。可对照强化前后的效果、追踪材料并在演武场试招。

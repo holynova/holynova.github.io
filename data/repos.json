@@ -3309,19 +3309,19 @@
           },
           "lang": "TypeScript",
           "desc": {
-            "zh": "在戴夫的营地查图鉴、解锁植物或学习玩法，再选人出发。植物自动攻击，在三张地图上无尽生存。",
-            "en": "Visit Dave’s camp for the guide, upgrades, plant unlocks and tutorial. Choose your hero and fight endless waves across three maps."
+            "zh": "在营地选择首发植物和升级备选，拖动走位，植物自动攻击。击败精英刷新冷却，击败首领强化队伍，在三张地图中挑战无尽生存。",
+            "en": "Pick a starter and upgrade pool, then dodge while your plants attack. Defeat elites to refresh cooldowns and bosses to boost your team across three endless maps."
           },
           "url": "https://github.com/holynova/plant-survivors-ui",
           "homepage": "https://xiaosang.cc/plant-survivors-ui/",
           "screenshot": "screenshots/plant-survivors-ui.png",
           "pushed_at": "2026-12-26",
-          "commit_time": "2026-12-26T01:03:14+08:00",
+          "commit_time": "2026-12-26T23:04:39+08:00",
           "hidden": false,
           "action": "game",
           "summary": {
-            "zh": "在营地选好植物，再到三张地图里迎战尸潮。",
-            "en": "Choose plants in camp, then take on zombie waves across three maps."
+            "zh": "选一株植物出发，击败精英刷新冷却，击败首领强化队伍。",
+            "en": "Pick a starter, refresh attacks with elite kills and upgrade your team after boss fights."
           },
           "viewport": "mobile"
         },
