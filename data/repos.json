@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-27",
-  "totalRepos": 217,
+  "lastUpdated": "2026-12-28",
+  "totalRepos": 218,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -164,6 +164,23 @@
         "en": "Content-only"
       },
       "repos": [
+        {
+          "name": "xiangbiao-archive",
+          "title": {
+            "zh": "项飙文集",
+            "en": "Xiang Biao Archive"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "从「附近」到全球流动，按主题或年份浏览项飙的 306 条资料。站内可读 147 份原文，还能听播客、看讲座。",
+            "en": "Explore 306 items by or about anthropologist Xiang Biao, from everyday life in the neighborhood to global migration. Read 147 texts, listen to podcasts and watch lectures."
+          },
+          "homepage": "https://xiangbiao.xiaosang.cc/",
+          "screenshot": "screenshots/xiangbiao-archive.png",
+          "pushed_at": "2026-12-28",
+          "commit_time": "2026-12-28T00:18:30+08:00",
+          "hidden": false
+        },
         {
           "name": "liuyu-archive",
           "title": {

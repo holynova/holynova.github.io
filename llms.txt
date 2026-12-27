@@ -25,6 +25,8 @@
 
 ## 纯内容网站
 
+- [项飙文集](https://xiangbiao.xiaosang.cc/): 从「附近」到全球流动，按主题或年份浏览项飙的 306 条资料。站内可读 147 份原文，还能听播客、看讲座。
+  EN: Explore 306 items by or about anthropologist Xiang Biao, from everyday life in the neighborhood to global migration. Read 147 texts, listen to podcasts and watch lectures.
 - [刘瑜文集](https://liuyu.xiaosang.cc/): 收录刘瑜的 111 条作品与资料，其中 52 篇可直接阅读全文。按年份或分类查找，支持滚动阅读和电子书翻页。
   EN: Explore 111 entries, including 52 full texts, reading guides and courses. Browse by year or category and switch between scrolling and page turns.
 - [essay-cliches-2006](https://tools.xiaosang.cc/essay-cliches-2006/): 中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘
