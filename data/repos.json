@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-27",
-  "totalRepos": 215,
+  "totalRepos": 216,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2780,6 +2780,25 @@
         "en": "Productivity"
       },
       "repos": [
+        {
+          "name": "offer_compare",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "Offer 比较神器",
+            "en": "OfferLens"
+          },
+          "desc": {
+            "zh": "对比税后现金、股票与期权的五年归属，以及算上通勤的实际时薪。",
+            "en": "Compare take-home pay, five years of stock and option vesting, and hourly pay including commutes."
+          },
+          "url": "https://github.com/holynova/offer_compare",
+          "homepage": "https://offer-compare.xiaosang.cc/",
+          "screenshot": "screenshots/offer_compare.png",
+          "pushed_at": "2026-12-27",
+          "commit_time": "2026-12-27T23:54:34+08:00",
+          "hidden": false,
+          "action": "web"
+        },
         {
           "name": "wattbar",
           "lang": "Swift",

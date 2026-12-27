@@ -310,6 +310,8 @@
 
 ## 生活效率
 
+- [Offer 比较神器](https://offer-compare.xiaosang.cc/): 对比税后现金、股票与期权的五年归属，以及算上通勤的实际时薪。
+  EN: Compare take-home pay, five years of stock and option vesting, and hourly pay including commutes.
 - [WattBar · Mac 充电功率状态栏工具](https://xiaosang.cc/software/wattbar/): 在 Mac 菜单栏查看实时充电功率，可切换整机输入、电池净充入和适配器协商上限。
   EN: See live charging power in your Mac menu bar. Switch between system input, net battery charge and the negotiated adapter limit.
 - [BroClean · 后台浏览器清理工具](https://xiaosang.cc/software/broclean/): 从 Mac 菜单栏查看 AI 和自动化工具启动的浏览器，保护使用中的实例，确认后按组关闭。
