@@ -89,16 +89,16 @@
     ]
   },
   "166": {
-    "version": "v1.0.3",
-    "release": "https://github.com/holynova/game-shelf/releases/tag/v1.0.3",
+    "version": "v1.0.4",
+    "release": "https://github.com/holynova/game-shelf/releases/tag/v1.0.4",
     "files": [
       {
-        "url": "https://github.com/holynova/game-shelf/releases/download/v1.0.3/Gamefolio-1.0.3-Windows-x64-Online-Setup.exe",
-        "size": 17464990
+        "url": "https://github.com/holynova/game-shelf/releases/download/v1.0.4/Gamefolio-1.0.4-Windows-x64-Online-Setup.exe",
+        "size": 17472479
       },
       {
-        "url": "https://github.com/holynova/game-shelf/releases/download/v1.0.3/Gamefolio-1.0.3-Windows-x64-Setup.exe",
-        "size": 313715608
+        "url": "https://github.com/holynova/game-shelf/releases/download/v1.0.4/Gamefolio-1.0.4-Windows-x64-Setup.exe",
+        "size": 313719380
       }
     ]
   },
