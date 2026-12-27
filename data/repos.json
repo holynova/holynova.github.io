@@ -3279,15 +3279,15 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "在十二个展厅里配对 60 件青铜器。按六色底板找出相同器物，听器名读音，收集展品图鉴。",
-            "en": "Match 60 bronzes across 12 galleries using six colored tiles, hear each name and collect the exhibits."
+            "zh": "先消盘，再消匜，青龙就会帮你收火。在 12 个主题展里听器名、转动器物，认识 60 种青铜器与器件。",
+            "en": "Match basins, then pouring vessels to call the Azure Dragon. Hear the names of 60 bronzes and fittings across 12 exhibitions."
           },
           "url": "https://github.com/holynova/bronze-match3",
           "homepage": "https://bronze-match3.xiaosang.cc/",
           "screenshot": "screenshots/bronze-match3.png",
           "video": "screenshots/bronze-match3.mp4",
-          "pushed_at": "2026-12-26",
-          "commit_time": "2026-12-26T01:41:15+08:00",
+          "pushed_at": "2026-12-27",
+          "commit_time": "2026-12-27T23:44:48+08:00",
           "hidden": false,
           "action": "game",
           "viewport": "mobile"
