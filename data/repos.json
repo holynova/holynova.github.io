@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-27",
-  "totalRepos": 216,
+  "totalRepos": 217,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -3250,6 +3250,25 @@
         "en": "Games"
       },
       "repos": [
+        {
+          "name": "dota-survivors",
+          "title": {
+            "zh": "DotA 幸存者",
+            "en": "DotA Survivors"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "选剑圣、小黑、宙斯、斧王或屠夫守住中路，打钱出装，挑战肉山。可玩 10 分钟经典局或 90 秒试炼。",
+            "en": "Pick one of five DotA Allstars heroes, hold mid, buy gear and face Roshan in a ten-minute run or a 90-second trial."
+          },
+          "url": "https://github.com/holynova/dota-survivors",
+          "homepage": "https://dota-survivors.xiaosang.cc/",
+          "screenshot": "screenshots/dota-survivors.png",
+          "pushed_at": "2026-12-27",
+          "commit_time": "2026-12-27T23:58:50+08:00",
+          "hidden": false,
+          "action": "game"
+        },
         {
           "name": "skybreak-survivors",
           "title": {
