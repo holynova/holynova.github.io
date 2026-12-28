@@ -121,8 +121,8 @@
   EN: A Wander masonry library with 116 unbranded product PNGs and 21 still-life collections, search, favorites, sharing, and original downloads
 - [art-style-showcase](https://xiaosang.cc/art-style-showcase/): 画风图谱：9 大基准场景 × 14 种经典绘画与插画流派视觉解构、结构化 Prompt 对照与双画风同屏对比台
   EN: Art Style Archive: Visual taxonomy of 14 art movements across 9 benchmark scenes with side-by-side comparison
-- [shanghai-through-walls](https://shanghai-through-walls.xiaosang.cc/): 以上海地标为对象的证据型建筑剖透图册，区分可核实结构与受约束的推断复原
-  EN: Evidence-backed Shanghai architectural cutaway atlas distinguishing verified structure from constrained inference
+- [shanghai-through-walls](https://shanghai-through-walls.xiaosang.cc/): 穿墙透壁：20 座代表性建筑 Blender 正交三维剖视图集，含 27 页图册 PDF 与公开图纸索引
+  EN: An Atlas of Architectural Sections: 20 landmark buildings in Blender orthographic cutaways with a 27-page PDF and public drawing citations
 - [print-atlas](https://xiaosang.cc/print-atlas/): 从木刻、凹凸平孔版到半调网点与 CMYK 套印的互动印刷图鉴
   EN: Interactive atlas of printmaking, halftone reproduction, and CMYK overprinting
 - [game-style-transfer-atlas](https://xiaosang.cc/game-style-transfer-atlas/): 用三套城市照片比较 15 款热门游戏的实机风格、提示词与 16:9 横屏转译

@@ -1027,14 +1027,14 @@
           "name": "shanghai-through-walls",
           "lang": "JavaScript",
           "desc": {
-            "zh": "以上海地标为对象的证据型建筑剖透图册，区分可核实结构与受约束的推断复原",
-            "en": "Evidence-backed Shanghai architectural cutaway atlas distinguishing verified structure from constrained inference"
+            "zh": "穿墙透壁：20 座代表性建筑 Blender 正交三维剖视图集，含 27 页图册 PDF 与公开图纸索引",
+            "en": "An Atlas of Architectural Sections: 20 landmark buildings in Blender orthographic cutaways with a 27-page PDF and public drawing citations"
           },
           "url": "https://github.com/holynova/shanghai-through-walls",
           "homepage": "https://shanghai-through-walls.xiaosang.cc/",
           "screenshot": "screenshots/shanghai-through-walls.jpg",
-          "pushed_at": "2026-08-27",
-          "commit_time": "2026-08-27T23:07:00+08:00",
+          "pushed_at": "2026-12-28",
+          "commit_time": "2026-12-28T21:31:16+08:00",
           "hidden": false,
           "is_featured": true
         },
