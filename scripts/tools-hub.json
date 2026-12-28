@@ -368,6 +368,12 @@
       "title": "银龙水境 · Silver River",
       "commit": "40d16449de93e62be99e03b4ed4a3178320a935f",
       "artifact": "site/"
+    },
+    {
+      "slug": "crisp-room",
+      "title": "咔嚓解压室 · Crisp Room",
+      "commit": "3af8a5a493b1b45f0eb0fa4f88f465c229cb1705",
+      "artifact": "dist/"
     }
   ]
 }
