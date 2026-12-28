@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-28",
-  "totalRepos": 218,
+  "totalRepos": 219,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -3267,6 +3267,25 @@
         "en": "Games"
       },
       "repos": [
+        {
+          "name": "pocket-invasion",
+          "title": {
+            "zh": "微缩入侵",
+            "en": "Pocket Invasion"
+          },
+          "lang": "GDScript",
+          "desc": {
+            "zh": "驾驶双管炮塔六轮消防战车，从夕阳麦田一路打进夜间棒球场。十关移轴微缩战役外加幻影机场四波经典模式。Windows 俯视射击。",
+            "en": "Pilot a twin-barrel six-wheel fire truck from a sunset ranch to a night baseball stadium across a 10-mission tilt-shift campaign plus Classic Mode. Single-player shooter for Windows."
+          },
+          "url": "https://github.com/holynova/pocket-invasion",
+          "homepage": "https://pocket-invasion.xiaosang.cc/",
+          "screenshot": "screenshots/pocket-invasion.png",
+          "pushed_at": "2026-12-28",
+          "commit_time": "2026-12-28T21:28:53+08:00",
+          "hidden": false,
+          "action": "windows"
+        },
         {
           "name": "dota-survivors",
           "title": {

@@ -357,6 +357,8 @@
 
 ## 游戏交互
 
+- [微缩入侵](https://pocket-invasion.xiaosang.cc/): 驾驶双管炮塔六轮消防战车，从夕阳麦田一路打进夜间棒球场。十关移轴微缩战役外加幻影机场四波经典模式。Windows 俯视射击。
+  EN: Pilot a twin-barrel six-wheel fire truck from a sunset ranch to a night baseball stadium across a 10-mission tilt-shift campaign plus Classic Mode. Single-player shooter for Windows.
 - [DotA 幸存者](https://dota-survivors.xiaosang.cc/): 选剑圣、小黑、宙斯、斧王或屠夫守住中路，打钱出装，挑战肉山。可玩 10 分钟经典局或 90 秒试炼。
   EN: Pick one of five DotA Allstars heroes, hold mid, buy gear and face Roshan in a ten-minute run or a 90-second trial.
 - [破空防线](https://skybreak-survivors.xiaosang.cc/): 在悬空港迎击四波无人机。三名英雄各有三种技能，拾取晶体升级，迎战赤铠将军。Windows 单人生存射击。
