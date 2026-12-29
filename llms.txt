@@ -160,6 +160,8 @@
 
 ## 创意视觉
 
+- [微境志 · Tiny Atlas](https://tiny-atlas.xiaosang.cc/): 80 座可旋转、可近观的 Three.js 三维微缩景观与 160 张 4K Cycles 光追相册：涵盖 30 款游戏世界、30 座中国城市地标与 20 座掌中奇境，支持点按对焦、昼夜四季与二维码分享卡。
+  EN: 80 interactive Three.js 3D miniature dioramas paired with 160 4K Cycles ray-traced plates across Game Worlds, Chinese Cities, and Pocket Wonders, with tap-to-focus DoF, seasons, lighting, and QR share cards.
 - [像素编曲台](https://pixel-arranger.xiaosang.cc/): 把 MIDI 改编成 8 位芯片音乐。比较原曲和重编版，调整四条声部，导出 WAV 或 MIDI。
   EN: Turn a MIDI file into chip music. Compare the original and the new arrangement, mix four voices and export WAV or MIDI.
 - [机械音花园](https://chimeworks.xiaosang.cc/): 弹球落在弦、木琴、铜钹和金属音条上，完成 1,372 次击打。可跳到五处乐段，观看 3 分 28 秒的演奏。

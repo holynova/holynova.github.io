@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-28",
-  "totalRepos": 219,
+  "lastUpdated": "2026-12-29",
+  "totalRepos": 220,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1396,6 +1396,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "tiny-atlas",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "微境志 · Tiny Atlas",
+            "en": "Tiny Atlas"
+          },
+          "desc": {
+            "zh": "80 座可旋转、可近观的 Three.js 三维微缩景观与 160 张 4K Cycles 光追相册：涵盖 30 款游戏世界、30 座中国城市地标与 20 座掌中奇境，支持点按对焦、昼夜四季与二维码分享卡。",
+            "en": "80 interactive Three.js 3D miniature dioramas paired with 160 4K Cycles ray-traced plates across Game Worlds, Chinese Cities, and Pocket Wonders, with tap-to-focus DoF, seasons, lighting, and QR share cards."
+          },
+          "url": "https://github.com/holynova/tiny-atlas",
+          "homepage": "https://tiny-atlas.xiaosang.cc/",
+          "screenshot": "screenshots/tiny-atlas.png",
+          "pushed_at": "2026-12-29",
+          "commit_time": "2026-12-29T10:02:00+08:00",
+          "hidden": false
+        },
         {
           "name": "pixel-arranger",
           "lang": "TypeScript",
