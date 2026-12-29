@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-29",
-  "totalRepos": 221,
+  "totalRepos": 222,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1396,6 +1396,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "100-progress",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "等一下… · 100 种进度条",
+            "en": "Wait a Sec… · 100 Progress Bars"
+          },
+          "desc": {
+            "zh": "100 种不重样的纯前端动态进度条与 25 件 Blender 微缩拟物画廊：涵盖六大主题，支持逐帧拖动、0.25×–2× 调速、2× 细节放大镜、PNG 分享卡片与离线单文件。",
+            "en": "100 distinct animated Canvas progress bars featuring 25 Blender-rendered miniature physical objects across six themes, with scrubbing, 0.25×–2× speed, 2× zoom, PNG share cards, and a single-file offline edition."
+          },
+          "url": "https://github.com/holynova/100-progress",
+          "homepage": "https://tools.xiaosang.cc/100-progress/",
+          "screenshot": "screenshots/100-progress.png",
+          "pushed_at": "2026-12-29",
+          "commit_time": "2026-12-29T11:11:35+08:00",
+          "hidden": false
+        },
         {
           "name": "crisp-room",
           "lang": "JavaScript",
