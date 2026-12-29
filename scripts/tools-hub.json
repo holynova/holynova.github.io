@@ -386,6 +386,12 @@
       "title": "点绘群岛",
       "commit": "5d3214dcffc1cc452ba1ccc6b1889513a9322524",
       "artifact": "dist/"
+    },
+    {
+      "slug": "gaussian-splatting-lab",
+      "title": "高斯泼溅实验室 · 3DGS Lab",
+      "commit": "0ce11aba3724643b54cb3c6ca83d92d12770dc16",
+      "artifact": "dist/"
     }
   ]
 }
