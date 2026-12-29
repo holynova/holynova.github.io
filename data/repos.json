@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-29",
-  "totalRepos": 223,
+  "totalRepos": 224,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1396,6 +1396,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "gaussian-splatting-lab",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "高斯泼溅实验室",
+            "en": "Gaussian Splatting Lab"
+          },
+          "desc": {
+            "zh": "旋转翠鸟、水母和土星，在点云、椭圆与泼溅之间切换，动手观察三维高斯如何投影、遮挡和叠加。",
+            "en": "Rotate a kingfisher, jellyfish and Saturn. Switch between points, ellipses and splats to explore projection, occlusion and alpha blending."
+          },
+          "url": "https://github.com/holynova/gaussian-splatting-lab",
+          "homepage": "https://tools.xiaosang.cc/gaussian-splatting-lab/",
+          "screenshot": "screenshots/gaussian-splatting-lab.png",
+          "pushed_at": "2026-12-29",
+          "commit_time": "2026-12-29T18:22:57+08:00",
+          "hidden": false
+        },
         {
           "name": "painted-cloud",
           "lang": "JavaScript",
