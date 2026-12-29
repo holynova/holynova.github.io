@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-29",
-  "totalRepos": 220,
+  "totalRepos": 221,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1396,6 +1396,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "crisp-room",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "咔嚓解压室 · Crisp Room",
+            "en": "Crisp Room · 3D ASMR"
+          },
+          "desc": {
+            "zh": "12 种 WebGL 2 实时 3D 解压玩具与 62 组近距离拟音：果冻切画 190 刀显影、3D 揉捏回弹、铲蜡皮、修马蹄与爆浆捏捏，支持本地传图与二维码分享卡。",
+            "en": "12 real-time 3D WebGL 2 tactile ASMR toys synced to 62 close-mic foley clips: 190-cut jelly reveals, 3D jello kneading, wax scraping, hoof trimming, burst balls, local photos, and QR share cards."
+          },
+          "url": "https://github.com/holynova/crisp-room",
+          "homepage": "https://tools.xiaosang.cc/crisp-room/",
+          "screenshot": "screenshots/crisp-room.png",
+          "pushed_at": "2026-12-29",
+          "commit_time": "2026-12-29T10:56:38+08:00",
+          "hidden": false
+        },
         {
           "name": "tiny-atlas",
           "lang": "JavaScript",

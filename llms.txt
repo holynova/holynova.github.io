@@ -160,6 +160,8 @@
 
 ## 创意视觉
 
+- [咔嚓解压室 · Crisp Room](https://tools.xiaosang.cc/crisp-room/): 12 种 WebGL 2 实时 3D 解压玩具与 62 组近距离拟音：果冻切画 190 刀显影、3D 揉捏回弹、铲蜡皮、修马蹄与爆浆捏捏，支持本地传图与二维码分享卡。
+  EN: 12 real-time 3D WebGL 2 tactile ASMR toys synced to 62 close-mic foley clips: 190-cut jelly reveals, 3D jello kneading, wax scraping, hoof trimming, burst balls, local photos, and QR share cards.
 - [微境志 · Tiny Atlas](https://tiny-atlas.xiaosang.cc/): 80 座可旋转、可近观的 Three.js 三维微缩景观与 160 张 4K Cycles 光追相册：涵盖 30 款游戏世界、30 座中国城市地标与 20 座掌中奇境，支持点按对焦、昼夜四季与二维码分享卡。
   EN: 80 interactive Three.js 3D miniature dioramas paired with 160 4K Cycles ray-traced plates across Game Worlds, Chinese Cities, and Pocket Wonders, with tap-to-focus DoF, seasons, lighting, and QR share cards.
 - [像素编曲台](https://pixel-arranger.xiaosang.cc/): 把 MIDI 改编成 8 位芯片音乐。比较原曲和重编版，调整四条声部，导出 WAV 或 MIDI。
