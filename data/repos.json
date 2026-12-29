@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-29",
-  "totalRepos": 222,
+  "totalRepos": 223,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -1396,6 +1396,24 @@
         "en": "Creative"
       },
       "repos": [
+        {
+          "name": "painted-cloud",
+          "lang": "JavaScript",
+          "title": {
+            "zh": "点绘群岛",
+            "en": "Painted Isles"
+          },
+          "desc": {
+            "zh": "将《神奈川冲浪里》《星夜》等五幅名画变成可旋转的三维小岛，听着粒子落下的声音，看画面逐层成形。",
+            "en": "Explore five paintings as 3D islands, from The Great Wave to The Starry Night. Rotate each scene and hear the points fall into place."
+          },
+          "url": "https://github.com/holynova/painted-cloud",
+          "homepage": "https://tools.xiaosang.cc/painted-cloud/",
+          "screenshot": "screenshots/painted-cloud.png",
+          "pushed_at": "2026-12-29",
+          "commit_time": "2026-12-29T17:56:59+08:00",
+          "hidden": false
+        },
         {
           "name": "100-progress",
           "lang": "JavaScript",

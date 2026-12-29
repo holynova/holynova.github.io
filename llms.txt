@@ -160,6 +160,8 @@
 
 ## 创意视觉
 
+- [点绘群岛](https://tools.xiaosang.cc/painted-cloud/): 将《神奈川冲浪里》《星夜》等五幅名画变成可旋转的三维小岛，听着粒子落下的声音，看画面逐层成形。
+  EN: Explore five paintings as 3D islands, from The Great Wave to The Starry Night. Rotate each scene and hear the points fall into place.
 - [等一下… · 100 种进度条](https://tools.xiaosang.cc/100-progress/): 100 种不重样的纯前端动态进度条与 25 件 Blender 微缩拟物画廊：涵盖六大主题，支持逐帧拖动、0.25×–2× 调速、2× 细节放大镜、PNG 分享卡片与离线单文件。
   EN: 100 distinct animated Canvas progress bars featuring 25 Blender-rendered miniature physical objects across six themes, with scrubbing, 0.25×–2× speed, 2× zoom, PNG share cards, and a single-file offline edition.
 - [咔嚓解压室 · Crisp Room](https://tools.xiaosang.cc/crisp-room/): 12 种 WebGL 2 实时 3D 解压玩具与 62 组近距离拟音：果冻切画 190 刀显影、3D 揉捏回弹、铲蜡皮、修马蹄与爆浆捏捏，支持本地传图与二维码分享卡。
