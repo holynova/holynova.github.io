@@ -246,6 +246,7 @@
   }
 
   function cacheDOM() {
+    DOM.bio = document.querySelector('.bio');
     DOM.topBar = document.getElementById('top-bar');
     DOM.grid = document.getElementById('masonry-grid');
     DOM.tabsContainer = document.getElementById('category-tabs');
@@ -264,24 +265,54 @@
     DOM.scrollStatus = document.getElementById('scroll-status');
   }
 
+  let searchTimer = 0;
+
+  function getToolbarStickyTop() {
+    return DOM.bio ? Math.round(DOM.bio.offsetTop + DOM.bio.offsetHeight) : 0;
+  }
+
+  function scrollToResultsTop() {
+    const stickyTop = getToolbarStickyTop();
+    if (window.scrollY > stickyTop) {
+      window.scrollTo({ top: stickyTop, behavior: 'instant' });
+    }
+  }
+
+  function flushPendingSearch() {
+    if (!searchTimer) return;
+    clearTimeout(searchTimer);
+    searchTimer = 0;
+    state.searchQuery = normalizeSearch(DOM.searchInput.value);
+  }
+
+  function scheduleSearch() {
+    DOM.searchClearBtn.hidden = !DOM.searchInput.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(updateSearch, 120);
+  }
+
   function updateSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = 0;
     const query = normalizeSearch(DOM.searchInput.value);
     DOM.searchClearBtn.hidden = !DOM.searchInput.value;
     if (query === state.searchQuery) return;
     state.searchQuery = query;
-    if (DOM.topBar.classList.contains('is-scrolled')) {
-      window.scrollTo(0, 0);
-    }
     renderFilteredRepos();
+    scrollToResultsTop();
   }
 
   function clearSearch() {
+    clearTimeout(searchTimer);
+    searchTimer = 0;
     DOM.searchInput.value = '';
     updateSearch();
     DOM.searchInput.focus({ preventScroll: true });
   }
 
   function resetAllFilters() {
+    clearTimeout(searchTimer);
+    searchTimer = 0;
     state.activeCategory = 'all';
     state.favoritesOnly = false;
     state.searchQuery = '';
@@ -313,7 +344,7 @@
     // Sticky top bar subtle hairline on scroll
     let lastScrolled = false;
     const updateScrollState = () => {
-      const isScrolled = window.scrollY > 8;
+      const isScrolled = window.scrollY >= Math.max(8, getToolbarStickyTop() - 1);
       if (isScrolled !== lastScrolled) {
         lastScrolled = isScrolled;
         if (DOM.topBar) DOM.topBar.classList.toggle('is-scrolled', isScrolled);
@@ -330,6 +361,7 @@
         btn.addEventListener('click', () => {
           const mode = btn.dataset.sort;
           if (!['latest', 'stars', 'alpha'].includes(mode) || mode === state.sortMode) return;
+          flushPendingSearch();
           state.sortMode = mode;
           updateSegmentControls();
           renderFilteredRepos();
@@ -339,6 +371,7 @@
 
     if (DOM.favoritesTabBtn) {
       DOM.favoritesTabBtn.addEventListener('click', () => {
+        flushPendingSearch();
         state.favoritesOnly = !state.favoritesOnly;
         updateSegmentControls();
         renderFilteredRepos();
@@ -346,11 +379,23 @@
     }
 
     DOM.searchInput.addEventListener('input', event => {
-      if (!event.isComposing) updateSearch();
+      DOM.searchClearBtn.hidden = !DOM.searchInput.value;
+      if (!event.isComposing) scheduleSearch();
     });
     DOM.searchInput.addEventListener('compositionend', updateSearch);
+    DOM.searchInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        updateSearch();
+      }
+    });
     DOM.searchClearBtn.addEventListener('click', clearSearch);
-    if (document.activeElement === document.body && !location.hash) {
+    if (
+      document.activeElement === document.body &&
+      !location.hash &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      window.innerWidth > 820
+    ) {
       DOM.searchInput.focus({ preventScroll: true });
     }
 
@@ -537,6 +582,7 @@
       btn.innerHTML = `<span class="cat-tab-label">${escapeHtml(label)}</span>${typeof count === 'number' ? `<span class="cat-tab-count">${count}</span>` : ''}`;
       btn.addEventListener('click', () => {
         if (state.activeCategory === id && !state.favoritesOnly) return;
+        flushPendingSearch();
         state.activeCategory = id;
         state.favoritesOnly = false;
         DOM.tabsContainer.querySelectorAll('button').forEach(tab => {
@@ -664,16 +710,24 @@
 
   let scrollObserver = null;
   let videoObserver = null;
+  function revealCover(image) {
+    if (!image || !image.dataset.src) return;
+    coverObserver?.unobserve(image);
+    const source = image.parentElement?.querySelector('source');
+    if (source && source.dataset.srcset) {
+      source.srcset = source.dataset.srcset;
+      delete source.dataset.srcset;
+    }
+    image.src = image.dataset.src;
+    delete image.dataset.src;
+  }
+
   // Native lazy loading can fetch several screens ahead. Keep that traffic
   // out of the first two rows' downloads, especially on single-column phones.
   const coverObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const { target: image, isIntersecting } of entries) {
       if (!isIntersecting || !image.isConnected || !image.dataset.src) continue;
-      coverObserver.unobserve(image);
-      const source = image.parentElement.querySelector('source');
-      if (source) source.srcset = source.dataset.srcset;
-      image.src = image.dataset.src;
-      delete image.dataset.src;
+      revealCover(image);
     }
   }, { rootMargin: '180px 0px' }) : null;
   const activeVideos = new Set();
@@ -783,7 +837,7 @@
     const isMobileForm = repo.viewport === 'mobile';
     const isPinned = isRepoPinned(repo);
     const hasVideo = Boolean(repo.video) && canAutoplayVideo();
-    const deferCover = coverObserver && index >= getTargetColumnCount() * 2;
+    const deferCover = coverObserver && index >= eagerCoverCount();
     const prefix = deferCover ? 'data-' : '';
     const loadingAttr = !deferCover ? 'loading="eager"' : 'loading="lazy" decoding="async"';
     const priorityAttr = index === 0 ? 'fetchpriority="high"' : '';
@@ -924,6 +978,10 @@
     return 4;
   }
 
+  function eagerCoverCount() {
+    return Math.max(getTargetColumnCount() * 2, 4);
+  }
+
   function cardHeightWeight(repo) {
     // Ratio of media height to column width + normalized caption & row gap weight.
     const mediaWeight = repo?.viewport === 'mobile' ? 1.5 : 0.625;
@@ -1000,13 +1058,18 @@
     const startIndex = state.renderedCount;
     const endIndex = Math.min(startIndex + BATCH_SIZE, state.filteredRepos.length);
     const slice = state.filteredRepos.slice(startIndex, endIndex);
+    const eagerCount = eagerCoverCount();
 
     slice.forEach((repo, i) => {
-      const card = resultCard(repo, startIndex + i, i);
+      const actualIndex = startIndex + i;
+      const card = resultCard(repo, actualIndex, i);
       state.renderedCards.push({ card, repo });
       appendCardToShortestColumn(card, repo);
       const image = card.querySelector('img[data-src]');
-      if (image) coverObserver.observe(image);
+      if (image) {
+        if (actualIndex < eagerCount) revealCover(image);
+        else coverObserver?.observe(image);
+      }
       const video = card.querySelector('video');
       if (video) videoObserver?.observe(video);
     });
@@ -1054,7 +1117,23 @@
       updateStatusStrip();
       return;
     }
-    state.filteredRepos = getFilteredAndSortedRepos();
+    const nextFiltered = getFilteredAndSortedRepos();
+    const isSameList = nextFiltered.length === state.filteredRepos.length &&
+      nextFiltered.every((repo, i) => repo === state.filteredRepos[i]);
+
+    if (nextFiltered.length > 0 && isSameList && state.renderedCount > 0) {
+      updateStatusStrip();
+      return;
+    }
+
+    const isFavEmpty = state.favoritesOnly && !state.likedRepos.size && !state.searchQuery;
+    const emptyKind = isFavEmpty ? 'favorites' : 'search';
+    if (nextFiltered.length === 0 && state.filteredRepos.length === 0 && DOM.grid.dataset.emptyKind === emptyKind) {
+      updateStatusStrip();
+      return;
+    }
+
+    state.filteredRepos = nextFiltered;
 
     coverObserver?.disconnect();
     DOM.grid.querySelectorAll('video').forEach(video => {
@@ -1072,7 +1151,7 @@
     updateStatusStrip(0, state.filteredRepos.length);
 
     if (state.filteredRepos.length === 0) {
-      const isFavEmpty = state.favoritesOnly && !state.likedRepos.size && !state.searchQuery;
+      DOM.grid.dataset.emptyKind = emptyKind;
       DOM.grid.innerHTML = `
         <div class="empty-state-box">
           ${isFavEmpty
@@ -1087,6 +1166,7 @@
       return;
     }
 
+    delete DOM.grid.dataset.emptyKind;
     if (DOM.scrollSentinel) DOM.scrollSentinel.style.display = 'block';
     loadNextBatch(true);
   }
@@ -1113,6 +1193,8 @@
   function applyLanguage(lang) {
     if (!COPY[lang]) lang = 'zh';
     recentCards.clear();
+    state.filteredRepos = [];
+    if (DOM.grid) delete DOM.grid.dataset.emptyKind;
     state.currentLang = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     try {
