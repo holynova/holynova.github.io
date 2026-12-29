@@ -374,6 +374,12 @@
       "title": "咔嚓解压室 · Crisp Room",
       "commit": "3af8a5a493b1b45f0eb0fa4f88f465c229cb1705",
       "artifact": "dist/"
+    },
+    {
+      "slug": "100-progress",
+      "title": "等一下… · 100 种进度条",
+      "commit": "c8155c696e14f3dc84ed595cc6ecef7f3f99a981",
+      "artifact": "dist/"
     }
   ]
 }
