@@ -1566,14 +1566,14 @@
             "en": "Pocket Color Films"
           },
           "desc": {
-            "zh": "四支 18 秒产品概念片，展示透明掌机、两版机械键盘和逐层展开的 Mac mini。",
-            "en": "Four 18-second concept films starring a transparent handheld, two takes on a keyboard, and an exploded view of a Mac mini."
+            "zh": "十支三维产品与机械概念短片：四支 18 秒经典片，及六支 20 秒《INSIDE · 万物之内》机械拆解短片合集。",
+            "en": "Ten 3D product and mechanical concept films: four 18-second Pocket Color classics and six 20-second INSIDE cutaway shorts."
           },
           "url": "https://github.com/holynova/pocket-color-films",
           "homepage": "https://pocket-color-films.xiaosang.cc/",
           "screenshot": "screenshots/pocket-color-films.png",
-          "pushed_at": "2026-12-27",
-          "commit_time": "2026-12-27T07:00:29+08:00",
+          "pushed_at": "2026-12-30",
+          "commit_time": "2026-12-30T16:20:00+08:00",
           "hidden": false
         },
         {
