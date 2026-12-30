@@ -160,6 +160,10 @@
 
 ## 创意视觉
 
+- [飞越世界 · 归来上海](https://tools.xiaosang.cc/soaring-horizon/): 受上海迪士尼《飞越地平线》启发的第一人称 60fps 3D 环球飞行体验：从阿尔卑斯雪峰越岭俯冲，穿越极光冰原、珊瑚岛、红岩峡谷与桂林漓江，最终归来上海陆家嘴烟花夜空。
+  EN: First-person 60fps Three.js global flight film inspired by Soaring Over the Horizon: plunge over Alpine ridges, Arctic auroras, coral atolls, red canyons and Guilin karst, returning to Shanghai fireworks.
+- [沉落宝藏之战 · 3D 航线图鉴](https://tools.xiaosang.cc/sunken-voyage/): 基于公开资料推演的上海迪士尼《加勒比海盗——沉落宝藏之战》Three.js 三维空间模型：支持立体全景、俯视平面与乘船视角，12 幕逐段对照 4K 实拍并附 Blender GLB 模型。
+  EN: Interactive Three.js spatial study of Shanghai Disneyland's Pirates of the Caribbean: Battle for the Sunken Treasure with 3D orbit, plan view, boat POV, 12 timestamped acts and a Blender GLB export.
 - [高斯泼溅实验室](https://tools.xiaosang.cc/gaussian-splatting-lab/): 旋转翠鸟、水母和土星，在点云、椭圆与泼溅之间切换，动手观察三维高斯如何投影、遮挡和叠加。
   EN: Rotate a kingfisher, jellyfish and Saturn. Switch between points, ellipses and splats to explore projection, occlusion and alpha blending.
 - [点绘群岛](https://tools.xiaosang.cc/painted-cloud/): 绕到浪峰背后看富士山，穿过柏树看星空下的村庄。五幅名画重建为可环绕的三维点云场景，支持逐层打印和原画对照。
