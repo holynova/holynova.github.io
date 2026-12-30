@@ -162,8 +162,8 @@
 
 - [高斯泼溅实验室](https://tools.xiaosang.cc/gaussian-splatting-lab/): 旋转翠鸟、水母和土星，在点云、椭圆与泼溅之间切换，动手观察三维高斯如何投影、遮挡和叠加。
   EN: Rotate a kingfisher, jellyfish and Saturn. Switch between points, ellipses and splats to explore projection, occlusion and alpha blending.
-- [点绘群岛](https://tools.xiaosang.cc/painted-cloud/): 从《神奈川冲浪里》《星夜》等五幅名画的高清图像取色，拖动点云查看层次，或切换原画放大看笔触。
-  EN: Explore five paintings as point clouds sampled from high-resolution images. Orbit each relief or zoom into the original brushwork.
+- [点绘群岛](https://tools.xiaosang.cc/painted-cloud/): 绕到浪峰背后看富士山，穿过柏树看星空下的村庄。五幅名画重建为可环绕的三维点云场景，支持逐层打印和原画对照。
+  EN: Orbit five 3D worlds built from paintings. Look behind the curling wave or past the cypress at the village, replay the falling points and compare the originals.
 - [等一下… · 100 种进度条](https://tools.xiaosang.cc/100-progress/): 100 种不重样的纯前端动态进度条与 25 件 Blender 微缩拟物画廊：涵盖六大主题，支持逐帧拖动、0.25×–2× 调速、2× 细节放大镜、PNG 分享卡片与离线单文件。
   EN: 100 distinct animated Canvas progress bars featuring 25 Blender-rendered miniature physical objects across six themes, with scrubbing, 0.25×–2× speed, 2× zoom, PNG share cards, and a single-file offline edition.
 - [咔嚓解压室 · Crisp Room](https://tools.xiaosang.cc/crisp-room/): 12 种 WebGL 2 实时 3D 解压玩具与 62 组近距离拟音：果冻切画 190 刀显影、3D 揉捏回弹、铲蜡皮、修马蹄与爆浆捏捏，支持本地传图与二维码分享卡。
