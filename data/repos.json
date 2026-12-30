@@ -1,6 +1,6 @@
 {
   "lastUpdated": "2026-12-30",
-  "totalRepos": 226,
+  "totalRepos": 227,
   "categories": [
     {
       "id": "chrome-extensions",
@@ -2923,6 +2923,25 @@
         "en": "Productivity"
       },
       "repos": [
+        {
+          "name": "index-years",
+          "title": {
+            "zh": "指数年鉴 · 全球指数历年收益",
+            "en": "Index Years"
+          },
+          "lang": "JavaScript",
+          "desc": {
+            "zh": "一屏看尽纳斯达克、标普500、沪深300、上证综指、恒生指数、日经225 近百年历年收益方阵、脉冲复利线与持有回报测算。",
+            "en": "Mobile-first archival almanac of historical annual returns (1928–2025) across Nasdaq, S&P 500, CSI 300, SSE, Hang Seng, and Nikkei 225."
+          },
+          "url": "https://github.com/holynova/index-years",
+          "homepage": "https://tools.xiaosang.cc/index-years/",
+          "screenshot": "screenshots/index-years.png",
+          "pushed_at": "2026-12-30",
+          "commit_time": "2026-12-30T20:18:00+08:00",
+          "hidden": false,
+          "action": "web"
+        },
         {
           "name": "offer_compare",
           "lang": "JavaScript",

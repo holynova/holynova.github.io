@@ -326,6 +326,8 @@
 
 ## 生活效率
 
+- [指数年鉴 · 全球指数历年收益](https://tools.xiaosang.cc/index-years/): 一屏看尽纳斯达克、标普500、沪深300、上证综指、恒生指数、日经225 近百年历年收益方阵、脉冲复利线与持有回报测算。
+  EN: Mobile-first archival almanac of historical annual returns (1928–2025) across Nasdaq, S&P 500, CSI 300, SSE, Hang Seng, and Nikkei 225.
 - [Offer 比较神器](https://offer-compare.xiaosang.cc/): 对比税后现金、股票与期权的五年归属，以及算上通勤的实际时薪。
   EN: Compare take-home pay, five years of stock and option vesting, and hourly pay including commutes.
 - [WattBar · Mac 充电功率状态栏工具](https://xiaosang.cc/software/wattbar/): 在 Mac 菜单栏查看实时充电功率，可切换整机输入、电池净充入和适配器协商上限。

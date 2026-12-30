@@ -408,14 +408,15 @@
     {
       "slug": "index-years",
       "title": "指数年鉴 · 全球指数历年收益",
-      "commit": "8d8b09986ae36c76a36fd4676bb6bc4a211e655f",
+      "commit": "e780c35cef65d08fac17a4bc2086f52cf40a0867",
       "artifact": [
         "index.html",
         "almanac.css",
         "almanac.js",
         "shared.js",
         "data/returns.json",
-        "assets/screenshot.png"
+        "assets/screenshot.png",
+        "assets/qr.png"
       ]
     }
   ]
