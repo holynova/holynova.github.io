@@ -404,6 +404,19 @@
       "title": "飞越世界 · 归来上海",
       "commit": "46d67d01d66fc61379da433b70dfd2dd2ffea9ee",
       "artifact": "dist/"
+    },
+    {
+      "slug": "index-years",
+      "title": "指数年鉴 · 全球指数历年收益",
+      "commit": "8d8b09986ae36c76a36fd4676bb6bc4a211e655f",
+      "artifact": [
+        "index.html",
+        "almanac.css",
+        "almanac.js",
+        "shared.js",
+        "data/returns.json",
+        "assets/screenshot.png"
+      ]
     }
   ]
 }
