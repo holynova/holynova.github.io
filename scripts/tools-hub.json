@@ -392,6 +392,18 @@
       "title": "高斯泼溅实验室 · 3DGS Lab",
       "commit": "0ce11aba3724643b54cb3c6ca83d92d12770dc16",
       "artifact": "dist/"
+    },
+    {
+      "slug": "sunken-voyage",
+      "title": "沉落宝藏之战 · 3D 航线图鉴",
+      "commit": "90a08abb9862e70fbe5a27dfbd502a83be82f103",
+      "artifact": "dist/"
+    },
+    {
+      "slug": "soaring-horizon",
+      "title": "飞越世界 · 归来上海",
+      "commit": "46d67d01d66fc61379da433b70dfd2dd2ffea9ee",
+      "artifact": "dist/"
     }
   ]
 }
