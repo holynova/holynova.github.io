@@ -1598,19 +1598,19 @@
           "name": "shanghai-roads",
           "lang": "HTML",
           "title": {
-            "zh": "上海公路长度榜",
-            "en": "Shanghai’s Longest Roads"
+            "zh": "地图里的上海",
+            "en": "Mapping Shanghai"
           },
           "desc": {
-            "zh": "不出上海，一条公路能走多远？跟着地图从第十名倒数到第一名。横竖版可切换，也可以按路名跳着看。",
-            "en": "How far can one road take you within Shanghai? Watch the countdown in landscape or portrait, or pick a road to follow on the map."
+            "zh": "从老城厢的老北门到公共租界，要过几条河？对照 1882 年的地图找答案，或看《上海公路长度榜》倒数前十。两集都能切换横竖屏。",
+            "en": "Walk from Shanghai’s Old Town to the International Settlement on an 1882 map, or count down Shanghai’s ten longest roads. Watch both films in landscape or portrait."
           },
           "url": "https://github.com/holynova/shanghai-roads",
           "homepage": "https://roads.xiaosang.cc/",
           "screenshot": "screenshots/shanghai-roads.png",
           "video": "screenshots/shanghai-roads.mp4",
-          "pushed_at": "2026-12-26",
-          "commit_time": "2026-12-26T21:33:47+08:00",
+          "pushed_at": "2026-12-31",
+          "commit_time": "2026-12-31T12:20:26+08:00",
           "hidden": false
         },
         {
