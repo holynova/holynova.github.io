@@ -1440,14 +1440,14 @@
             "en": "Gaussian Splatting Lab"
           },
           "desc": {
-            "zh": "旋转翠鸟、水母和土星，在点云、椭圆与泼溅之间切换，动手观察三维高斯如何投影、遮挡和叠加。",
-            "en": "Rotate a kingfisher, jellyfish and Saturn. Switch between points, ellipses and splats to explore projection, occlusion and alpha blending."
+            "zh": "环视 8K 实拍画家画室与古典音乐厅，对比翠鸟、水母和土星。支持点云/泼溅分屏、空间剖视与相对深度，动手理解三维高斯投影、遮挡和叠加。",
+            "en": "Explore 8K artist’s studio and concert hall interiors alongside a kingfisher, jellyfish and Saturn. Use split compare, cutaway and relative depth views to inspect 3D Gaussian projection, occlusion and blending."
           },
           "url": "https://github.com/holynova/gaussian-splatting-lab",
           "homepage": "https://tools.xiaosang.cc/gaussian-splatting-lab/",
           "screenshot": "screenshots/gaussian-splatting-lab.png",
-          "pushed_at": "2026-12-29",
-          "commit_time": "2026-12-29T18:22:57+08:00",
+          "pushed_at": "2026-12-31",
+          "commit_time": "2026-12-31T12:21:45+08:00",
           "hidden": false
         },
         {
