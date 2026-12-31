@@ -310,7 +310,7 @@
     {
       "slug": "magic-prompts",
       "title": "神奇提示词",
-      "commit": "c4016a92cb3b2ec1b3e106488958c123696147b8",
+      "commit": "2950333231ad1bf658809cd6c39f7e864db4307a",
       "artifact": [
         "index.html",
         "styles.css",
