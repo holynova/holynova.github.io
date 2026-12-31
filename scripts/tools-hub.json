@@ -390,7 +390,7 @@
     {
       "slug": "gaussian-splatting-lab",
       "title": "高斯泼溅实验室 · 3DGS Lab",
-      "commit": "0ce11aba3724643b54cb3c6ca83d92d12770dc16",
+      "commit": "2bb331e4d5ee40343b9207710cb43c5cd7ae2fb2",
       "artifact": "dist/"
     },
     {
