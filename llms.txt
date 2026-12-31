@@ -25,33 +25,47 @@
 
 ## 纯内容网站
 
-- [项飙文集](https://xiangbiao.xiaosang.cc/): 从「附近」到全球流动，按主题或年份浏览项飙的 306 条资料。站内可读 147 份原文，还能听播客、看讲座。
-  EN: Explore 306 items by or about anthropologist Xiang Biao, from everyday life in the neighborhood to global migration. Read 147 texts, listen to podcasts and watch lectures.
-- [刘瑜文集](https://liuyu.xiaosang.cc/): 收录刘瑜的 111 条作品与资料，其中 52 篇可直接阅读全文。按年份或分类查找，支持滚动阅读和电子书翻页。
-  EN: Explore 111 entries, including 52 full texts, reading guides and courses. Browse by year or category and switch between scrolling and page turns.
-- [essay-cliches-2006](https://tools.xiaosang.cc/essay-cliches-2006/): 中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘
+- [项飙文集](https://xiangbiao.xiaosang.cc/): 按主题或年份查找项飙关于「附近」与全球流动的文章、访谈和研究，也可收听播客、观看讲座。
+  [项目介绍](https://xiaosang.cc/projects/xiangbiao-archive/) · [官网](https://xiangbiao.xiaosang.cc/)
+  EN: Browse Xiang Biao’s writing and research on migration and the nearby by theme or year, with interviews, talks and podcasts.
+- [刘瑜文集](https://liuyu.xiaosang.cc/): 按年份或类别查找刘瑜的论文、随笔、小说和访谈。部分作品提供全文，可滚动阅读或逐页翻阅。
+  [项目介绍](https://xiaosang.cc/projects/liuyu-archive/) · [官网](https://liuyu.xiaosang.cc/)
+  EN: Browse Liu Yu’s research, essays, fiction and interviews by year or category. Selected texts support scrolling and page-by-page reading.
+- [中学生作文俗套大全](https://tools.xiaosang.cc/essay-cliches-2006/): 中学生作文俗套大全：基于 2,317 篇真实考卷整理的 48 个八股典故、吐槽拆解、手绘小黑配图与统计复盘
+  [项目介绍](https://xiaosang.cc/projects/essay-cliches-2006/) · [官网](https://tools.xiaosang.cc/essay-cliches-2006/) · [GitHub](https://github.com/holynova/essay-cliches-2006)
   EN: Satirical empirical field guide to 48 overused 2006 Chinese student essay clichés, backed by 2,317 real essays, hand-drawn Xiaohei illustrations, and charts
-- [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，八辑 515 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。
-  EN: Explore 515 AI-generated scenes in eight volumes, from saucepan headphones to moon repairs. Search by number, shuffle, save favorites or download a QR card for any picture.
+- [荒诞日常](https://absurd-design.xiaosang.cc/): 从降噪锅耳机到给月亮换灯泡，33 辑共 1,200 张 AI 荒诞影像。按编号检索、随机看图或收藏，单图可生成二维码分享卡。
+  [项目介绍](https://xiaosang.cc/projects/absurd-design/) · [官网](https://absurd-design.xiaosang.cc/) · [GitHub](https://github.com/holynova/absurd-design)
+  EN: Explore 1,200 surreal AI images in 33 volumes. Search by number, shuffle, save favorites or download a QR card for a single image.
 - [何伟《纽约客》二十七年全集](https://peter-hessler-newyorker-archive.xiaosang.cc/): 收录何伟（Peter Hessler）2000–2026 年发表于《纽约客》的全部 89 篇文章（66 篇纸刊、23 篇网刊），含期号、双标题对照、译著交叉索引与离线二维码分享卡。
+  [项目介绍](https://xiaosang.cc/projects/peter-hessler-newyorker-archive/) · [官网](https://peter-hessler-newyorker-archive.xiaosang.cc/) · [GitHub](https://github.com/holynova/peter-hessler-newyorker-archive)
   EN: Complete chronological archive of all 89 Peter Hessler New Yorker pieces (2000–2026: 66 print, 23 web) with headline diffs, Chinese translation index, and offline QR share cards.
 - [董其昌艺术全览图志](https://tools.xiaosang.cc/dong-qichang-art/): 以交互图表与 17 幅博物馆原作高清图版全景拆解董其昌（1555–1636）南北宗画论、笔墨势法、书画交融与传世《关山雪霁图卷》。
+  [项目介绍](https://xiaosang.cc/projects/dong-qichang-art/) · [官网](https://tools.xiaosang.cc/dong-qichang-art/) · [GitHub](https://github.com/holynova/dong-qichang-art)
   EN: An interactive visual monograph exploring Dong Qichang (1555–1636) through data charts, 17 museum plates, Southern–Northern Schools theory, and a full-bleed handscroll viewer.
 - [八大山人艺术全览图志](https://tools.xiaosang.cc/bada-shanren-art/): 以交互图表与 17 幅博物馆馆藏原作全景梳理朱耷（1626–1705）生平年表、白眼美学、留白构图、花鸟山水与传世《鱼鸭图卷》。
+  [项目介绍](https://xiaosang.cc/projects/bada-shanren-art/) · [官网](https://tools.xiaosang.cc/bada-shanren-art/) · [GitHub](https://github.com/holynova/bada-shanren-art)
   EN: An interactive visual monograph charting Bada Shanren (1626–1705) with museum plates, biography timeline, compositional void analysis, seal taxonomy, and a handscroll viewer.
 - [色彩整理图集](https://color-arrangement-gallery.xiaosang.cc/): 把散乱的日常物件按色相排列，做成十幅视觉练习。
+  [项目介绍](https://xiaosang.cc/projects/color-arrangement-gallery/) · [官网](https://color-arrangement-gallery.xiaosang.cc/) · [GitHub](https://github.com/holynova/color-arrangement-gallery)
   EN: Ten visual studies arranging everyday objects from scattered to orderly by color.
-- [错置之境](https://displaced-scenes-gallery.xiaosang.cc/): 把错位物件嵌入细节饱满的日常与自然场景，收录 210 幅竖屏超现实图像，含 10 幅寺院意象。
-  EN: 210 richly detailed portrait surreal scenes juxtaposing everyday spaces with displaced objects, including 10 temple scenes.
+- [错置之境](https://displaced-scenes-gallery.xiaosang.cc/): 310 幅竖屏超现实图像，把错位的日常物件藏进自然与城市景观。可对照细节丰富的场景与极简构图。
+  [项目介绍](https://xiaosang.cc/projects/displaced-scenes-gallery/) · [官网](https://displaced-scenes-gallery.xiaosang.cc/) · [GitHub](https://github.com/holynova/displaced-scenes-gallery)
+  EN: A collection of 310 portrait-format surreal scenes that place unexpected objects in everyday settings, from detailed landscapes to minimalist compositions.
 - [一水五景](https://five-waterscapes-gallery.xiaosang.cc/): 以古意水岸、飞鹤与留白构成的十幅竖屏山水。
+  [项目介绍](https://xiaosang.cc/projects/five-waterscapes-gallery/) · [官网](https://five-waterscapes-gallery.xiaosang.cc/) · [GitHub](https://github.com/holynova/five-waterscapes-gallery)
   EN: Ten portrait landscapes shaped by old waterways, flying cranes, and open space.
 - [纸上观察](https://paper-observations-gallery.xiaosang.cc/): 以手绘线稿、直立中文与纸色留白构成的编辑手记图集。
+  [项目介绍](https://xiaosang.cc/projects/paper-observations-gallery/) · [官网](https://paper-observations-gallery.xiaosang.cc/) · [GitHub](https://github.com/holynova/paper-observations-gallery)
   EN: Ten illustrated editorial notes with hand-drawn line art, upright Chinese typography, and paper-toned space.
 - [网点里的城市](https://halftone-city-gallery.xiaosang.cc/): 以复古套色网点观察建筑、泳池与街道形状。
+  [项目介绍](https://xiaosang.cc/projects/halftone-city-gallery/) · [官网](https://halftone-city-gallery.xiaosang.cc/) · [GitHub](https://github.com/holynova/halftone-city-gallery)
   EN: Ten city studies of buildings, pools, and street forms in vintage color halftone.
 - [纸上旧书](https://paper-old-book-covers.xiaosang.cc/): 四十幅少色套印、图字合构的文学书籍封面。
+  [项目介绍](https://xiaosang.cc/projects/paper-old-book-covers/) · [官网](https://paper-old-book-covers.xiaosang.cc/) · [GitHub](https://github.com/holynova/paper-old-book-covers)
   EN: Forty literary covers using limited-color printing and integrated image-and-type compositions.
 - [四大名著叙事插画](https://four-classics-illustrations.xiaosang.cc/): 四大名著经典场景的暗调厚涂叙事插画。
+  [项目介绍](https://xiaosang.cc/projects/four-classics-illustrations/) · [官网](https://four-classics-illustrations.xiaosang.cc/) · [GitHub](https://github.com/holynova/four-classics-illustrations)
   EN: Ten dark-toned, richly painted narrative illustrations based on the Four Great Classical Novels.
 - [AI 编程三重视角 · Zara / poteto / Pocock](https://ai-coding-thinkers.xiaosang.cc/): 收录 Zara Zhang、poteto（Lauren Tan）与 Matt Pocock 的一手 AI 编程观点与 16 支核验 YouTube 视频，每人一套 30 分钟差异化 PC 专题原型：16:9 审美翻页画册、Prompt 对照实验台与 6 阶段工程流水线。
   EN: A source-bound PC showcase of Zara Zhang, poteto (Lauren Tan), and Matt Pocock backed by primary repos and 16 verified YouTube talks, with three 30-minute interactive formats: an editorial slide deck, a Prompt Diff workbench, and an engineering pipeline blueprint.
@@ -139,7 +153,8 @@
   EN: Cinema-styled gallery of director-inspired motorcycle photography
 - [100-clocks](https://100-clocks.xiaosang.cc/): 100 款不同创意风格的数字与机械时钟交互集合
   EN: A curated collection of 100 clocks in distinct interactive styles
-- [ai-interview-notebook](https://tools.xiaosang.cc/ai-interview-notebook/): 49 道 AI 面试题，附清晰来源、通俗参考答案与答题指导
+- [AI 面试慢练](https://tools.xiaosang.cc/ai-interview-notebook/): 49 道 AI 面试题，附清晰来源、通俗参考答案与答题指导
+  [项目介绍](https://xiaosang.cc/projects/ai-interview-notebook/) · [官网](https://tools.xiaosang.cc/ai-interview-notebook/) · [GitHub](https://github.com/holynova/ai-interview-notebook)
   EN: 49 AI interview questions with clear sources, plain-language answers, and guidance
 - [ai-gallery](https://ai-gallery.xiaosang.cc/): 静态图片画廊：支持网格/列表切换、搜索与深色模式
   EN: Static image gallery with grid/list views, instant search, and dark mode
@@ -161,52 +176,76 @@
 ## 创意视觉
 
 - [飞越世界 · 归来上海](https://tools.xiaosang.cc/soaring-horizon/): 受上海迪士尼《飞越地平线》启发的第一人称 60fps 3D 环球飞行体验：从阿尔卑斯雪峰越岭俯冲，穿越极光冰原、珊瑚岛、红岩峡谷与桂林漓江，最终归来上海陆家嘴烟花夜空。
+  [项目介绍](https://xiaosang.cc/projects/soaring-horizon/) · [官网](https://tools.xiaosang.cc/soaring-horizon/) · [GitHub](https://github.com/holynova/soaring-horizon)
   EN: First-person 60fps Three.js global flight film inspired by Soaring Over the Horizon: plunge over Alpine ridges, Arctic auroras, coral atolls, red canyons and Guilin karst, returning to Shanghai fireworks.
 - [沉落宝藏之战 · 3D 航线图鉴](https://tools.xiaosang.cc/sunken-voyage/): 沿上海迪士尼「沉落宝藏之战」的推演航线查看 12 幕布景，对照乘船实拍，浏览 14 个 Blender 机位并下载可编辑模型。
+  [项目介绍](https://xiaosang.cc/projects/sunken-voyage/) · [官网](https://tools.xiaosang.cc/sunken-voyage/) · [GitHub](https://github.com/holynova/sunken-voyage)
   EN: Explore 12 scenes along an estimated route through Shanghai Disneyland’s Battle for the Sunken Treasure, compare ride footage, browse 14 rendered views and download the editable Blender model.
 - [高斯泼溅实验室](https://tools.xiaosang.cc/gaussian-splatting-lab/): 环视 8K 实拍画家画室与古典音乐厅，对比翠鸟、水母和土星。支持点云/泼溅分屏、空间剖视与相对深度，动手理解三维高斯投影、遮挡和叠加。
+  [项目介绍](https://xiaosang.cc/projects/gaussian-splatting-lab/) · [官网](https://tools.xiaosang.cc/gaussian-splatting-lab/) · [GitHub](https://github.com/holynova/gaussian-splatting-lab)
   EN: Explore 8K artist’s studio and concert hall interiors alongside a kingfisher, jellyfish and Saturn. Use split compare, cutaway and relative depth views to inspect 3D Gaussian projection, occlusion and blending.
 - [点绘群岛](https://tools.xiaosang.cc/painted-cloud/): 绕到浪峰背后看富士山，穿过柏树看星空下的村庄。五幅名画重建为可环绕的三维点云场景，支持逐层打印和原画对照。
+  [项目介绍](https://xiaosang.cc/projects/painted-cloud/) · [官网](https://tools.xiaosang.cc/painted-cloud/) · [GitHub](https://github.com/holynova/painted-cloud)
   EN: Orbit five 3D worlds built from paintings. Look behind the curling wave or past the cypress at the village, replay the falling points and compare the originals.
 - [等一下… · 100 种进度条](https://tools.xiaosang.cc/100-progress/): 100 种不重样的纯前端动态进度条与 25 件 Blender 微缩拟物画廊：涵盖六大主题，支持逐帧拖动、0.25×–2× 调速、2× 细节放大镜、PNG 分享卡片与离线单文件。
+  [项目介绍](https://xiaosang.cc/projects/100-progress/) · [官网](https://tools.xiaosang.cc/100-progress/) · [GitHub](https://github.com/holynova/100-progress)
   EN: 100 distinct animated Canvas progress bars featuring 25 Blender-rendered miniature physical objects across six themes, with scrubbing, 0.25×–2× speed, 2× zoom, PNG share cards, and a single-file offline edition.
 - [咔嚓解压室 · Crisp Room](https://tools.xiaosang.cc/crisp-room/): 12 种 WebGL 2 实时 3D 解压玩具与 62 组近距离拟音：果冻切画 190 刀显影、3D 揉捏回弹、铲蜡皮、修马蹄与爆浆捏捏，支持本地传图与二维码分享卡。
+  [项目介绍](https://xiaosang.cc/projects/crisp-room/) · [官网](https://tools.xiaosang.cc/crisp-room/) · [GitHub](https://github.com/holynova/crisp-room)
   EN: 12 real-time 3D WebGL 2 tactile ASMR toys synced to 62 close-mic foley clips: 190-cut jelly reveals, 3D jello kneading, wax scraping, hoof trimming, burst balls, local photos, and QR share cards.
 - [微境志 · Tiny Atlas](https://tiny-atlas.xiaosang.cc/): 80 座可旋转、可近观的 Three.js 三维微缩景观与 160 张 4K Cycles 光追相册：涵盖 30 款游戏世界、30 座中国城市地标与 20 座掌中奇境，支持点按对焦、昼夜四季与二维码分享卡。
+  [项目介绍](https://xiaosang.cc/projects/tiny-atlas/) · [官网](https://tiny-atlas.xiaosang.cc/) · [GitHub](https://github.com/holynova/tiny-atlas)
   EN: 80 interactive Three.js 3D miniature dioramas paired with 160 4K Cycles ray-traced plates across Game Worlds, Chinese Cities, and Pocket Wonders, with tap-to-focus DoF, seasons, lighting, and QR share cards.
 - [像素编曲台](https://pixel-arranger.xiaosang.cc/): 把 MIDI 改编成 8 位芯片音乐。比较原曲和重编版，调整四条声部，导出 WAV 或 MIDI。
+  [项目介绍](https://xiaosang.cc/projects/pixel-arranger/) · [官网](https://pixel-arranger.xiaosang.cc/) · [GitHub](https://github.com/holynova/pixel-arranger)
   EN: Turn a MIDI file into chip music. Compare the original and the new arrangement, mix four voices and export WAV or MIDI.
 - [机械音花园](https://chimeworks.xiaosang.cc/): 弹球落在弦、木琴、铜钹和金属音条上，完成 1,372 次击打。可跳到五处乐段，观看 3 分 28 秒的演奏。
+  [项目介绍](https://xiaosang.cc/projects/chimeworks/) · [官网](https://chimeworks.xiaosang.cc/) · [GitHub](https://github.com/holynova/chimeworks)
   EN: Watch marbles strike strings, wood, brass and bells 1,372 times in a 3:28 mechanical concert. Jump to five moments in the performance.
 - [Pocket Color Films](https://pocket-color-films.xiaosang.cc/): 十支三维产品与机械概念短片：四支 18 秒经典片，及六支 20 秒《INSIDE · 万物之内》机械拆解短片合集。
+  [项目介绍](https://xiaosang.cc/projects/pocket-color-films/) · [官网](https://pocket-color-films.xiaosang.cc/) · [GitHub](https://github.com/holynova/pocket-color-films)
   EN: Ten 3D product and mechanical concept films: four 18-second Pocket Color classics and six 20-second INSIDE cutaway shorts.
 - [轨迹放映室](https://shanghai-rides.xiaosang.cc/): 先移开山体和屋顶，看轨道与载具怎样连接，再坐上第一排。四部 Blender 短片带你看上海迪士尼的三座过山车和雷鸣山漂流。
+  [项目介绍](https://xiaosang.cc/projects/shanghai-rides/) · [官网](https://shanghai-rides.xiaosang.cc/) · [GitHub](https://github.com/holynova/shanghai-rides)
   EN: See the track beneath the scenery, then take the front seat. Four Blender films explore three roller coasters and a river rapids ride at Shanghai Disneyland.
 - [地图里的上海](https://roads.xiaosang.cc/): 从老城厢的老北门到公共租界，要过几条河？对照 1882 年的地图找答案，或看《上海公路长度榜》倒数前十。两集都能切换横竖屏。
+  [项目介绍](https://xiaosang.cc/projects/shanghai-roads/) · [官网](https://roads.xiaosang.cc/) · [GitHub](https://github.com/holynova/shanghai-roads)
   EN: Walk from Shanghai’s Old Town to the International Settlement on an 1882 map, or count down Shanghai’s ten longest roads. Watch both films in landscape or portrait.
 - [不可能的空间](https://escher.xiaosang.cc/): 三支受埃舍尔启发的 Blender 短片。看阶梯、重力和镜面如何制造错觉，再切到白模和线框，拆开场景。
+  [项目介绍](https://xiaosang.cc/projects/escher-studies/) · [官网](https://escher.xiaosang.cc/) · [GitHub](https://github.com/holynova/escher-studies)
   EN: Three Blender films inspired by M. C. Escher. See how the stairs, shifting gravity and a mirrored sphere work in clay, wireframe and exploded views.
 - [光影集](https://xiaosang.cc/video-gallery/): 六部用 Remotion 和 Motion Canvas 制作的短片，涵盖国庆巡礼、科技讲解和游戏故事。
+  [项目介绍](https://xiaosang.cc/projects/video-gallery/) · [官网](https://xiaosang.cc/video-gallery/) · [GitHub](https://github.com/holynova/video-gallery)
   EN: Six films on national holidays, technology and game lore, made with Remotion and Motion Canvas.
-- [银龙水境](https://tools.xiaosang.cc/arowana-aquarium/): 在三维鱼缸里观察银龙鱼和新加入的四种鱼，切换鱼群，调整光线与水下视角。
-  EN: Watch a silver arowana and four additional fish species in a 3D tank. Switch schools, lighting and underwater views.
+- [银龙水境](https://tools.xiaosang.cc/arowana-aquarium/): 在三维鱼缸中观察银龙鱼、孔雀鱼和红绿灯鱼等，搭配鱼群，切换光线与水下视角。
+  [项目介绍](https://xiaosang.cc/projects/arowana-aquarium/) · [官网](https://tools.xiaosang.cc/arowana-aquarium/) · [GitHub](https://github.com/holynova/arowana-aquarium)
+  EN: Observe arowanas, guppies and neon tetras in a 3D aquarium. Mix species and change the lighting and underwater viewpoint.
 - [Frosted Noël · 毛玻璃圣诞贺卡](https://tools.xiaosang.cc/frosted-christmas/): 拖动 11 款毛玻璃圣诞场景，调整柔焦和光晕，为松针琉璃树换上四款顶星，导出高清贺卡或带二维码的分享图。
+  [项目介绍](https://xiaosang.cc/projects/frosted-christmas/) · [官网](https://tools.xiaosang.cc/frosted-christmas/) · [GitHub](https://github.com/holynova/frosted-christmas)
   EN: Rotate 11 frosted glass scenes, tune the glow, try four stars on Velvet Pine and save a high-resolution card with or without a QR code.
 - [切点 · 视频术语图鉴](https://cut-terms.xiaosang.cc/): 查 112 个视频术语，跟着七组练习解决镜头接不上的问题。把镜头排成短片，复制分镜提示词。
+  [项目介绍](https://xiaosang.cc/projects/cut-terms/) · [官网](https://cut-terms.xiaosang.cc/) · [GitHub](https://github.com/holynova/cut-terms)
   EN: Explore 112 video terms and seven guided exercises. Fix continuity mistakes, arrange shots into a short film and copy a storyboard prompt.
 - [落字 · 真实物理文字实验室](https://tools.xiaosang.cc/falling-text-physics/): 基于 Matter.js 的暖纸墨色真实刚体落字实验室：18 种模式（7 物理 + 11 朱赢椿《设计诗》景深呼吸/焦面扫掠/纵深散落/焚字成灰/溶解/拆字）、10 倍 GPU 图集引擎、中英双语与右侧可收缩面板
+  [项目介绍](https://xiaosang.cc/projects/falling-text-physics/) · [官网](https://tools.xiaosang.cc/falling-text-physics/) · [GitHub](https://github.com/holynova/falling-text-physics)
   EN: Matter.js 2D rigid-body typography lab with 18 modes (7 physics + 11 Zhu Yingchun Design Poetry optical depth-of-field blur, burning words, dissolve & fracture effects), 10x GPU atlas engine, EN/ZH UI, and collapsible tuning studio
-- [poker-card-studio](https://poker-card-studio.xiaosang.cc/): 3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影
+- [扑克卡牌动效工坊](https://poker-card-studio.xiaosang.cc/): 3D 扑克卡牌动效工坊：12 幕零穿模手法演出、姚记经典卡面卡背、5 套影棚柔光与实时屏幕空间接触阴影
+  [项目介绍](https://xiaosang.cc/projects/poker-card-studio/) · [官网](https://poker-card-studio.xiaosang.cc/) · [GitHub](https://github.com/holynova/poker-card-studio)
   EN: 3D WebGL playing card choreography studio with 12 zero-clipping acts, Yaoji classic deck, 5 studio lighting rigs, and real-time SSCS/HBAO shadows
 - [纸间 · Paper Flow](https://paper-flow.xiaosang.cc/): 121 本豆瓣已读纸质书的 3D 书流陈列与拟真翻页短评手记：平装书脊光影、丝滑直开过渡、平铺检索与离线二维码分享卡。
+  [项目介绍](https://xiaosang.cc/projects/paper-flow/) · [官网](https://paper-flow.xiaosang.cc/) · [GitHub](https://github.com/holynova/paper-flow)
   EN: Interactive 3D paperback bookshelf and realistic 2.5D page-curl reading archive for 121 Douban books, featuring tile search and offline QR share cards.
-- [怪诞刺绣社](https://odd-stitches.xiaosang.cc/): 175 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。
-  EN: Explore 175 surreal patch illustrations. Search the stitched captions, zoom in on the threadwork, and save favorites or download originals.
-- [大调转小调](https://piano-modes.xiaosang.cc/): 把熟悉的钢琴曲，一键从大调变成小调。32 首经典曲目（含 24 首大师真人实录）实时无缝切换大调与小调，支持乐句自动切调、中英双语与卡通互动琴键。
-  EN: Flip 32 famous piano classics (including 24 master concert recordings) seamlessly between Major and Minor with phrase-synced auto-morph, Yamaha C5 samples, and bilingual UI.
+- [怪诞刺绣社](https://odd-stitches.xiaosang.cc/): 225 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。
+  [项目介绍](https://xiaosang.cc/projects/odd-stitches/) · [官网](https://odd-stitches.xiaosang.cc/) · [GitHub](https://github.com/holynova/odd-stitches)
+  EN: Explore 225 surreal embroidered patches. Search by stitched caption, zoom in on the threadwork, save favorites or download images.
+- [大调转小调](https://piano-modes.xiaosang.cc/): 在同一段钢琴演奏中实时切换大调和小调，对比同一旋律在两种调式下的听感。
+  [项目介绍](https://xiaosang.cc/projects/piano-modes/) · [官网](https://piano-modes.xiaosang.cc/) · [GitHub](https://github.com/holynova/piano-modes)
+  EN: Switch between major and minor while a piano piece plays and compare how the same passage sounds in each mode.
 - [微景观测站](https://pelagic-weather-station.xiaosang.cc/): 可旋转的 Three.js 微景，涵盖自然、奇幻和末日三个系列，共 13 个场景、52 种动态状态，配有独立环境声。
+  [项目介绍](https://xiaosang.cc/projects/pelagic-weather-station/) · [官网](https://pelagic-weather-station.xiaosang.cc/) · [GitHub](https://github.com/holynova/pelagic-weather-station)
   EN: Explore 13 interactive Three.js dioramas across nature, fantasy, and the aftermath, with 52 animated states and ambient sound.
 - [方格印像](https://tools.xiaosang.cc/fangge-avatar/): 把照片或自选人像做成方格、单色网点或四色套印头像，支持手势构图、自动抠图与透明 PNG。
+  [项目介绍](https://xiaosang.cc/projects/fangge-avatar/) · [官网](https://tools.xiaosang.cc/fangge-avatar/) · [GitHub](https://github.com/holynova/fangge-avatar)
   EN: Create square-dot, single-ink, or four-color overprint avatars. Drag and pinch to frame a photo, then export a transparent PNG.
 - [动词放映室](https://verb-theater.xiaosang.cc/): 跟着十组手势做动作，看同一个下拉动作怎样打开百叶窗、放下卷纸或点亮床头灯。
   EN: Follow ten gestures through a filmed sequence. One downward pull opens blinds, unrolls paper or switches on a light.
@@ -261,8 +300,9 @@
 
 ## AI 工具
 
-- [神奇提示词](https://tools.xiaosang.cc/magic-prompts/): 精选 140 条高杠杆 AI 提示词与 @poteto 实战手册，涵盖 Next Token 播客与 X 开发者实践，支持实时检索、双语对照与二维码分享卡。
-  EN: Curated bilingual workbench of 140 high-leverage AI prompts, @poteto engineering field notes, Next Token podcast workflows, and X builder practices.
+- [神奇提示词](https://tools.xiaosang.cc/magic-prompts/): 按任务查找来自 Next Token 播客、X 和 @poteto 手册的 AI 提示词与实践笔记，支持中英文对照。
+  [项目介绍](https://xiaosang.cc/projects/magic-prompts/) · [官网](https://tools.xiaosang.cc/magic-prompts/) · [GitHub](https://github.com/holynova/magic-prompts)
+  EN: Search AI prompts and practical notes from Next Token, X and the @poteto handbook, with Chinese and English versions.
 - [AI Slop 观察图鉴](https://ai-slop-fieldguide.xiaosang.cc/): 逐项对照 60 个中文样本的原稿和修改稿，8 条关联真实事件或研究。
   EN: Compare 60 Chinese examples and their revisions, including eight linked to real events or studies.
 - [风格样本室](https://preference-atlas.xiaosang.cc/): 比较中文写作、界面、配色等 8 个主题的 96 个样本，把评分和备注整理成给 AI 的个人风格指南。
@@ -287,8 +327,10 @@
 ## 语言文化
 
 - [接话小抄](https://reply.xiaosang.cc/): 同事打趣、亲戚追问收入，怎么接话？AI 从小红书评论和楼中楼里挑出能解围或逗笑人的回答，按场景整理，可搜索、收藏和分享。
+  [项目介绍](https://xiaosang.cc/projects/how-to-reply/) · [官网](https://reply.xiaosang.cc/) · [GitHub](https://github.com/holynova/how-to-reply)
   EN: A coworker teases you or a relative asks about your pay. Compare tactful and funny replies selected by AI from Xiaohongshu comments and threads. Search, save or share your favorites.
 - [外企英语](https://office-english.xiaosang.cc/): 开会没听清、暂时接不了急活、想请同事看 PR，英语怎么说？80 个场景各有三种回应，另附 52 条缩写和插图 PDF。
+  [项目介绍](https://xiaosang.cc/projects/office-english/) · [官网](https://office-english.xiaosang.cc/) · [GitHub](https://github.com/holynova/office-english)
   EN: Ask a colleague to repeat a point, turn down a rush request or get a PR reviewed. Compare three replies in each of 80 scenarios, with 52 abbreviations and an illustrated PDF.
 - [苔卡](https://xiaosang.cc/software/flash-card/): 移动端优先的间隔重复记忆闪卡 PWA，支持牌组、离线学习与云同步
   EN: Mobile-first spaced repetition memory flashcards PWA application
@@ -327,18 +369,25 @@
 ## 生活效率
 
 - [指数年鉴 · 全球指数历年收益](https://tools.xiaosang.cc/index-years/): 一屏看尽纳斯达克、标普500、沪深300、上证综指、恒生指数、日经225 近百年历年收益方阵、脉冲复利线与持有回报测算。
+  [项目介绍](https://xiaosang.cc/projects/index-years/) · [官网](https://tools.xiaosang.cc/index-years/) · [GitHub](https://github.com/holynova/index-years)
   EN: Mobile-first archival almanac of historical annual returns (1928–2025) across Nasdaq, S&P 500, CSI 300, SSE, Hang Seng, and Nikkei 225.
 - [Offer 比较神器](https://offer-compare.xiaosang.cc/): 对比税后现金、股票与期权的五年归属，以及算上通勤的实际时薪。
+  [项目介绍](https://xiaosang.cc/projects/offer_compare/) · [官网](https://offer-compare.xiaosang.cc/) · [GitHub](https://github.com/holynova/offer_compare)
   EN: Compare take-home pay, five years of stock and option vesting, and hourly pay including commutes.
 - [WattBar · Mac 充电功率状态栏工具](https://xiaosang.cc/software/wattbar/): 在 Mac 菜单栏查看实时充电功率，可切换整机输入、电池净充入和适配器协商上限。
+  [项目介绍](https://xiaosang.cc/software/wattbar/) · [官网](https://tools.xiaosang.cc/wattbar/) · [GitHub](https://github.com/holynova/wattbar)
   EN: See live charging power in your Mac menu bar. Switch between system input, net battery charge and the negotiated adapter limit.
 - [BroClean · 后台浏览器清理工具](https://xiaosang.cc/software/broclean/): 从 Mac 菜单栏查看 AI 和自动化工具启动的浏览器，保护使用中的实例，确认后按组关闭。
+  [项目介绍](https://xiaosang.cc/software/broclean/) · [官网](https://tools.xiaosang.cc/broclean/) · [GitHub](https://github.com/holynova/BroClean)
   EN: Inspect browsers started by AI and automation tools, protect active sessions and review groups before closing them from the Mac menu bar.
 - [潮流周刊资源索引](https://tools.xiaosang.cc/weekly-tools-atlas/): 可搜索、筛选潮流周刊第 226 至 275 期推荐的 263 个工具、网站和文章。
+  [项目介绍](https://xiaosang.cc/projects/weekly-tools-atlas/) · [官网](https://tools.xiaosang.cc/weekly-tools-atlas/) · [GitHub](https://github.com/holynova/weekly-tools-atlas)
   EN: Search and filter 263 tools, sites, and articles from issues 226–275 of Trend Weekly.
 - [PhotoClean · 极简暗房相册整理](https://xiaosang.cc/software/photoclean/): OLED 极简暗房本地相册整理工具（Android 原生 APK + macOS/Windows）：3D 年鉴翻页书、大视频与相似连拍诊断、焦点大图清理流、离线上百城拍摄地解析，零网络权限。
+  [项目介绍](https://xiaosang.cc/software/photoclean/) · [官网](https://photoclean.xiaosang.cc/) · [GitHub](https://github.com/holynova/photoclean)
   EN: Local-first OLED darkroom photo & video organizer (Android APK + macOS/Windows): 3D yearbook flipbooks, large-video & burst diagnostics, focus-first swipe cleanup, and offline 260+ city geocoding with zero network permission.
 - [去留 · 照片整理与随机回顾](https://xiaosang.cc/software/quliu-clone/): 去留（Linger）Web 与原生 Android 客户端复刻版：随机照片盲盒、上滑动态模糊删废片、抖音式刷自己的短视频、EXIF 四格参数与「回到那天」同日整理，纯本地离线运行，零网络权限。
+  [项目介绍](https://xiaosang.cc/software/quliu-clone/) · [官网](https://quliu.xiaosang.cc/) · [GitHub](https://github.com/holynova/quliu-clone)
   EN: Local-first Web/PWA and native Android recreation of Quliu (Linger): randomized photo blind-box review, upward motion-blur swipe-to-trash, vertical short-video feed, 4-box EXIF & offline map details, and Back-to-That-Day burst cleanup.
 - [香港美食地图与真口碑食单](https://hk-food-guide.xiaosang.cc/): 面向手机的香港美食地图与攻略：全港 29 家核验食店（5 家平价米其林一星、8 家知名名店、16 家本地私藏），含红磡出发路线、避雷平替与一键导航。
   EN: Mobile-first Hong Kong food map and dining guide with 29 vetted spots: 5 affordable 1-Michelin-star eateries, 8 iconic classics, and 16 local favorites, with itineraries and one-tap navigation.
@@ -369,23 +418,31 @@
 - [offer_calculator](https://xiaosang.cc/offer-calculator/): 多份 Job Offer 薪酬福利综合对比与决策评估工具
   EN: Compare and evaluate multiple job offers side by side
 - [工资计算器 · 税后工资倒推](https://tools.xiaosang.cc/salary-calculator/): 输入目标到手月薪，估算税前工资，查看个人五险一金、月均个税和工资曲线。
+  [项目介绍](https://xiaosang.cc/projects/salary-calculator/) · [官网](https://tools.xiaosang.cc/salary-calculator/) · [GitHub](https://github.com/holynova/salary-calculator)
   EN: Estimate gross monthly pay from a take-home target and explore social insurance, housing fund, income tax and the salary curve.
 
 ## 游戏交互
 
 - [微缩入侵](https://pocket-invasion.xiaosang.cc/): 驾驶双管炮塔六轮消防战车，从夕阳麦田一路打进夜间棒球场。十关移轴微缩战役外加幻影机场四波经典模式。Windows 俯视射击。
+  [项目介绍](https://xiaosang.cc/projects/pocket-invasion/) · [官网](https://pocket-invasion.xiaosang.cc/) · [GitHub](https://github.com/holynova/pocket-invasion)
   EN: Pilot a twin-barrel six-wheel fire truck from a sunset ranch to a night baseball stadium across a 10-mission tilt-shift campaign plus Classic Mode. Single-player shooter for Windows.
 - [DotA 幸存者](https://dota-survivors.xiaosang.cc/): 选剑圣、小黑、宙斯、斧王或屠夫守住中路，打钱出装，挑战肉山。可玩 10 分钟经典局或 90 秒试炼。
+  [项目介绍](https://xiaosang.cc/projects/dota-survivors/) · [官网](https://dota-survivors.xiaosang.cc/) · [GitHub](https://github.com/holynova/dota-survivors)
   EN: Pick one of five DotA Allstars heroes, hold mid, buy gear and face Roshan in a ten-minute run or a 90-second trial.
 - [破空防线](https://skybreak-survivors.xiaosang.cc/): 在悬空港迎击四波无人机。三名英雄各有三种技能，拾取晶体升级，迎战赤铠将军。Windows 单人生存射击。
+  [项目介绍](https://xiaosang.cc/projects/skybreak-survivors/) · [官网](https://skybreak-survivors.xiaosang.cc/) · [GitHub](https://github.com/holynova/skybreak-survivors)
   EN: Defend a floating airport against four drone waves and a boss. Pick one of three heroes and collect crystals to upgrade your weapons. A single-player survival shooter for Windows.
 - [器灵争霸 · 青铜演武场](https://bronze-autochess.xiaosang.cc/): 从 15 种入门青铜器开始招募、合成和布阵，搭配羁绊迎战，打开图鉴查看器物原型。
+  [项目介绍](https://xiaosang.cc/projects/bronze-autochess/) · [官网](https://bronze-autochess.xiaosang.cc/) · [GitHub](https://github.com/holynova/bronze-autochess)
   EN: Recruit, combine and position 15 introductory bronze artifacts. Build synergies and explore their real-world counterparts in the collection.
 - [青铜三消](https://bronze-match3.xiaosang.cc/): 先消盘，再消匜，青龙就会帮你收火。在 12 个主题展里听器名、转动器物，认识 60 种青铜器与器件。
+  [项目介绍](https://xiaosang.cc/projects/bronze-match3/) · [官网](https://bronze-match3.xiaosang.cc/) · [GitHub](https://github.com/holynova/bronze-match3)
   EN: Match basins, then pouring vessels to call the Azure Dragon. Hear the names of 60 bronzes and fittings across 12 exhibitions.
-- [styx-fare](https://tools.xiaosang.cc/styx-fare/): 冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏
+- [冥河渡资](https://tools.xiaosang.cc/styx-fare/): 冥河渡资：六把冥界武器、神明构筑与六份守关悬赏，含卷动地图和 268 项图鉴的移动端生存游戏
+  [项目介绍](https://xiaosang.cc/projects/styx-fare/) · [官网](https://tools.xiaosang.cc/styx-fare/) · [GitHub](https://github.com/holynova/styx-fare)
   EN: Styx Fare: a mobile survival game with six weapons, divine builds, six bounties, a scrolling world and a 268-entry codex
 - [魔兽幸存者](https://xiaosang.cc/warcraft-iii-survivors/): 从十二位经典英雄中选一位，在三场高难战役中迎击敌潮、进化专属技能并击败首领。
+  [项目介绍](https://xiaosang.cc/projects/warcraft-iii-survivors/) · [官网](https://xiaosang.cc/warcraft-iii-survivors/) · [GitHub](https://github.com/holynova/warcraft-iii-survivors)
   EN: Choose from 12 classic heroes, evolve their signature abilities, and defeat the bosses of three challenging campaigns.
 - [沙棘乱斗](https://bramble-brawl.xiaosang.cc/): 拖动仙人掌英雄躲过怪潮，进化武器和被动技能，在矿区迎战晶核巨像。
   EN: Dodge the horde with a cactus hero, evolve weapons and passives, and take on the mine boss.
@@ -428,11 +485,13 @@
 - [emoji_life](https://xiaosang.cc/emoji-life/): 单文件网页应用：用 Emoji 表情符号生成生动的人生时间线
   EN: A single-file web app to generate your life timeline with emojis
 - [赛博 EDC](https://xiaosang.cc/software/cyber-edc/): 轻推磁吸滑块、拨动分档旋钮，或压住双簧后松手。Android 版有 17 款随身机械玩具，可单独调节每款的振动脉宽，支持单手和离线把玩。网页可试听、试玩其中 5 款。
+  [项目介绍](https://xiaosang.cc/software/cyber-edc/) · [官网](https://cyber-edc.xiaosang.cc/) · [GitHub](https://github.com/holynova/cyber-edc)
   EN: Slide a magnetic tab, turn a dial or release a spring. Try five toys in the browser or download all 17 on Android for offline play, adjustable vibration and one-handed controls.
 
 ## 游戏实验
 
 - [游戏手感图鉴](https://game-terms.xiaosang.cc/): 查 112 个游戏术语，跟着七组练习调手感。把命中停顿、击退和震动组合成一招，复制带参数的提示词。
+  [项目介绍](https://xiaosang.cc/projects/game-terms/) · [官网](https://game-terms.xiaosang.cc/) · [GitHub](https://github.com/holynova/game-terms)
   EN: Explore 112 game design terms and seven guided exercises. Combine hitstop, knockback and camera shake, then copy a prompt with your settings.
 - [hearthstone-match](https://hearthstone-match.xiaosang.cc/): 可调参数的炉石匹配界面复刻，观察滚筒减速、指针抖动、粒子和合成音效。
   EN: An adjustable React matchmaking recreation with spinner motion, sparks and synthesized audio.

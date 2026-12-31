@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
@@ -7,6 +9,12 @@ const llmsPath = new URL('./llms.txt', root);
 
 const data = JSON.parse(await readFile(reposPath, 'utf8'));
 const checkOnly = process.argv.includes('--check');
+
+const guides = JSON.parse(await readFile(new URL('./data/project-guides.json', root), 'utf8'));
+const guideUrl = repo => Object.hasOwn(guides, repo.name)
+  ? 'https://xiaosang.cc' + (repo.landing || '/projects/' + repo.name.toLowerCase() + '/')
+  : null;
+execFileSync('python3', [fileURLToPath(new URL('./scripts/project_metadata.py', root)), ...(checkOnly ? ['--check'] : [])]);
 
 function escapeXml(value) {
   return String(value)
@@ -39,10 +47,13 @@ function buildSitemap(catalog) {
   ];
 
   entries.push({loc: 'https://xiaosang.cc/software/', lastmod: catalog.lastUpdated});
+  entries.push({ loc: 'https://xiaosang.cc/projects/' });
   for (const category of catalog.categories) {
     for (const repo of category.repos) {
       if (repo.hidden || !repo.homepage) continue;
       if (repo.landing) entries.push({loc: 'https://xiaosang.cc' + repo.landing, lastmod: catalog.lastUpdated});
+      const guide = guideUrl(repo);
+      if (guide && !repo.landing) entries.push({ loc: guide });
       if (!isXiaosangHost(repo.homepage)) continue;
       if (seen.has(repo.homepage)) continue;
       seen.add(repo.homepage);
@@ -95,6 +106,7 @@ function buildLlmsTxt(catalog) {
       const zh = cleanLine(repo.desc?.zh || repo.summary?.zh || '');
       const en = cleanLine(repo.desc?.en || repo.summary?.en || '');
       lines.push(`- [${title}](${repo.landing ? 'https://xiaosang.cc' + repo.landing : repo.homepage}): ${zh}`);
+      if (guideUrl(repo)) lines.push('  [项目介绍](' + guideUrl(repo) + ') · [官网](' + repo.homepage + ')' + (repo.url ? ' · [GitHub](' + repo.url + ')' : ''));
       if (en) lines.push(`  EN: ${en}`);
     }
   }

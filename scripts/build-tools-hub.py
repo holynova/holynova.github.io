@@ -3,6 +3,7 @@
 
 import argparse
 from software.backlink import stage_tools
+from project_metadata import stage_metadata
 import concurrent.futures
 import fcntl
 import html
@@ -84,6 +85,7 @@ def stage_project(project, work, output, origin):
         updated = self_link.sub(f"{hub_host}/{slug}", source.decode("utf-8")).encode("utf-8")
         if updated != source:
             document.write_bytes(updated)
+    stage_metadata(site, slug)
     stage_tools(site, slug)
 
 

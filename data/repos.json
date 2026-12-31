@@ -172,8 +172,8 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "从「附近」到全球流动，按主题或年份浏览项飙的 306 条资料。站内可读 147 份原文，还能听播客、看讲座。",
-            "en": "Explore 306 items by or about anthropologist Xiang Biao, from everyday life in the neighborhood to global migration. Read 147 texts, listen to podcasts and watch lectures."
+            "zh": "按主题或年份查找项飙关于「附近」与全球流动的文章、访谈和研究，也可收听播客、观看讲座。",
+            "en": "Browse Xiang Biao’s writing and research on migration and the nearby by theme or year, with interviews, talks and podcasts."
           },
           "homepage": "https://xiangbiao.xiaosang.cc/",
           "screenshot": "screenshots/xiangbiao-archive.png",
@@ -189,8 +189,8 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "收录刘瑜的 111 条作品与资料，其中 52 篇可直接阅读全文。按年份或分类查找，支持滚动阅读和电子书翻页。",
-            "en": "Explore 111 entries, including 52 full texts, reading guides and courses. Browse by year or category and switch between scrolling and page turns."
+            "zh": "按年份或类别查找刘瑜的论文、随笔、小说和访谈。部分作品提供全文，可滚动阅读或逐页翻阅。",
+            "en": "Browse Liu Yu’s research, essays, fiction and interviews by year or category. Selected texts support scrolling and page-by-page reading."
           },
           "homepage": "https://liuyu.xiaosang.cc/",
           "screenshot": "screenshots/liuyu-archive.png",
@@ -210,7 +210,11 @@
           "screenshot": "screenshots/essay-cliches-2006.png",
           "pushed_at": "2026-12-25",
           "commit_time": "2026-12-25T12:08:58+08:00",
-          "hidden": false
+          "hidden": false,
+          "title": {
+            "zh": "中学生作文俗套大全",
+            "en": "Student Essay Clichés"
+          }
         },
         {
           "name": "absurd-design",
@@ -220,8 +224,8 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "从降噪锅耳机到给月亮换灯泡，八辑 515 张 AI 荒诞影像。可按编号检索、随机看图、收藏或保存单图二维码分享卡。",
-            "en": "Explore 515 AI-generated scenes in eight volumes, from saucepan headphones to moon repairs. Search by number, shuffle, save favorites or download a QR card for any picture."
+            "zh": "从降噪锅耳机到给月亮换灯泡，33 辑共 1,200 张 AI 荒诞影像。按编号检索、随机看图或收藏，单图可生成二维码分享卡。",
+            "en": "Explore 1,200 surreal AI images in 33 volumes. Search by number, shuffle, save favorites or download a QR card for a single image."
           },
           "url": "https://github.com/holynova/absurd-design",
           "homepage": "https://absurd-design.xiaosang.cc/",
@@ -341,8 +345,8 @@
           },
           "lang": "HTML",
           "desc": {
-            "zh": "把错位物件嵌入细节饱满的日常与自然场景，收录 210 幅竖屏超现实图像，含 10 幅寺院意象。",
-            "en": "210 richly detailed portrait surreal scenes juxtaposing everyday spaces with displaced objects, including 10 temple scenes."
+            "zh": "310 幅竖屏超现实图像，把错位的日常物件藏进自然与城市景观。可对照细节丰富的场景与极简构图。",
+            "en": "A collection of 310 portrait-format surreal scenes that place unexpected objects in everyday settings, from detailed landscapes to minimalist compositions."
           },
           "url": "https://github.com/holynova/displaced-scenes-gallery",
           "homepage": "https://displaced-scenes-gallery.xiaosang.cc/",
@@ -1205,7 +1209,11 @@
           "hidden": false,
           "is_featured": false,
           "video": "screenshots/ai-interview-notebook.mp4",
-          "viewport": "mobile"
+          "viewport": "mobile",
+          "title": {
+            "zh": "AI 面试慢练",
+            "en": "AI Interview Notebook"
+          }
         },
         {
           "name": "ai-gallery",
@@ -1658,8 +1666,8 @@
             "en": "Silver River"
           },
           "desc": {
-            "zh": "在三维鱼缸里观察银龙鱼和新加入的四种鱼，切换鱼群，调整光线与水下视角。",
-            "en": "Watch a silver arowana and four additional fish species in a 3D tank. Switch schools, lighting and underwater views."
+            "zh": "在三维鱼缸中观察银龙鱼、孔雀鱼和红绿灯鱼等，搭配鱼群，切换光线与水下视角。",
+            "en": "Observe arowanas, guppies and neon tetras in a 3D aquarium. Mix species and change the lighting and underwater viewpoint."
           },
           "url": "https://github.com/holynova/arowana-aquarium",
           "homepage": "https://tools.xiaosang.cc/arowana-aquarium/",
@@ -1738,7 +1746,11 @@
           "pushed_at": "2026-12-22",
           "commit_time": "2026-12-22T11:55:03+08:00",
           "hidden": false,
-          "video": "screenshots/poker-card-studio.mp4"
+          "video": "screenshots/poker-card-studio.mp4",
+          "title": {
+            "zh": "扑克卡牌动效工坊",
+            "en": "Poker Card Studio"
+          }
         },
         {
           "name": "paper-flow",
@@ -1768,8 +1780,8 @@
             "en": "Odd Stitches"
           },
           "desc": {
-            "zh": "175 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。",
-            "en": "Explore 175 surreal patch illustrations. Search the stitched captions, zoom in on the threadwork, and save favorites or download originals."
+            "zh": "225 枚超现实刺绣章插画。按绣字搜索，放大查看针脚，收藏或下载喜欢的作品。",
+            "en": "Explore 225 surreal embroidered patches. Search by stitched caption, zoom in on the threadwork, save favorites or download images."
           },
           "url": "https://github.com/holynova/odd-stitches",
           "homepage": "https://odd-stitches.xiaosang.cc/",
@@ -1788,8 +1800,8 @@
             "en": "Piano Modes"
           },
           "desc": {
-            "zh": "把熟悉的钢琴曲，一键从大调变成小调。32 首经典曲目（含 24 首大师真人实录）实时无缝切换大调与小调，支持乐句自动切调、中英双语与卡通互动琴键。",
-            "en": "Flip 32 famous piano classics (including 24 master concert recordings) seamlessly between Major and Minor with phrase-synced auto-morph, Yamaha C5 samples, and bilingual UI."
+            "zh": "在同一段钢琴演奏中实时切换大调和小调，对比同一旋律在两种调式下的听感。",
+            "en": "Switch between major and minor while a piano piece plays and compare how the same passage sounds in each mode."
           },
           "summary": {
             "zh": "32 首名曲 × 3 种调式实时切换 · 乐句自动切调 · 中英双语与分享卡。",
@@ -2334,8 +2346,8 @@
           },
           "lang": "JavaScript",
           "desc": {
-            "zh": "精选 140 条高杠杆 AI 提示词与 @poteto 实战手册，涵盖 Next Token 播客与 X 开发者实践，支持实时检索、双语对照与二维码分享卡。",
-            "en": "Curated bilingual workbench of 140 high-leverage AI prompts, @poteto engineering field notes, Next Token podcast workflows, and X builder practices."
+            "zh": "按任务查找来自 Next Token 播客、X 和 @poteto 手册的 AI 提示词与实践笔记，支持中英文对照。",
+            "en": "Search AI prompts and practical notes from Next Token, X and the @poteto handbook, with Chinese and English versions."
           },
           "url": "https://github.com/holynova/magic-prompts",
           "homepage": "https://tools.xiaosang.cc/magic-prompts/",
@@ -3525,7 +3537,11 @@
           "commit_time": "2026-12-02T00:56:44+08:00",
           "hidden": false,
           "action": "game",
-          "viewport": "mobile"
+          "viewport": "mobile",
+          "title": {
+            "zh": "冥河渡资",
+            "en": "Styx Fare"
+          }
         },
         {
           "name": "warcraft-iii-survivors",
