@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2026-12-31",
   "totalRepos": 227,
   "categories": [
     {
@@ -1422,14 +1422,14 @@
             "en": "Battle for the Sunken Treasure · 3D Route Atlas"
           },
           "desc": {
-            "zh": "基于公开资料推演的上海迪士尼《加勒比海盗——沉落宝藏之战》Three.js 三维空间模型：支持立体全景、俯视平面与乘船视角，12 幕逐段对照 4K 实拍并附 Blender GLB 模型。",
-            "en": "Interactive Three.js spatial study of Shanghai Disneyland's Pirates of the Caribbean: Battle for the Sunken Treasure with 3D orbit, plan view, boat POV, 12 timestamped acts and a Blender GLB export."
+            "zh": "沿上海迪士尼「沉落宝藏之战」的推演航线查看 12 幕布景，对照乘船实拍，浏览 14 个 Blender 机位并下载可编辑模型。",
+            "en": "Explore 12 scenes along an estimated route through Shanghai Disneyland’s Battle for the Sunken Treasure, compare ride footage, browse 14 rendered views and download the editable Blender model."
           },
           "url": "https://github.com/holynova/sunken-voyage",
           "homepage": "https://tools.xiaosang.cc/sunken-voyage/",
           "screenshot": "screenshots/sunken-voyage.png",
-          "pushed_at": "2026-12-30",
-          "commit_time": "2026-12-30T16:25:05+08:00",
+          "pushed_at": "2026-12-31",
+          "commit_time": "2026-12-31T11:45:06+08:00",
           "hidden": false
         },
         {
